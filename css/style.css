@@ -739,3 +739,15 @@ p{margin:0}
 .rsm__act .btn{width:auto;height:32px;padding:0 14px}
 .rsm__x{width:32px;height:32px;font-size:22px;line-height:1}
 .rsm iframe{flex:1;width:100%;border:0;background:var(--tile)}
+
+/* About — readability pass (Nov 30 2026): 3 type levels, dark body text, labeled rows */
+.page--about .editorial__text>p:not(.pull):not(.about__k):not(.keep-going){font-size:16px!important;line-height:1.6!important;color:var(--text)!important;max-width:46ch!important;margin-top:0!important}
+.page--about .editorial__text>p+p:not(.keep-going){margin-top:16px!important}
+.page--about .about__h{margin-bottom:24px}
+.page--about .pull{font-size:22px!important;line-height:1.3;max-width:24ch;margin:28px 0 12px!important}
+.about-rows{margin:36px 0 0;padding:0;border-top:1px solid var(--text)}
+.about-rows>div{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--border)}
+.about-rows dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:3px}
+.about-rows dd{margin:0;font-size:15px;line-height:1.55;color:var(--text);max-width:48ch}
+@media (max-width:640px){.about-rows>div{grid-template-columns:1fr;gap:6px;padding:14px 0}.page--about .pull{font-size:20px!important}}
+@media (min-width:1008px){.page--about .editorial{align-items:center;padding-top:48px;padding-bottom:48px}.page--about .editorial__text,.page--about .editorial__figure{min-height:0}}
