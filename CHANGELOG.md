@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 — Summer '16 photocard intro
+- Home: a ~3.5s intro on first landing. Eleven real photos slam down as physical prints (polaroids with handwritten captions, orange date stamps, tape, film grain), getting faster, then the last print lands centre and opens into the hero. It always ends on the photo the hero opens on (Uji before noon, the Seoul fitting room after).
+- Plays once per session, only on a fresh landing (not when arriving from another page on the site, not with a #link). Skip button plus Esc/Enter/Space; off for reduced motion; skipped automatically if the prints take over 1.8s to load. Skips are logged to PostHog as `home_intro_skipped`.
+- New lightweight card images in images/intro/ (about 260KB total). The hero's one-time slide nudge now waits until the intro is done.
+
 ## 2026-12-01 — ModelLab ad results
 - ModelLab card, Experience entry and case study now show the real Meta hook-test results (3.1% CTR vs 1.9% benchmark; red-day hook +66% CTR vs Black Friday), replacing "acquisition test in progress".
 - Skills: added Stripe and UTM Tracking to match the résumé.

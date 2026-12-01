@@ -347,7 +347,8 @@
     ['click', 'keydown', 'touchstart'].forEach(function (t) {
       (t === 'keydown' ? document : hero).addEventListener(t, function () { touched = true; }, { once: true, passive: true });
     });
-    setTimeout(function () {
+    setTimeout(function nudge() {
+      if (document.documentElement.classList.contains('dk-intro')) { setTimeout(nudge, 2400); return; }
       if (touched || busy || cur !== START || document.hidden) return;
       try { localStorage.setItem(KEY, '1'); } catch (e) {}
       var a = slides[START], n = slides[(START + 1) % slides.length];
