@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 — Side project hanger: Bloom spec deck
+- New "Side project" tab on the right edge of every page (above Ask Daniel). It slides in after a bit of scrolling (or 4s), never during the homepage intro, with one gentle peek per session.
+- Clicking it opens a small card: deck cover, "Side project · Spec work", a one-line description marked "Not client work", and a link to the PDF (assets/Bloom-Spec-Daniel-Kang.pdf, 24 slides). Esc, the × or a click outside closes it; it and Ask Daniel close each other.
+- Phones: the tab tucks away while scrolling down and returns on scroll up, like Ask Daniel. Hidden in print; no motion with reduced motion.
+- PostHog events: `side_project_open`, `side_project_pdf_click`.
+- Deliberately not on Work or Experience.
+
 ## 2026-12-01 — Audit fixes: numbers, Fitness 19 case, intro headline
 - TMU Business Network: 650+ → 1,000+ members everywhere (home, Work, case, Experience, Ask Daniel); dropped the 54% / 1,200-student framing and the "in 3 months" timeframe; case now says growth came mainly from direct student invites and lists 1–2 events a week.
 - JC in Me: follower growth now +29% (matches the 90-day Instagram screenshot) instead of +51%.
