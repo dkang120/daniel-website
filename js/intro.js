@@ -30,6 +30,11 @@
   var pile = document.createElement('div');
   pile.className = 'dki__pile';
   box.appendChild(pile);
+  // headline + proof stay readable while the prints land (the real, accessible copy is in the hero)
+  var hl = document.createElement('div');
+  hl.className = 'dki__hl';
+  hl.innerHTML = '<p class="dki__hl-h">Daniel Kang · Social media marketer who can close.</p><p class="dki__hl-p">1,000+ member campus network · 155K+ views in 90 days · 60% tour-to-member</p>';
+  box.appendChild(hl);
   var skip = document.createElement('button');
   skip.type = 'button';
   skip.className = 'dki__skip';

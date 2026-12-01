@@ -365,7 +365,7 @@
   })();
 })();
 
-/* Stat counters: 650+ / 155K+ / 60% count up once, the first time they're on screen (skipped for reduced motion) */
+/* Stat counters: 1,000+ / 155K+ / 60% count up once, the first time they're on screen (skipped for reduced motion) */
 (function () {
   var els = [].slice.call(document.querySelectorAll('.proof b'));
   if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

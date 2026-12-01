@@ -772,3 +772,11 @@ html.dk-intro .hero-intro{animation:none}
 .dki__skip{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483002;font:400 12px/1 "Heros",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#111;background:rgba(255,255,255,.85);border:0;padding:13px 16px;border-radius:999px;cursor:pointer}
 .dki__skip:focus-visible{outline:2px solid #111;outline-offset:2px}
 @media (max-width:1007px){.dki__card--poly{padding:8px 8px 36px}.dki__card--print{padding:7px}.dki__cap{font-size:18px;bottom:6px}}
+
+/* intro headline: visible during the photocard intro */
+.dki__hl{position:absolute;z-index:5;left:24px;bottom:calc(22px + env(safe-area-inset-bottom));max-width:min(560px,calc(100% - 180px));padding:14px 18px;background:rgba(255,255,255,.92);border-radius:12px;color:#111;font-family:"Heros",Helvetica,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.dki__hl-h{margin:0 0 4px;font-size:17px;line-height:1.25;font-weight:500;letter-spacing:-.01em}
+.dki__hl-p{margin:0;font-size:12.5px;line-height:1.45;color:#444}
+@media (max-width:1007px){.dki__hl{left:14px;right:14px;max-width:none;bottom:calc(72px + env(safe-area-inset-bottom));padding:12px 14px}.dki__hl-h{font-size:15px}.dki__hl-p{font-size:11.5px}}
+/* hero location line */
+.hero-loc{margin:10px 0 14px;font-size:12px;line-height:1.5;color:#fff;opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.35)}

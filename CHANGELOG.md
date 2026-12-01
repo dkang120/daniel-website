@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01 — Audit fixes: numbers, Fitness 19 case, intro headline
+- TMU Business Network: 650+ → 1,000+ members everywhere (home, Work, case, Experience, Ask Daniel); dropped the 54% / 1,200-student framing and the "in 3 months" timeframe; case now says growth came mainly from direct student invites and lists 1–2 events a week.
+- JC in Me: follower growth now +29% (matches the 90-day Instagram screenshot) instead of +51%.
+- ModelLab: removed the per-ad CPCs ($0.19 / $0.30) that didn't reconcile with $14.52 / 45 clicks; Work and home cards now read "3.1% CTR on 2 small Meta tests ($14.52)"; Experience uses 4.4% vs 2.7% instead of "66% higher".
+- New Fitness 19 case page (work/fitness-19/) in the same STAR layout with a 3-photo gallery (club photos from fit19.com + results card); added to Work (04, Fieldnote now 05), home Selected work (replaces Fieldnote), Experience, Ask Daniel, sitemap; home 60% proof links to it.
+- Home hero: supporting line rewritten to the three real proof points; added "Bay Area · Remote, hybrid or in-person · Graduating May 2027".
+- Photocard intro: headline + proof card shows while the prints land.
+- Work intro copy replaces "strategy meets execution".
+
 ## 2026-12-01 — Summer '16 photocard intro
 - Home: a ~3.5s intro on first landing. Eleven real photos slam down as physical prints (polaroids with handwritten captions, orange date stamps, tape, film grain), getting faster, then the last print lands centre and opens into the hero. It always ends on the photo the hero opens on (Uji before noon, the Seoul fitting room after).
 - Plays once per session, only on a fresh landing (not when arriving from another page on the site, not with a #link). Skip button plus Esc/Enter/Space; off for reduced motion; skipped automatically if the prints take over 1.8s to load. Skips are logged to PostHog as `home_intro_skipped`.
