@@ -8,6 +8,7 @@
 - Home hero: supporting line rewritten to the three real proof points; added "Bay Area · Remote, hybrid or in-person · Graduating May 2027".
 - Photocard intro: headline + proof card shows while the prints land.
 - Work intro copy replaces "strategy meets execution".
+- Résumé PDF re-exported from the updated Google Doc (TMU 1,000+, JC +29%, ModelLab CPCs removed); links bumped to ?v=11.
 
 ## 2026-12-01 — Summer '16 photocard intro
 - Home: a ~3.5s intro on first landing. Eleven real photos slam down as physical prints (polaroids with handwritten captions, orange date stamps, tape, film grain), getting faster, then the last print lands centre and opens into the hero. It always ends on the photo the hero opens on (Uji before noon, the Seoul fitting room after).
