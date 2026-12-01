@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 — ModelLab ad results
+- ModelLab card, Experience entry and case study now show the real Meta hook-test results (3.1% CTR vs 1.9% benchmark; red-day hook +66% CTR vs Black Friday), replacing "acquisition test in progress".
+- Skills: added Stripe and UTM Tracking to match the résumé.
+
 ## 2026-11-27 (audit implementation)
 - Preserved the pre-audit site on `backup/pre-audit-2026-11-27`; all work is isolated on `codex/audit-improvements-2026-11-27`.
 - Added a dedicated ModelLab case study with verified live-product facts, clear free/optional Pro pricing, the acquisition funnel and an explicit “test in progress” label instead of unproven campaign results.
