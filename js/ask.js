@@ -13,7 +13,7 @@
       link: ['Read the case', 'work/tmu-business-network/'] },
     { id: 'sell', q: 'Can you actually sell?',
       k: ['sell', 'sales', 'close', 'closing', 'closer', 'quota', 'target', 'convert', 'conversion', 'fitness 19', 'gym'],
-      a: 'Yes. At Fitness 19 I turned 60% of tours into memberships in my first two months, 188% of the monthly target. My approach is simple: they talk 80% of the call, I find the gap, then make the decision easy.',
+      a: 'Yes. At Fitness 19 I sell 15 memberships a month and close 60% of my tours, 188% of the monthly target. My approach is simple: they talk 80% of the call, I find the gap, then make the decision easy.',
       link: ['Read the case', 'work/fitness-19/'] },
     { id: 'social', q: 'What have you done in social media?',
       k: ['social', 'instagram', 'content', 'jc in me', 'engagement', 'followers', 'brand', 'rebrand'],

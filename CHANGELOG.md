@@ -8,6 +8,7 @@
 - Home hero: supporting line rewritten to the three real proof points; added "Bay Area · Remote, hybrid or in-person · Graduating May 2027".
 - Photocard intro: headline + proof card shows while the prints land.
 - Work intro copy replaces "strategy meets execution".
+- Fitness 19 (follow-up): single front-desk photo; stats lead with 15 memberships a month; STAR rewritten around overcoming objections; district line removed from case and Experience.
 - Résumé PDF re-exported from the updated Google Doc (TMU 1,000+, JC +29%, ModelLab CPCs removed); links bumped to ?v=11.
 
 ## 2026-12-01 — Summer '16 photocard intro
