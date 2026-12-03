@@ -251,7 +251,7 @@ html:has(.is-ey){scroll-snap-type:none!important}
 /* page-to-page: header swaps instantly (no crossfade/ghosting) and keeps its inverting blend */
 ::view-transition-old(site-header){display:none}
 ::view-transition-new(site-header){animation:none}
-::view-transition-group(site-header){animation:none;mix-blend-mode:difference}
+::view-transition-group(site-header){animation:none}
 ::view-transition-image-pair(site-header){isolation:auto}
 /* letter roll: taller window so accents (RÉSUMÉ) don't bleed in from the copy below */
 .is-ey .roll-c{height:1.5em;margin:-.175em 0}
@@ -261,3 +261,25 @@ html:has(.is-ey){scroll-snap-type:none!important}
 
 /* labels and copy are lowercase site-wide; only header/footer nav stays in caps */
 .is-ey .ey-links a{text-transform:lowercase}
+/* inner pages: solid header so text and photos never show through it (home keeps the inverting blend over the hero) */
+.is-ey.is-inner .header.hd{background:#fff!important;color:var(--ink)!important;mix-blend-mode:normal}
+.is-ey.is-inner .header__burger span{background:var(--ink)}
+::view-transition-group(site-header){mix-blend-mode:normal}
+html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:difference}
+/* beyond captions: one tidy row (no. · title · place), place never wraps; quieter line under it */
+.bt__cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:baseline;line-height:1.3}
+.bt__cap>span:first-child{color:var(--muted)}
+.bt__place{margin-left:0;white-space:nowrap;color:var(--muted)}
+.bt__line{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--soft);max-width:40ch;text-wrap:pretty}
+.bts{row-gap:72px}
+.pg-lede{max-width:46ch;text-wrap:pretty}
+.is-ey .proj__cat{white-space:nowrap}
+@media (max-width:1007px){
+  .bt__cap{grid-template-columns:auto minmax(0,1fr);row-gap:4px}
+  .bt__place{grid-column:2}
+  .bts{row-gap:48px}
+}
+/* nav lowercase too: whole site is lowercase */
+.is-ey .hd__nav a,.is-ey .ft__list a,.is-ey .drawer a{text-transform:lowercase}
+.is-ey.is-inner .header.hd a,.is-ey.is-inner .header.hd sup,.is-ey.is-inner .header.hd p{color:var(--ink)!important}
+.is-ey.is-inner .hd__nav a::before{background:var(--ink)!important}
