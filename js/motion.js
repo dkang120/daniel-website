@@ -34,11 +34,12 @@
   var header = document.getElementById('header');
   if (desktop && header && !reduce) {
     var lastY = window.scrollY, down = 0, hidden = false, ticking = false;
+    var armed = false; ['wheel','touchstart','keydown'].forEach(function (t) { window.addEventListener(t, function () { armed = true; }, { passive: true, once: true }); });
     function set(h) { if (h === hidden) return; hidden = h; header.classList.toggle('header--tuck', h); }
     function onScroll() {
       ticking = false;
       var y = window.scrollY, dy = y - lastY; lastY = y;
-      if (y < 160 || body.classList.contains('no-scroll') || header.contains(document.activeElement)) { down = 0; set(false); return; }
+      if (!armed || y < 160 || body.classList.contains('no-scroll') || header.contains(document.activeElement)) { down = 0; set(false); return; }
       if (dy > 0) { down += dy; if (down > 40) set(true); }
       else if (dy < -4) { down = 0; set(false); }
     }

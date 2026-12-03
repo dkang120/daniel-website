@@ -147,7 +147,7 @@ html:has(.is-ey){scroll-snap-type:none!important}
 /* ===== Cleanup pass (Dec 3): no header clock, nav to the right, all pages in the home-page style ===== */
 .hd__in{grid-template-columns:1fr auto auto;column-gap:clamp(56px,7vw,120px)}
 /* former lowercase copy is set in capitals */
-.is-ey .hd__logo,.is-ey .ey-d,.is-ey .ey-bio,.is-ey .ft__brand,.is-ey .ab__h,.is-ey .ab__body,.is-ey .xp__r,.is-ey .xp__c,.is-ey .xp__k,.is-ey .kw p,.is-ey .pg-h{text-transform:uppercase}
+
 .is-ey .ey-bio{max-width:520px}
 .is-ey .ey-d,.is-ey .ab__h,.is-ey .pg-h{letter-spacing:-1.4px}
 .is-ey .hd__logo{font-size:20px;letter-spacing:-.04em}
@@ -247,3 +247,14 @@ html:has(.is-ey){scroll-snap-type:none!important}
   .is-ey .star__stats{grid-template-columns:repeat(3,auto);column-gap:22px}
   .is-ey .star__stats b{font-size:26px}
 }
+
+/* page-to-page: header swaps instantly (no crossfade/ghosting) and keeps its inverting blend */
+::view-transition-old(site-header){display:none}
+::view-transition-new(site-header){animation:none}
+::view-transition-group(site-header){animation:none;mix-blend-mode:difference}
+::view-transition-image-pair(site-header){isolation:auto}
+/* letter roll: taller window so accents (RÉSUMÉ) don't bleed in from the copy below */
+.is-ey .roll-c{height:1.5em;margin:-.175em 0}
+.is-ey .roll-f{line-height:1.5em}
+/* white under the page crossfade so the blended header never dips to gray mid-swap */
+.is-ey ::view-transition, html:has(.is-ey)::view-transition{background:#fff}
