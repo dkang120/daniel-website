@@ -1,0 +1,91 @@
+/* Motion layer (2026-12-03, after itseileenyang.com, adapted):
+   1. letter-roll hover on header and footer links (desktop, fine pointer)
+   2. header tucks away on scroll down and returns on scroll up (desktop)
+   3. Lenis smooth wheel scrolling (desktop; native touch scrolling on phones is untouched)
+   4. screen-recording loops play only while on screen
+   All of it is off with prefers-reduced-motion. */
+(function () {
+  function mq(q) { return window.matchMedia(q).matches; }
+  var reduce = mq('(prefers-reduced-motion: reduce)');
+  var desktop = mq('(min-width: 1008px)');
+  var fine = mq('(hover: hover) and (pointer: fine)');
+  var doc = document.documentElement, body = document.body;
+
+  /* 1. Letter roll: each character slides up and is replaced by its copy, 22ms apart */
+  if (fine && !reduce && window.CSS && CSS.supports('height', '1lh')) {
+    [].forEach.call(document.querySelectorAll('.header .nav a, .footer__col a'), function (a) {
+      if (a.children.length) return;
+      var text = a.textContent.trim(); if (!text) return;
+      var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+      var roll = document.createElement('span'); roll.className = 'roll'; roll.setAttribute('aria-hidden', 'true');
+      Array.from(text).forEach(function (ch, i) {
+        var c = document.createElement('span'); c.className = 'roll-c'; c.style.setProperty('--i', i);
+        var inner = document.createElement('span'); inner.className = 'roll-i';
+        var face = ch === ' ' ? ' ' : ch;
+        inner.innerHTML = '<span class="roll-f"></span><span class="roll-f"></span>';
+        inner.children[0].textContent = face; inner.children[1].textContent = face;
+        c.appendChild(inner); roll.appendChild(c);
+      });
+      a.textContent = ''; a.appendChild(sr); a.appendChild(roll); a.classList.add('has-roll');
+    });
+  }
+
+  /* 2. Header tucks away after 40px of downward scroll, returns on any scroll up */
+  var header = document.getElementById('header');
+  if (desktop && header && !reduce) {
+    var lastY = window.scrollY, down = 0, hidden = false, ticking = false;
+    function set(h) { if (h === hidden) return; hidden = h; header.classList.toggle('header--tuck', h); }
+    function onScroll() {
+      ticking = false;
+      var y = window.scrollY, dy = y - lastY; lastY = y;
+      if (y < 160 || body.classList.contains('no-scroll') || header.contains(document.activeElement)) { down = 0; set(false); return; }
+      if (dy > 0) { down += dy; if (down > 40) set(true); }
+      else if (dy < -4) { down = 0; set(false); }
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    header.addEventListener('focusin', function () { set(false); });
+  }
+
+  /* 3. Lenis smooth wheel scrolling; pauses while the intro, menu, résumé preview or any dialog is open */
+  if (desktop && !reduce && window.Lenis) {
+    var lenis = new window.Lenis({
+      lerp: 0.11, smoothWheel: true, autoRaf: true, allowNestedScroll: true,
+      prevent: function (n) { return !!(n.matches && n.matches('dialog, [role="dialog"], .rsm, .drawer, iframe, textarea')); }
+    });
+    window.__lenis = lenis;
+    var stopped = false;
+    /* the site's own scrollIntoView calls (screen rail, Work index, carousels) go through Lenis so the two never fight */
+    var nativeSIV = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (o) {
+      if (stopped || this.closest('dialog, [role="dialog"], .drawer')) return nativeSIV.apply(this, arguments);
+      o = (o && typeof o === 'object') ? o : { block: o === false ? 'end' : 'start' };
+      var r = this.getBoundingClientRect(), vh = window.innerHeight, y = window.scrollY + r.top, block = o.block || 'start';
+      if (block === 'center') y -= (vh - r.height) / 2;
+      else if (block === 'end') y -= vh - r.height;
+      else if (block === 'start') y -= (parseFloat(getComputedStyle(this).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0);
+      else if (r.top >= 0 && r.bottom <= vh) return;
+      lenis.scrollTo(Math.max(0, y), { immediate: o.behavior !== 'smooth', duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+    };
+    setInterval(function () {
+      var lock = doc.classList.contains('dk-intro') || body.classList.contains('no-scroll') || !!document.querySelector('dialog[open]');
+      if (lock && !stopped) { lenis.stop(); stopped = true; }
+      else if (!lock && stopped) { lenis.start(); stopped = false; }
+    }, 120);
+  }
+
+  /* 4. Screen-recording loops: play while at least a quarter is visible, pause otherwise.
+     Reduced motion or Save-Data keeps the still poster. */
+  var vids = [].slice.call(document.querySelectorAll('video.loop'));
+  var save = navigator.connection && navigator.connection.saveData;
+  if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { v.muted = true; io.observe(v); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) vids.forEach(function (v) { v.pause(); }); });
+  }
+})();

@@ -808,3 +808,45 @@ html.dk-intro .hero-intro{animation:none}
 }
 @media (prefers-reduced-motion:reduce){.hang-tab{transition:none}.hang{animation:none}}
 @media print{.hang-tab,.hang{display:none!important}}
+
+/* ===== 2026-12-03 Motion layer + video mockups (js/motion.js; after itseileenyang.com, adapted) ===== */
+:root{--ease-quint:cubic-bezier(.22,1,.36,1)}
+/* letter roll */
+.roll{display:inline-flex;white-space:nowrap}
+.roll-c{display:inline-block;height:1lh;overflow:hidden;vertical-align:top}
+.roll-i{display:flex;flex-direction:column;transition:transform .52s var(--ease-quint);transition-delay:calc(var(--i,0) * 22ms)}
+.roll-f{display:block}
+a.has-roll:hover .roll-i,a.has-roll:focus-visible .roll-i{transform:translateY(-50%)}
+.nav a.has-roll{text-decoration:none!important}
+.nav a.has-roll:not(.nav__cta){background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease-quint),color .2s ease-in-out}
+.nav a.has-roll[aria-current]:not(.nav__cta){background-size:100% 1px}
+/* header tucks away on scroll down (desktop) */
+.header{transition:transform .5s var(--ease-quint),color .3s ease-in-out,background-color .3s ease-in-out}
+.header.header--tuck{transform:translateY(-100%)}
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+/* device mockups with screen-recording loops */
+.mock{display:block;position:relative}
+.mock__screen{display:block;position:relative;overflow:hidden;background:#111}
+.mock video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.mock--laptop{background:#1d1b19;padding:1.1% 1.1% 1.6%;border-radius:12px 12px 4px 4px;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.mock--laptop .mock__screen{aspect-ratio:1440/900;border-radius:3px}
+.mock--laptop::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-10px;height:10px;border-radius:0 0 10px 10px;background:linear-gradient(#d9d6d4,#b9b5b2)}
+.mock--phone{background:#1d1b19;padding:5px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.mock--phone .mock__screen{aspect-ratio:390/844;border-radius:19px}
+.card__img{position:relative}
+.card__img--mock{container-type:size}
+.card__img--mock .mock--laptop{position:absolute;left:50%;bottom:24px;width:min(calc(100cqw - 120px),calc((100cqh - 60px) * 1.56));transform:translateX(-50%);transition:transform .6s var(--ease,ease)}
+.card a:hover .card__img--mock .mock--laptop{transform:translateX(-50%) scale(1.02)}
+.mock--over{position:absolute;top:50%;left:50%;height:84%;width:auto;aspect-ratio:400/854;transform:translate(-50%,-50%);transition:transform .6s var(--ease,ease)}
+.mock--over .mock__screen{height:100%}
+.card a:hover .mock--over{transform:translate(-50%,-50%) scale(1.03)}
+.sel__grid video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;background:#111;border-radius:14px;transition:transform .5s var(--ease,ease)}
+/* Fieldnote case: 16:9 deck slides in the card stack, phone loop under Storefront */
+.cs--w .cs__card{aspect-ratio:16/9;margin-top:-21.375%;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.10)}
+.fn-store{display:flex;align-items:flex-end;gap:20px;margin:18px 0 4px}
+.fn-store .mock--phone{flex:none;width:118px}
+.fn-store figcaption{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-s,12px);color:var(--light)}
+.fn-store figcaption span{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.header.header--tuck{transform:none}}

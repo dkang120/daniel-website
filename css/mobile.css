@@ -298,3 +298,6 @@ html:has(.m-pagehead){scroll-padding-top:calc(var(--hh) + var(--th))}
 /* five cards: the fifth starts its own screen */
 .card:nth-child(4){margin-bottom:78px}
 .card:nth-child(5){scroll-margin-top:54px}
+/* Fieldnote deck slides (16:9) in the card stack */
+.cs--w .cs__card{--w:min(84vw,60vh);width:var(--w);left:calc(50% - var(--w) / 2);margin-top:calc(var(--w) * -.28125 - 12px)}
+.fn-store .mock--phone{width:128px}

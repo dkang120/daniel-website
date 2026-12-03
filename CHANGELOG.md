@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 — Motion layer, video mockups, Fieldnote case on the shared template
+- Letter-roll hover on header and footer links (desktop): each letter slides up and swaps in, 22ms apart. Current page keeps its underline.
+- Header tucks away after a short scroll down and comes back on any scroll up (desktop). Home still recolours over the hero photos as before.
+- Lenis smooth wheel scrolling on desktop (self-hosted js/vendor/lenis.min.js, MIT). It pauses while the intro, menu, résumé preview or any dialog is open, and the site's own scrollIntoView calls (Work index, screen rail) run through it. Phones keep native scrolling. Off with reduced motion. Reverses the 11-27 "native scrolling" note; to undo, remove the two script tags.
+- Screen-recording loops: ModelLab (laptop frame) on the Work feature card and home Selected work; the Fieldnote storefront in a phone over the deck on the Work card and the case page. Loops are real recordings of the live sites (media/, 150–370KB), load only when on screen, pause off screen, and keep the still poster with reduced motion or Save-Data.
+- Fieldnote case page rebuilt on the same STAR template as ModelLab, TMU, JC in Me and Fitness 19: deck slides in the card stack (7 slides, 16:9), meta row, "What exists now" stats, Challenge / Brand / Storefront / Outcome, then Next: ModelLab. The live-site iframe is replaced by the phone loop. Old "duo" layout no longer used on this page.
+- Copy-email on desktop already existed (11-27); unchanged.
+
 ## 2026-12-01 — Side project hanger: Bloom spec deck
 - New "Side project" tab on the right edge of every page (above Ask Daniel). It slides in after a bit of scrolling (or 4s), never during the homepage intro, with one gentle peek per session.
 - Clicking it opens a small card: deck cover, "Side project · Spec work", a one-line description marked "Not client work", and a link to the PDF (assets/Bloom-Spec-Daniel-Kang.pdf, 24 slides). Esc, the × or a click outside closes it; it and Ask Daniel close each other.
