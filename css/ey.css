@@ -283,3 +283,40 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 .is-ey .hd__nav a,.is-ey .ft__list a,.is-ey .drawer a{text-transform:lowercase}
 .is-ey.is-inner .header.hd a,.is-ey.is-inner .header.hd sup,.is-ey.is-inner .header.hd p{color:var(--ink)!important}
 .is-ey.is-inner .hd__nav a::before{background:var(--ink)!important}
+/* ===== Dec 3: sentence case beyond the home page; chrome (header/footer) stays lowercase ===== */
+.is-ey.is-inner main,.is-ey.is-inner main *{text-transform:none!important}
+
+/* home: stats and links on one 3-column grid, each link under its stat */
+.ey-proof,.ey-links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;max-width:520px;padding-left:0!important}
+.ey-proof{margin:32px 0 0;padding:20px 0 0!important;border-top:1px solid var(--line)}
+.ey-proof a{gap:0}
+.ey-proof b{margin-bottom:12px}
+.ey-proof .lbl{line-height:16px}
+.ey-proof .ey-src{color:var(--ink-2)}
+.ey-links{margin:24px 0 0;padding-top:16px!important;border-top:1px solid var(--line);row-gap:0}
+.ey-links a{justify-self:start}
+.is-ey .ey-links a::before{display:none}
+.is-ey .ey-links a{transition:color .2s var(--q)}
+.is-ey .ey-links a:hover{color:var(--accent)}
+
+/* footer: brand + three labelled columns aligned to the header's right edge, base row with © and back to top */
+.ft__grid{grid-template-columns:1fr auto auto auto!important;column-gap:clamp(56px,7vw,120px)!important;padding-top:24px!important;align-items:start}
+.ft__brand{color:var(--ink)!important}
+.ft__meta{margin:12px 0 0;display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.ft__h{margin:0 0 12px;color:var(--muted)}
+.ft__col .ft__list{gap:4px}
+.is-ey .ft__list a{color:var(--ink-2)}
+.is-ey .ft__list a:hover{color:var(--accent)}
+.ft__col{min-width:96px}
+.ft__base{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted)}
+.ft__top{color:var(--muted);text-decoration:none;transition:color .2s var(--q)}
+.ft__top:hover{color:var(--ink)}
+.is-ey .ft__list a::before{left:-14px;width:7px;height:7px;margin-top:-3.5px}
+@media (max-width:1007px){
+  .ft__grid{grid-template-columns:repeat(3,auto)!important;row-gap:40px;column-gap:40px!important;justify-content:start}
+  .ft__id{grid-column:1/-1}
+  .ft__base{margin-top:48px}
+  .ey-proof,.ey-links{max-width:none;column-gap:16px}
+}
+.is-ey .footer.ft{min-height:0!important;height:auto!important}
+@media (max-width:1007px){.ft__grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:16px!important}}
