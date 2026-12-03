@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-03 (5) — Cleanup: Eileen's page set, home-page style everywhere
+- Pages now match her structure: Home (with the work rows), About, Beyond, plus the five case studies. Experience, Skills, Recommendation, Core Values, Contact, the Work index and the desk preview became redirects (old links still land on the right spot: About #experience / #kind-words / #contact, or Home #work). Sitemap updated.
+- About rebuilt like hers: label, "Hi! I'm Daniel", four short paragraphs, portrait; then an experience list, credentials and two recommendation quotes.
+- Beyond rebuilt as 3-up 4:5 tiles with the project caption line.
+- Case pages: text column left, sticky media tile right (the home hero's layout); mono labels, hairline sections, rose bullets.
+- Header: clock removed, nav moved to the right (Work · About | Beyond · Résumé ↗). Footer: no next-page card; email, résumé, spec work (Bloom PDF) and LinkedIn.
+- Removed: Ask Daniel widget, side-project tab (Bloom now lives in the footer as "spec work ↗"), desk files.
+- Copy that was lowercase is now set in capitals.
+
 ## 2026-12-03 (4) — Site-wide restyle on Eileen Yang's measured style system
 - Backup of the previous site: branch `backup/pre-eileen-2026-12-03`.
 - New css/ey.css (loaded last on every page): her palette (#0f0f0f / #4c4c4c / #6f6f7a / #f0f0f2 / #efefef), 1498px container with 20px gutters, 48px/-1.4px display, 16/20 body, 12px uppercase mono labels (+.02em), 12px tile radius, 24/96px rhythm, one easing curve.
