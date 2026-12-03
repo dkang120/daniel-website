@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-03 (4) — Site-wide restyle on Eileen Yang's measured style system
+- Backup of the previous site: branch `backup/pre-eileen-2026-12-03`.
+- New css/ey.css (loaded last on every page): her palette (#0f0f0f / #4c4c4c / #6f6f7a / #f0f0f2 / #efefef), 1498px container with 20px gutters, 48px/-1.4px display, 16/20 body, 12px uppercase mono labels (+.02em), 12px tile radius, 24/96px rhythm, one easing curve.
+- Kept Daniel's: TeX Gyre Heros (instead of Neue Haas), Geist Mono for labels (instead of Martian Mono, self-hosted, OFL), rose accent markers, his layouts, proof numbers, photocard intro and photo gallery.
+- Header on every page: blend-inverting 5-column grid (wordmark · work/about · experience/beyond · résumé/contact · live San Ramon clock), letter-roll + 9px square marker, tucks on scroll; mobile gets a two-line burger.
+- Footer on every page: next-page link, hairline, brand + clock, mono link lists, copy-to-clipboard email.
+- Home: bio-first hero (name, one-paragraph story with linked projects, 155K+ / 1,000+ / 60%) beside the photo gallery tile, then the same two-tile project rows as Work. Old hero overlay, mobile intro and Selected work grid removed.
+- Project captions now mono: number, name, result, [ category ].
+- Mobile snap scrolling turned off site-wide.
+
 ## 2026-12-03 (3) — The desk (preview at /desk/, not linked yet)
 - New page desk/ (noindex, not in nav or sitemap): the site as one workspace. The open notebook in the middle carries the first-10-seconds job: name, "Social media marketer who can close.", school, location, and the three proof numbers (155K+, 1,000+, 60%) with See the work / Résumé / Get in touch.
 - Ten objects, each holding real content: laptop (ModelLab, live screen loop), phone (JC in Me Insights), membership card (Fitness 19), event badge (TMU), folder (Fieldnote + Bloom spec), résumé page (the real PDF), polaroids (photos), journal (core values), envelope (recommendation letters), business card (contact). Taped labels name each one, so nothing depends on hover.

@@ -13,7 +13,7 @@
 
   /* 1. Letter roll: each character slides up and is replaced by its copy, 22ms apart */
   if (fine && !reduce && window.CSS && CSS.supports('height', '1lh')) {
-    [].forEach.call(document.querySelectorAll('.header .nav a, .footer__col a'), function (a) {
+    [].forEach.call(document.querySelectorAll('.header .nav a, .footer__col a, .hd__nav a, .ft__list a, .ey-links a'), function (a) {
       if (a.children.length) return;
       var text = a.textContent.trim(); if (!text) return;
       var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
@@ -71,6 +71,14 @@
       if (lock && !stopped) { lenis.stop(); stopped = true; }
       else if (!lock && stopped) { lenis.start(); stopped = false; }
     }, 120);
+  }
+
+  /* 7. Local time in San Ramon (header + footer) */
+  var clocks = [].slice.call(document.querySelectorAll('[data-clock]'));
+  if (clocks.length) {
+    var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZoneName: 'short' });
+    var tick = function () { var t = fmt.format(new Date()).replace(/^24/, '00'); clocks.forEach(function (c) { c.textContent = t; c.setAttribute('aria-label', 'local time ' + t); }); };
+    tick(); setInterval(tick, 1000);
   }
 
   /* 5. Work projects rise in as they reach the screen (ones already on screen at load stay put) */
