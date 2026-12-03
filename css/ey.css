@@ -320,3 +320,6 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 }
 .is-ey .footer.ft{min-height:0!important;height:auto!important}
 @media (max-width:1007px){.ft__grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:16px!important}}
+/* thumbnails: every project uses the same inset frames on the gray tile (screen 16:10 + tall portrait) */
+.scr--photo img{object-position:50% 50%}
+.is-ey .scr--phone{border-radius:14px}
