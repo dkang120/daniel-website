@@ -323,3 +323,18 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 /* thumbnails: every project uses the same inset frames on the gray tile (screen 16:10 + tall portrait) */
 .scr--photo img{object-position:50% 50%}
 .is-ey .scr--phone{border-radius:14px}
+.is-ey .proj__yr{margin-left:auto;color:var(--muted);white-space:nowrap}
+.is-ey .proj__yr + .proj__cat{margin-left:0}
+/* header/footer type: mono chrome + one oversized condensed wordmark closing every page */
+@font-face{font-family:"DK Narrow";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/archivo-narrow-latin-600-normal.woff2") format("woff2")}
+.is-ey .hd__logo{font-family:var(--mono)!important;font-size:14px!important;font-weight:500;letter-spacing:.02em!important;line-height:1.15!important;margin-top:0!important}
+.ft__brand{font-family:var(--mono)!important;font-size:14px!important;font-weight:500;letter-spacing:.02em!important;line-height:1.15!important}
+.ft__mark{margin:88px 0 0;font-family:"DK Narrow","Heros",sans-serif;font-weight:600;font-size:clamp(72px,19.4vw,292px);line-height:.78;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;user-select:none}
+.ft__mark + .ft__base{margin-top:24px}
+@media (max-width:1007px){.ft__mark{margin-top:56px;font-size:19vw}}
+.ft__mark{font-size:clamp(80px,24.2vw,364px)!important;line-height:.86!important;padding-bottom:.06em;overflow:visible}
+@media (max-width:1007px){.ft__mark{font-size:24vw!important}}
+.ft__id .ft__brand{display:none}
+.ft__id .ft__meta{margin-top:0}
+.ft__mark{font-size:clamp(76px,23.4vw,350px)!important;padding-bottom:.14em}
+@media (max-width:1007px){.ft__mark{font-size:21.6vw!important}}
