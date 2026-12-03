@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 (2) — Work leads with the work
+- Work: the 5-row project index and the zigzag cards are gone. Each project is now two tiles side by side (wide + narrow, 832:543, 24px apart, 96px between projects) with one caption line under them: number, name, key result, category. Phones show the wide tile only.
+- One visual language for every tile: screen recordings and screenshots sit on the tile as "screens" (hairline + soft shadow, the same treatment as the case-page shots); photos run full-bleed. The dark laptop frame and black phone bezels are removed.
+- Tiles: ModelLab desktop + phone loops; TMU mixer + workshop photos; JC in Me posts + the 90-day Insights summary; Fitness 19 front desk + a 60% stat tile; Fieldnote storefront desktop + phone loops. New loops are real recordings of the live sites (media/, 220–280KB).
+- Hover: tiles ease up 2.5%, a rose marker appears by the number, the name nudges right, and a "View case →" label follows the cursor (desktop). Projects below the fold rise in once as they arrive.
+- Home Selected work uses the same tiles (ModelLab as a screen on the tile, TMU mixer photo full-bleed).
+- Fieldnote case: storefront phone uses the same screen style.
+
 ## 2026-12-03 — Motion layer, video mockups, Fieldnote case on the shared template
 - Letter-roll hover on header and footer links (desktop): each letter slides up and swaps in, 22ms apart. Current page keeps its underline.
 - Header tucks away after a short scroll down and comes back on any scroll up (desktop). Home still recolours over the hero photos as before.

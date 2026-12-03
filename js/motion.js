@@ -73,6 +73,30 @@
     }, 120);
   }
 
+  /* 5. Work projects rise in as they reach the screen (ones already on screen at load stay put) */
+  var projs = [].slice.call(document.querySelectorAll('.proj'));
+  if (projs.length && !reduce && 'IntersectionObserver' in window) {
+    var pio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); e.target.classList.remove('is-pre'); pio.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    projs.forEach(function (p) { if (p.getBoundingClientRect().top > window.innerHeight) { p.classList.add('is-pre'); pio.observe(p); } });
+  }
+
+  /* 6. "View case" label follows the cursor over a project (desktop) */
+  if (fine && desktop && projs.length) {
+    var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'View case →';
+    body.appendChild(cur);
+    var cx = 0, cy = 0, tx = 0, ty = 0, raf = null;
+    function loop() { cx += (tx - cx) * (reduce ? 1 : 0.22); cy += (ty - cy) * (reduce ? 1 : 0.22); cur.style.left = cx + 'px'; cur.style.top = cy + 'px'; raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(loop) : null; }
+    projs.forEach(function (p) {
+      var media = p.querySelector('.proj__media');
+      media.addEventListener('mouseenter', function (e) { cx = tx = e.clientX; cy = ty = e.clientY; cur.classList.add('on'); loop(); });
+      media.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      media.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+    });
+    window.addEventListener('scroll', function () { cur.classList.remove('on'); }, { passive: true });
+  }
+
   /* 4. Screen-recording loops: play while at least a quarter is visible, pause otherwise.
      Reduced motion or Save-Data keeps the still poster. */
   var vids = [].slice.call(document.querySelectorAll('video.loop'));
