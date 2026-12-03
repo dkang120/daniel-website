@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 (3) — The desk (preview at /desk/, not linked yet)
+- New page desk/ (noindex, not in nav or sitemap): the site as one workspace. The open notebook in the middle carries the first-10-seconds job: name, "Social media marketer who can close.", school, location, and the three proof numbers (155K+, 1,000+, 60%) with See the work / Résumé / Get in touch.
+- Ten objects, each holding real content: laptop (ModelLab, live screen loop), phone (JC in Me Insights), membership card (Fitness 19), event badge (TMU), folder (Fieldnote + Bloom spec), résumé page (the real PDF), polaroids (photos), journal (core values), envelope (recommendation letters), business card (contact). Taped labels name each one, so nothing depends on hover.
+- Clicking an object (or a proof number) opens a side sheet with the role, numbers, a preview and the full case study link; "Also on the desk" links related objects. Deep links: /desk/#modellab etc. Esc or the backdrop returns to the desk.
+- Opened objects get a rose dot and a counter tracks how much of the desk you've seen (kept in this browser, "tidy up" resets). The matcha is just a matcha.
+- Phones get the notebook first, then the objects as a two-column grid with a bottom sheet.
+- PostHog events: desk_object_open, desk_link_click, desk_matcha.
+
 ## 2026-12-03 (2) — Work leads with the work
 - Work: the 5-row project index and the zigzag cards are gone. Each project is now two tiles side by side (wide + narrow, 832:543, 24px apart, 96px between projects) with one caption line under them: number, name, key result, category. Phones show the wide tile only.
 - One visual language for every tile: screen recordings and screenshots sit on the tile as "screens" (hairline + soft shadow, the same treatment as the case-page shots); photos run full-bleed. The dark laptop frame and black phone bezels are removed.
