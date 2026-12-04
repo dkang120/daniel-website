@@ -100,6 +100,16 @@
       setTimeout(function () { busy = false; }, red.matches ? 0 : 720);
     }
     cs.addEventListener('click', function () { if (moved) { moved = false; return; } next(-1); });
+    if (n > 1) {
+      var ctl = document.createElement('div'); ctl.className = 'gctl gctl--cs';
+      ctl.innerHTML = '<button type="button" class="gctl__b" aria-label="Previous photo">←</button><span class="gctl__n" aria-hidden="true"></span><button type="button" class="gctl__b" aria-label="Next photo">→</button>';
+      cs.parentNode.appendChild(ctl);
+      var cn = ctl.querySelector('.gctl__n');
+      var cnt = function () { cn.textContent = (top + 1) + ' / ' + n; };
+      cnt(); new MutationObserver(cnt).observe(cs, { subtree: true, attributes: true, attributeFilter: ['data-p'] });
+      ctl.children[0].addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+      ctl.children[2].addEventListener('click', function (e) { e.stopPropagation(); next(-1); });
+    }
     cs.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); next(-1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
     });
@@ -319,6 +329,20 @@
   }
 
   hero.addEventListener('click', function () { go(1); });
+  /* labeled previous / next buttons + visible position (keyboard and screen readers get real controls) */
+  (function () {
+    var ctl = document.createElement('div'); ctl.className = 'gctl';
+    ctl.innerHTML = '<button type="button" class="gctl__b" aria-label="Previous photo">←</button><span class="gctl__n"></span><button type="button" class="gctl__b" aria-label="Next photo">→</button>';
+    hero.appendChild(ctl);
+    var cn = ctl.querySelector('.gctl__n');
+    function cnt() { var i = slides.findIndex(function (s) { return s.getAttribute('aria-hidden') === 'false'; }); cn.textContent = (i + 1) + ' / ' + slides.length; }
+    cnt();
+    ctl.addEventListener('click', function (e) { e.stopPropagation(); });
+    ctl.addEventListener('pointerdown', function (e) { e.stopPropagation(); more.hide(); });
+    ctl.children[0].addEventListener('click', function () { go(-1); });
+    ctl.children[2].addEventListener('click', function () { go(1); });
+    new MutationObserver(cnt).observe(hero, { subtree: true, attributes: true, attributeFilter: ['aria-hidden'] });
+  })();
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { setMenu(false); return; }
     if (e.altKey || e.ctrlKey || e.metaKey || !d.hidden) return;
