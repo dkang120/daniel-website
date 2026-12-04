@@ -420,3 +420,10 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
   .is-ey .cs-dots{left:auto!important;width:auto!important}
   .is-ey .star__stats li{grid-column:auto!important;min-width:0}
 }
+/* slide/screen galleries (Bloom, video research): show the whole slide, never crop */
+.is-ey .pdp__gallery--wide .cs__card{aspect-ratio:16/9!important;margin-top:-21.375%!important}
+.is-ey .pdp__gallery--wide .cs__card img{object-fit:contain!important;background:transparent}
+@media (max-width:1007px){
+  .is-ey .pdp__gallery--wide,.is-ey .pdp--story .pdp__gallery--wide{aspect-ratio:16/9!important}
+  .is-ey .pdp__gallery--wide .cs__card{margin-top:0!important;aspect-ratio:auto!important}
+}
