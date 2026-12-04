@@ -326,6 +326,7 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 .is-ey .proj__yr{margin-left:auto;color:var(--muted);white-space:nowrap}
 .is-ey .proj__yr + .proj__cat{margin-left:0}
 /* header/footer type: mono chrome + one oversized condensed wordmark closing every page */
+@font-face{font-family:"DK Narrow";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/archivo-narrow-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"DK Narrow";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/archivo-narrow-latin-600-normal.woff2") format("woff2")}
 .is-ey .hd__logo{font-family:var(--mono)!important;font-size:14px!important;font-weight:500;letter-spacing:.02em!important;line-height:1.15!important;margin-top:0!important}
 .ft__brand{font-family:var(--mono)!important;font-size:14px!important;font-weight:500;letter-spacing:.02em!important;line-height:1.15!important}
@@ -469,7 +470,7 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
   .is-ey .proj__tile--w{aspect-ratio:4/3!important}
   .is-ey .proj__tile--w .scr--desk{width:84%}
   /* desktop header: name in the narrow face (matches the footer), nav in the site sans */
-  .is-ey .hd__logo{font-family:"DK Narrow","Heros",sans-serif!important;font-weight:600!important;font-size:22px!important;letter-spacing:-.02em!important;line-height:1!important}
+  .is-ey .hd__logo{font-family:"DK Narrow","Heros",sans-serif!important;font-weight:400!important;font-size:22px!important;letter-spacing:-.02em!important;line-height:1!important}
   .is-ey .hd__nav a,.is-ey .hd__nav sup{font-family:"Heros",Helvetica,Arial,sans-serif!important;letter-spacing:0!important}
   .is-ey .hd__nav a{font-size:14px!important;line-height:1.3!important}
 }
