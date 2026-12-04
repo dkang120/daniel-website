@@ -458,3 +458,6 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 .ey-role + .ey-bio{margin-top:10px!important;color:var(--soft)}
 @media (max-width:1007px){.ey-role{font-size:19px}}
 .hero .gctl{top:16px;bottom:auto}
+.is-ey .btn--deck{background:var(--ink)!important;color:#fff!important;margin-right:8px}
+.is-ey .btn--deck:hover{background:var(--accent)!important;border-color:var(--accent)!important}
+.is-ey .pdp__body>.btn--deck + .btn{margin-left:0}
