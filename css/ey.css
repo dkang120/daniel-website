@@ -507,3 +507,22 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 .scr--port{border-radius:6px}
 .scr--port img{object-fit:cover;object-position:50% 0}
 .proj__card.scr--port{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+
+/* Matcha cursor (js/cursor.js) — mirrors itseileenyang.com's cursor layers */
+html.custom-cursor,html.custom-cursor *{cursor:none!important}
+html.custom-cursor.cursor-text,html.custom-cursor.cursor-text *{cursor:text!important}
+.mc-sp,.mc-dot{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
+.mc-sp{z-index:2147483600}
+.mc-dot{z-index:2147483601;mix-blend-mode:difference}
+.mc-sp__img{display:block;height:30px;width:auto;margin:10px 0 0 14px;image-rendering:pixelated;user-select:none;opacity:0;transform:scale(1);transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.mc-dot__sq{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#fff;opacity:0;transform:scale(1);transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mc-lbl{position:absolute;left:0;top:0;white-space:nowrap;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.34,1.4,.64,1)}
+html.mc-vis .mc-sp__img{opacity:1}
+html.mc-vis .mc-dot__sq{opacity:1}
+html.mc-grow .mc-sp__img{transform:scale(1.1)}
+html.mc-grow .mc-dot__sq{transform:scale(1.25)}
+html.mc-down .mc-sp__img{transform:scale(.85);transition-duration:.12s}
+html.mc-down .mc-dot__sq{transform:scale(.7);transition-duration:.12s}
+html.mc-lbl-on .mc-dot__sq,html.mc-txt .mc-dot__sq{opacity:0;transform:scale(0)}
+html.mc-vis.mc-lbl-on .mc-lbl{opacity:1;transform:translate(-50%,-50%) scale(1)}
+html.mc-lbl-on.mc-down .mc-lbl{transform:translate(-50%,-50%) scale(.9)}
