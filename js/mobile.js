@@ -75,17 +75,24 @@
         (e.target._rv || []).forEach(function (el) { el.classList.add('in'); });
       }
     });
-    /* current = the screen whose top is nearest the header */
-    var best = 0, bd = Infinity, hh = 50;
-    screens.forEach(function (s, k) { var d = Math.abs(s.getBoundingClientRect().top - hh); if (d < bd) { bd = d; best = k; } });
-    setCurrent(best);
+    queueTrack();
   }, { threshold: [0, 0.35, 0.6, 1] });
   screens.forEach(function (s) { io.observe(s); });
-  window.addEventListener('scroll', function () {
-    var best = 0, bd = Infinity;
-    screens.forEach(function (s, k) { var d = Math.abs(s.getBoundingClientRect().top - 50); if (d < bd) { bd = d; best = k; } });
-    setCurrent(best);
-  }, { passive: true });
+  var tracking = false;
+  function queueTrack() {
+    if (tracking || !dots.length) return;
+    tracking = true;
+    requestAnimationFrame(function () {
+      tracking = false;
+      var best = 0, distance = Infinity;
+      screens.forEach(function (screen, index) {
+        var top = Math.abs(screen.getBoundingClientRect().top - 50);
+        if (top < distance) { distance = top; best = index; }
+      });
+      setCurrent(best);
+    });
+  }
+  window.addEventListener('scroll', queueTrack, { passive: true });
 
   /* ---- home: solid header once past the photo; dots + one-time hint on the hero ---- */
   var hero = document.querySelector('.hero');

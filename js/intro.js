@@ -20,10 +20,11 @@
     ['11-hero-2', 'uji', 'print']
   ];
   // the last print is whichever photo the hero opens on (main.js: Uji before noon, the Seoul fitting room after)
-  if (new Date().getHours() >= 12) { var uji = CARDS.pop(), seoul = CARDS.shift(); CARDS.unshift(uji); CARDS.push(seoul); }
+  if (root.dataset.openingPhoto === '3') { var uji = CARDS.pop(), seoul = CARDS.shift(); CARDS.unshift(uji); CARDS.push(seoul); }
   var STAMPS = ["'16 6 18", "'16 7 04", "'16 7 22", "'16 8 09"];
   var GAPS = [360, 300, 250, 210, 180, 160, 140, 130, 120, 460];
 
+  var vw = innerWidth, vh = innerHeight, mob = vw < 1008;
   var box = document.createElement('div');
   box.className = 'dki';
   box.setAttribute('aria-hidden', 'true');
@@ -41,9 +42,10 @@
   skip.textContent = 'Skip intro';
   document.body.appendChild(box);
   document.body.appendChild(skip);
+  var regions = document.querySelectorAll('header, main, footer, .skip-link');
+  regions.forEach(function (region) { region.inert = true; });
 
   var timers = [], ended = false;
-  var vw = innerWidth, vh = innerHeight, mob = vw < 1008;
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   var els = CARDS.map(function (c, i) {
@@ -102,8 +104,11 @@
     if (ended) return;
     ended = true;
     timers.forEach(clearTimeout);
+    var restoreFocus = document.activeElement === skip;
     skip.style.display = 'none';
     root.classList.remove('dk-intro');
+    regions.forEach(function (region) { region.inert = false; });
+    if (restoreFocus) document.querySelector('.skip-link')?.focus();
     if (instant) { cleanup(); return; }
 
     // the last print opens up into the real hero photo
@@ -129,7 +134,12 @@
     }, 760);
   }
 
-  function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skipIt(); } }
+  function onKey(e) {
+    if (e.key === 'Escape' || (e.target === document.body && (e.key === 'Enter' || e.key === ' '))) {
+      e.preventDefault();
+      skipIt();
+    }
+  }
   function skipIt() {
     try { if (window.posthog && posthog.capture) posthog.capture('home_intro_skipped'); } catch (e) {}
     end(true);
