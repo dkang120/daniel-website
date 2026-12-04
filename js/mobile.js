@@ -124,7 +124,7 @@
     var paint = function () {
       var top = cards.findIndex(function (c) { return c.dataset.p === '0'; });
       [].forEach.call(bar.querySelectorAll('i'), function (d, i) { d.classList.toggle('on', i === top); });
-      lab.textContent = (top + 1) + ' / ' + n + (top === 0 ? ' · swipe' : '');
+      lab.textContent = n > 1 ? (top + 1) + ' / ' + n : '';
     };
     paint();
     new MutationObserver(paint).observe(cs, { subtree: true, attributes: true, attributeFilter: ['data-p'] });
