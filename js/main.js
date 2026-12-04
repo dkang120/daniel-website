@@ -14,9 +14,28 @@
   var d = document.getElementById('drawer');
   var b = document.querySelector('.header__burger');
   var c = document.querySelector('.drawer__close');
-  function setMenu(o) { d.hidden = !o; b.setAttribute('aria-expanded', o); document.body.classList.toggle('no-scroll', o); }
+  function setMenu(open) {
+    if (d.hidden === !open) return;
+    d.hidden = !open;
+    b.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('no-scroll', open);
+    document.querySelectorAll('header, main, footer, .skip-link').forEach(function (region) { region.inert = open; });
+    (open ? c : b).focus();
+  }
   b.addEventListener('click', function () { setMenu(true); });
   c.addEventListener('click', function () { setMenu(false); });
+  d.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab') return;
+    var links = d.querySelectorAll('a[href]');
+    var lastLink = links[links.length - 1];
+    if (event.shiftKey && document.activeElement === c) {
+      event.preventDefault();
+      lastLink.focus();
+    } else if (!event.shiftKey && document.activeElement === lastLink) {
+      event.preventDefault();
+      c.focus();
+    }
+  });
 
 
   /* Letter of recommendation dialog */
@@ -147,20 +166,55 @@
   var DUR = 560, EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
   function tone(i) { document.body.classList.toggle('hero-dark', slides[i].dataset.tone === 'dark'); }
-  /* open on the photo that fits the visitor's time of day */
+  /* Keep the opening choice in sync with the early image preload. */
   var hr = new Date().getHours();
   var part = hr >= 5 && hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : hr < 21 ? 'evening' : 'night';
-  /* always open on Uji (mornings) or the Acne Studios fitting room (every other time), and make that photo #1 */
-  var pick = hr < 12 ? 0 : 2;                            /* 12am–12pm Uji, 12pm–12am Acne Studios (Seoul). DOM order: 0 Uji, 1 Nara, 2 Seoul, … */
-  if (pick && slides[pick]) {
-    slides[pick].parentNode.insertBefore(slides[pick], slides[0]);
-    slides = [].slice.call(hero.querySelectorAll('.hero__slide'));
-    var fi = slides[0].querySelector('.hero__img'); if (fi) fi.setAttribute('fetchpriority', 'high');
+  var pick = document.documentElement.dataset.openingPhoto === '3' ? 2 : 0;
+  if (pick) {
+    hero.insertBefore(slides[pick], slides[0]);
+    slides.unshift(slides.splice(pick, 1)[0]);
   }
   var START = 0;
-  cur = START;
-  slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i === START ? 'false' : 'true'); });
-  slides[START].classList.add('is-active'); tone(START);
+  slides.forEach(function (slide, i) {
+    slide.classList.toggle('is-active', i === START);
+    slide.setAttribute('aria-hidden', i !== START);
+    slide.setAttribute('aria-label', (i + 1) + ' of ' + slides.length);
+  });
+  tone(START);
+
+  function loadSlide(slide, priority) {
+    var img = slide.querySelector('img.hero__img');
+    if (!img.srcset) {
+      img.fetchPriority = priority;
+      img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+    } else if (priority === 'high') {
+      img.fetchPriority = priority;
+    }
+    if (slide.classList.contains('hero__slide--fit') && innerWidth < 1008) {
+      if (!slide.blurImage) {
+        var blur = slide.blurImage = new Image();
+        blur.src = new URL(img.dataset.src.replace('-2000.', '-900.'), document.baseURI);
+        slide.style.setProperty('--slide-blur', 'url("' + blur.src + '")');
+      }
+    }
+    var decoded = img.complete && img.naturalWidth;
+    if (decoded && (!slide.blurImage || slide.blurImage.complete)) return null;
+    return Promise.all([img, slide.blurImage].filter(Boolean).map(function (image) {
+      return image.decode().catch(function () {});
+    }));
+  }
+
+  loadSlide(slides[START], 'high');
+  // Make the next frame ready for the existing first-visit hint without competing with the opening image.
+  if (!reduce.matches) {
+    try {
+      if (!localStorage.getItem('dk-hero-nudged') && !document.documentElement.classList.contains('dk-intro')) {
+        window.setTimeout(function () { loadSlide(slides[1], 'low'); }, 1600);
+      }
+    } catch (e) {}
+  }
+
   /* hand-drawn doodles of Daniel's life (matcha, soft serve, travel, fitness, golf) orbit his head on the opening photo */
   (function () {
     var img = slides[START].querySelector('.hero__img');
@@ -253,8 +307,14 @@
         });
       } catch (e) {}
     }
-    if (img.complete) place(); else img.addEventListener('load', place);
-    window.addEventListener('resize', place);
+    var frame = null;
+    function queuePlacement() {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(function () { frame = null; place(); });
+    }
+    if (img.complete) queuePlacement();
+    else img.addEventListener('load', queuePlacement);
+    window.addEventListener('resize', queuePlacement);
   })();
 
   /* desktop: whimsical "there's more" hint, leaves after the first click/swipe/key */
@@ -280,7 +340,14 @@
     hero.appendChild(el); hero.classList.add('has-board');
     var CH = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ,.', tiles = [], timers = [];
     function tile() { var t = document.createElement('span'); t.className = 'board__t'; var i = document.createElement('i'); i.textContent = ' '; t.appendChild(i); el.appendChild(t); tiles.push(t); return t; }
-    function put(t, c) { var i = t.firstChild; if (i.textContent === c) return; i.textContent = c; t.classList.remove('f'); void t.offsetWidth; t.classList.add('f'); }
+    function put(t, c) {
+      var i = t.firstChild;
+      if (i.textContent === c) return;
+      i.textContent = c;
+      var frame = [{ transform: 'rotateX(70deg)', opacity: .4 }, { transform: 'none', opacity: 1 }];
+      if (i._flap) i._flap.cancel();
+      if (i.animate) i._flap = i.animate(frame, { duration: 100, easing: 'ease-in' });
+    }
     function set(text, instant) {
       timers.forEach(clearTimeout); timers = [];
       var n = Math.max(text.length, tiles.length);
@@ -309,10 +376,13 @@
 
 
 
-  function go(dir) {
+  async function go(dir) {
     if (busy || slides.length < 2) return;
+    busy = true;
     var next = (cur + dir + slides.length) % slides.length;
     var a = slides[cur], n = slides[next];
+    var ready = loadSlide(n, 'high');
+    if (ready) await ready;
     tone(next); board.to(next); more.hide();
     n.setAttribute('aria-hidden', 'false'); a.setAttribute('aria-hidden', 'true');
     function done() {
@@ -320,7 +390,6 @@
       cur = next; busy = false;
     }
     if (reduce.matches || !a.animate) { done(); return; }
-    busy = true;
     a.classList.add('is-moving'); n.classList.add('is-moving');
     var o = { duration: DUR, easing: EASE, fill: 'both' };
     a.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-100 * dir) + '%)' }], o);
@@ -332,7 +401,7 @@
   /* labeled previous / next buttons + visible position (keyboard and screen readers get real controls) */
   (function () {
     var ctl = document.createElement('div'); ctl.className = 'gctl';
-    ctl.innerHTML = '<button type="button" class="gctl__b" aria-label="Previous photo">←</button><span class="gctl__n"></span><button type="button" class="gctl__b" aria-label="Next photo">→</button>';
+    ctl.innerHTML = '<button type="button" class="gctl__b" aria-label="Previous photo">←</button><span class="gctl__n" role="status" aria-atomic="true"></span><button type="button" class="gctl__b" aria-label="Next photo">→</button>';
     hero.appendChild(ctl);
     var cn = ctl.querySelector('.gctl__n');
     function cnt() { var i = slides.findIndex(function (s) { return s.getAttribute('aria-hidden') === 'false'; }); cn.textContent = (i + 1) + ' / ' + slides.length; }
@@ -347,6 +416,7 @@
     if (e.key === 'Escape') { setMenu(false); return; }
     if (e.altKey || e.ctrlKey || e.metaKey || !d.hidden) return;
     var t = e.target.tagName;
+    if (!hero.contains(e.target) && (e.target !== document.body || e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
     if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(1); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(-1); }
@@ -371,11 +441,14 @@
     ['click', 'keydown', 'touchstart'].forEach(function (t) {
       (t === 'keydown' ? document : hero).addEventListener(t, function () { touched = true; }, { once: true, passive: true });
     });
-    setTimeout(function nudge() {
+    setTimeout(async function nudge() {
       if (document.documentElement.classList.contains('dk-intro')) { setTimeout(nudge, 2400); return; }
       if (touched || busy || cur !== START || document.hidden) return;
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
       var a = slides[START], n = slides[(START + 1) % slides.length];
+      var ready = loadSlide(n, 'low');
+      if (ready) await ready;
+      if (touched || busy || cur !== START || document.hidden) return;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
       busy = true;
       a.classList.add('is-moving'); n.classList.add('is-moving');
       var o = { duration: 1500, easing: 'ease-in-out', fill: 'both' };
@@ -449,17 +522,45 @@
 (function () {
   if (!window.matchMedia('(min-width: 1008px)').matches) return;
   var box = null, last = null;
-  function close() { if (!box) return; box.classList.remove('on'); document.body.classList.remove('no-scroll'); setTimeout(function () { box && box.remove(); box = null; }, 220); last && last.focus && last.focus(); }
+  function close() {
+    if (!box) return;
+    var closing = box;
+    box = null;
+    closing.classList.remove('on');
+    closing.inert = true;
+    document.body.classList.remove('no-scroll');
+    document.querySelectorAll('header, main, footer, .skip-link').forEach(function (region) { region.inert = false; });
+    setTimeout(function () { closing.remove(); }, 220);
+    if (last) last.focus();
+  }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="Daniel-Kang-Resume.pdf"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); last = a; var url = a.href;
+    var a = e.target.closest && e.target.closest('a[href*="Daniel-Kang-Resume.pdf"]'); if (!a || a.hasAttribute('download') || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (box) return;
+    last = a; var url = a.href;
     box = document.createElement('div'); box.className = 'rsm'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Résumé preview');
     box.innerHTML = '<div class="rsm__bg" data-x></div><div class="rsm__card"><div class="rsm__top"><p>Résumé · Daniel Kang</p><div class="rsm__act">' +
       '<a class="btn" href="' + url + '" download="Daniel-Kang-Resume.pdf">Download</a><a class="btn" href="mailto:kangd4u@gmail.com?subject=Hi%20Daniel">Email me</a>' +
       '<button class="rsm__x" type="button" aria-label="Close" data-x>×</button></div></div><iframe src="' + url + '#view=FitH" title="Daniel Kang résumé"></iframe></div>';
     document.body.appendChild(box); document.body.classList.add('no-scroll');
-    requestAnimationFrame(function () { box.classList.add('on'); box.querySelector('.rsm__x').focus(); });
+    document.querySelectorAll('header, main, footer, .skip-link').forEach(function (region) { region.inert = true; });
+    var preview = box;
+    requestAnimationFrame(function () {
+      if (box !== preview) return;
+      preview.classList.add('on');
+      preview.querySelector('.rsm__x').focus();
+    });
     box.addEventListener('click', function (ev) { if (ev.target.hasAttribute('data-x')) close(); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+
+/* The matching preload and script use the same versioned URL. */
+(function () {
+  var mode = matchMedia('(min-width:1008px)').matches ? 'desktop' : 'mobile';
+  var preload = document.querySelector('link[as="script"][href*="/' + mode + '.js"]');
+  if (!preload) return;
+  var script = document.createElement('script');
+  script.src = preload.href;
+  document.head.appendChild(script);
 })();

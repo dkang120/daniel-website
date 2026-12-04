@@ -48,7 +48,15 @@
   }
 
   /* 3. Lenis smooth wheel scrolling; pauses while the intro, menu, résumé preview or any dialog is open */
-  if (desktop && !reduce && window.Lenis) {
+  var motionScript = document.currentScript;
+  if (desktop && !reduce) {
+    var engine = document.createElement('script');
+    engine.src = motionScript.dataset.lenis;
+    engine.onload = initSmoothScroll;
+    document.head.appendChild(engine);
+  }
+
+  function initSmoothScroll() {
     var lenis = new window.Lenis({
       lerp: 0.11, smoothWheel: true, autoRaf: true, allowNestedScroll: true,
       prevent: function (n) { return !!(n.matches && n.matches('dialog, [role="dialog"], .rsm, .drawer, iframe, textarea')); }
@@ -67,11 +75,18 @@
       else if (r.top >= 0 && r.bottom <= vh) return;
       lenis.scrollTo(Math.max(0, y), { immediate: o.behavior !== 'smooth', duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
     };
-    setInterval(function () {
+    function syncScrollLock() {
       var lock = doc.classList.contains('dk-intro') || body.classList.contains('no-scroll') || !!document.querySelector('dialog[open]');
       if (lock && !stopped) { lenis.stop(); stopped = true; }
       else if (!lock && stopped) { lenis.start(); stopped = false; }
-    }, 120);
+    }
+    var locks = new MutationObserver(syncScrollLock);
+    locks.observe(doc, { attributes: true, attributeFilter: ['class'] });
+    locks.observe(body, { attributes: true, attributeFilter: ['class'] });
+    document.querySelectorAll('dialog').forEach(function (dialog) {
+      locks.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+    });
+    syncScrollLock();
   }
 
   /* 7. Local time in San Ramon (header + footer) */
@@ -88,22 +103,30 @@
     var pio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); e.target.classList.remove('is-pre'); pio.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -12% 0px' });
-    projs.forEach(function (p) { if (p.getBoundingClientRect().top > window.innerHeight) { p.classList.add('is-pre'); pio.observe(p); } });
+    var belowFold = projs.filter(function (p) { return p.getBoundingClientRect().top > window.innerHeight; });
+    belowFold.forEach(function (p) { p.classList.add('is-pre'); pio.observe(p); });
   }
 
   /* 6. "View case" label follows the cursor over a project (desktop) */
   if (fine && desktop && projs.length) {
     var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'View case →';
-    body.appendChild(cur);
+    var origin = document.createElement('div'); origin.className = 'cur__origin';
+    origin.appendChild(cur);
+    body.appendChild(origin);
     var cx = 0, cy = 0, tx = 0, ty = 0, raf = null;
-    function loop() { cx += (tx - cx) * (reduce ? 1 : 0.22); cy += (ty - cy) * (reduce ? 1 : 0.22); cur.style.left = cx + 'px'; cur.style.top = cy + 'px'; raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(loop) : null; }
+    function loop() { cx += (tx - cx) * (reduce ? 1 : 0.22); cy += (ty - cy) * (reduce ? 1 : 0.22); origin.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(loop) : null; }
+    function hideCursor() {
+      cur.classList.remove('on');
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+    }
     projs.forEach(function (p) {
       var media = p.querySelector('.proj__media');
       media.addEventListener('mouseenter', function (e) { cx = tx = e.clientX; cy = ty = e.clientY; cur.classList.add('on'); loop(); });
       media.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
-      media.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+      media.addEventListener('mouseleave', hideCursor);
     });
-    window.addEventListener('scroll', function () { cur.classList.remove('on'); }, { passive: true });
+    window.addEventListener('scroll', hideCursor, { passive: true });
   }
 
   /* 4. Screen-recording loops: play while at least a quarter is visible, pause otherwise.
@@ -111,14 +134,21 @@
   var vids = [].slice.call(document.querySelectorAll('video.loop'));
   var save = navigator.connection && navigator.connection.saveData;
   if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
+    var visible = new Set();
+    function updateVideo(v) {
+      if (document.hidden || !visible.has(v)) { v.pause(); return; }
+      if (v.preload !== 'auto') v.preload = 'auto';
+      var playback = v.play();
+      if (playback) playback.catch(function () {});
+    }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else v.pause();
+        if (e.isIntersecting && e.intersectionRatio >= 0.25) visible.add(e.target);
+        else visible.delete(e.target);
+        updateVideo(e.target);
       });
     }, { threshold: 0.25 });
     vids.forEach(function (v) { v.muted = true; io.observe(v); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) vids.forEach(function (v) { v.pause(); }); });
+    document.addEventListener('visibilitychange', function () { vids.forEach(updateVideo); });
   }
 })();
