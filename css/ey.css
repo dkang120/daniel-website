@@ -497,3 +497,12 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 .proj__card span{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink-2)}
 .proj__card i{font-style:normal;margin-top:4px;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted)}
 .proj__card{width:auto!important;height:72%;aspect-ratio:3/4}
+/* one fill rule for every tile: blurred backdrop + centered inset. wide: 74% width 16:10. narrow: 72% height (portrait 3:4, phone 390:844) */
+@media (min-width:1008px){
+  .is-ey .proj__tile--w .scr--desk{width:74%!important;height:auto!important;aspect-ratio:16/10!important}
+  .is-ey .proj__tile--n .scr--port,.is-ey .proj__tile--n .proj__card{height:72%!important;width:auto!important;aspect-ratio:3/4!important}
+  .is-ey .proj__tile--n .scr--phone{height:72%!important;width:auto!important;aspect-ratio:390/844!important}
+}
+.scr--port{border-radius:6px}
+.scr--port img{object-fit:cover;object-position:50% 0}
+.proj__card.scr--port{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
