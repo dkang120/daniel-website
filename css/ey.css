@@ -261,11 +261,11 @@ html:has(.is-ey){scroll-snap-type:none!important}
 
 /* labels and copy are lowercase site-wide; only header/footer nav stays in caps */
 .is-ey .ey-links a{text-transform:lowercase}
-/* inner pages: solid header so text and photos never show through it (home keeps the inverting blend over the hero) */
+/* Inner pages use a solid header so text and photos never show through it. */
 .is-ey.is-inner .header.hd{background:#fff!important;color:var(--ink)!important;mix-blend-mode:normal}
 .is-ey.is-inner .header__burger span{background:var(--ink)}
 ::view-transition-group(site-header){mix-blend-mode:normal}
-html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:difference}
+@media (max-width:1007px){html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:difference}}
 /* beyond captions: one tidy row (no. · title · place), place never wraps; quieter line under it */
 .bt__cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:baseline;line-height:1.3}
 .bt__cap>span:first-child{color:var(--muted)}
@@ -470,7 +470,8 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
   .is-ey .proj__tile--w{aspect-ratio:4/3!important}
   .is-ey .proj__tile--w .scr--desk{width:84%}
   /* desktop header: name in the narrow face (matches the footer), nav in the site sans */
-  .is-ey.is-home .header.hd{opacity:.88}
+  .is-ey.is-home .header.hd{background:#fff!important;color:var(--ink)!important;mix-blend-mode:normal}
+  .is-ey.is-home .header.hd a,.is-ey.is-home .header.hd sup{color:var(--ink)!important}
   .is-ey .hd__logo{font-family:"DK Narrow","Heros",sans-serif!important;font-weight:400!important;font-size:22px!important;letter-spacing:-.02em!important;line-height:1!important}
   .is-ey .hd__nav a,.is-ey .hd__nav sup{font-family:"Heros",Helvetica,Arial,sans-serif!important;letter-spacing:0!important}
   .is-ey .hd__nav a{font-size:14px!important;line-height:1.3!important}
