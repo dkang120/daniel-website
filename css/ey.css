@@ -328,7 +328,7 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 /* header/footer type: mono chrome + one oversized condensed wordmark closing every page */
 @font-face{font-family:"DK Narrow";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/archivo-narrow-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"DK Narrow";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/archivo-narrow-latin-600-normal.woff2") format("woff2")}
-.is-ey .hd__logo{font-family:var(--mono)!important;font-size:14px!important;font-weight:500;letter-spacing:.02em!important;line-height:1.15!important;margin-top:0!important}
+.is-ey .hd__logo{font-family:var(--mono)!important;font-size:14px!important;font-weight:400;letter-spacing:.02em!important;line-height:1.15!important;margin-top:0!important}
 .ft__brand{font-family:var(--mono)!important;font-size:14px!important;font-weight:500;letter-spacing:.02em!important;line-height:1.15!important}
 .ft__mark{margin:88px 0 0;font-family:"DK Narrow","Heros",sans-serif;font-weight:600;font-size:clamp(72px,19.4vw,292px);line-height:.78;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;user-select:none}
 .ft__mark + .ft__base{margin-top:24px}
