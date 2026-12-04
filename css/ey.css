@@ -338,3 +338,21 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
 .ft__id .ft__meta{margin-top:0}
 .ft__mark{font-size:clamp(76px,23.4vw,350px)!important;padding-bottom:.14em}
 @media (max-width:1007px){.ft__mark{font-size:21.6vw!important}}
+/* photocard intro: captions and skip in the site's mono label style, same gray as the tiles */
+.dki{background:var(--card,#efefef)!important}
+.dki__cap{left:12px!important;right:12px!important;bottom:12px!important;display:flex;justify-content:space-between;align-items:center;text-align:left!important;font-family:var(--mono,"DK Mono"),ui-monospace,monospace!important;font-weight:400!important;font-size:12px!important;line-height:1.15!important;letter-spacing:.02em;text-transform:lowercase;color:var(--ink-2,#171717)!important;transform:none!important}
+.dki__cap::before{content:"[ "}.dki__cap::after{content:" ]"}
+.dki__cap{justify-content:flex-start}
+.dki__skip{font-family:var(--mono,"DK Mono"),ui-monospace,monospace!important;font-size:12px!important;letter-spacing:.02em!important;text-transform:lowercase!important;background:#fff!important;border:1px solid var(--ink,#0f0f0f)!important;border-radius:0!important;color:var(--ink,#0f0f0f)!important;padding:12px 16px!important}
+@media (max-width:1007px){.dki__cap{font-size:10px!important;bottom:10px!important;left:8px!important}}
+/* footer back to the compact version; name keeps the narrow face */
+.ft__mark{display:none!important}
+.ft__id .ft__brand{display:inline-block!important;font-family:"DK Narrow","Heros",sans-serif!important;font-weight:600!important;font-size:28px!important;line-height:1!important;letter-spacing:-.02em!important;color:var(--ink)!important}
+.ft__id .ft__meta{margin-top:12px!important}
+.ft__base{margin-top:72px!important}
+@media (max-width:1007px){.ft__base{margin-top:48px!important}}
+/* intro caption card in the hero's voice: flat tile, lowercase line, mono figures */
+.dki__cap{display:block!important}
+.dki__hl{background:#fff!important;border-radius:12px!important;box-shadow:none!important;padding:16px 18px!important}
+.dki__hl-h{font-family:"Heros",Helvetica,Arial,sans-serif;font-size:16px!important;line-height:20px!important;font-weight:400!important;letter-spacing:0!important;margin:0 0 8px!important;color:var(--ink,#0f0f0f)}
+.dki__hl-p{font-family:var(--mono,"DK Mono"),ui-monospace,monospace!important;font-size:12px!important;line-height:1.15!important;letter-spacing:.02em;text-transform:lowercase;color:var(--muted,#6f6f7a)!important}
