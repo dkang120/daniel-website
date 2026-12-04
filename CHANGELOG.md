@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 — Matcha cursor
+- New desktop cursor modeled on itseileenyang.com's (same layers and spring values, measured from her build): 12px white square on the pointer (difference blend) with a 30px pixel-art matcha bowl trailing on a spring.
+- Over a project the bowl swaps to a heart version, grows 1.1x, and a mono "View case" label replaces the square (replaces the old boxed "View case →" tag). Shrinks on click; normal text cursor over selectable text.
+- Desktop mouse only; off on touch and with reduced motion. Files: js/cursor.js, images/cursor/, styles at the end of css/ey.css.
+
 ## 2026-12-03 (5) — Cleanup: Eileen's page set, home-page style everywhere
 - Pages now match her structure: Home (with the work rows), About, Beyond, plus the five case studies. Experience, Skills, Recommendation, Core Values, Contact, the Work index and the desk preview became redirects (old links still land on the right spot: About #experience / #kind-words / #contact, or Home #work). Sitemap updated.
 - About rebuilt like hers: label, "Hi! I'm Daniel", four short paragraphs, portrait; then an experience list, credentials and two recommendation quotes.

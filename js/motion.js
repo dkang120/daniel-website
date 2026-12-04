@@ -107,28 +107,6 @@
     belowFold.forEach(function (p) { p.classList.add('is-pre'); pio.observe(p); });
   }
 
-  /* 6. "View case" label follows the cursor over a project (desktop) */
-  if (fine && desktop && projs.length) {
-    var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'View case →';
-    var origin = document.createElement('div'); origin.className = 'cur__origin';
-    origin.appendChild(cur);
-    body.appendChild(origin);
-    var cx = 0, cy = 0, tx = 0, ty = 0, raf = null;
-    function loop() { cx += (tx - cx) * (reduce ? 1 : 0.22); cy += (ty - cy) * (reduce ? 1 : 0.22); origin.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(loop) : null; }
-    function hideCursor() {
-      cur.classList.remove('on');
-      if (raf) cancelAnimationFrame(raf);
-      raf = null;
-    }
-    projs.forEach(function (p) {
-      var media = p.querySelector('.proj__media');
-      media.addEventListener('mouseenter', function (e) { cx = tx = e.clientX; cy = ty = e.clientY; cur.classList.add('on'); loop(); });
-      media.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
-      media.addEventListener('mouseleave', hideCursor);
-    });
-    window.addEventListener('scroll', hideCursor, { passive: true });
-  }
-
   /* 4. Screen-recording loops: play while at least a quarter is visible, pause otherwise.
      Reduced motion or Save-Data keeps the still poster. */
   var vids = [].slice.call(document.querySelectorAll('video.loop'));

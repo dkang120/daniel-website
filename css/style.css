@@ -854,8 +854,7 @@ html.lenis,html.lenis body{height:auto}
 .proj.is-pre{opacity:0;transform:translateY(28px)}
 .proj.is-in{opacity:1;transform:none;transition:opacity .9s var(--ease-quint),transform .9s var(--ease-quint)}
 /* cursor label over projects (desktop) */
-.cur__origin{position:fixed;top:0;left:0;z-index:60;pointer-events:none}
-.cur{position:absolute;left:0;top:0;z-index:60;pointer-events:none;padding:6px 10px 7px;background:#fff;border:1px solid var(--text);color:var(--text);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .2s,transform .3s var(--ease-quint)}
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:6px 10px 7px;background:#fff;border:1px solid var(--text);color:var(--text);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .2s,transform .3s var(--ease-quint)}
 .cur.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (max-width:1007px){
   .projs{margin-top:20px;gap:56px;padding-bottom:70px}
