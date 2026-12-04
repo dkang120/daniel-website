@@ -473,3 +473,9 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
   .is-ey .hd__nav a,.is-ey .hd__nav sup{font-family:"Heros",Helvetica,Arial,sans-serif!important;letter-spacing:0!important}
   .is-ey .hd__nav a{font-size:14px!important;line-height:1.3!important}
 }
+/* work: one project per row, single wide thumbnail */
+@media (min-width:1008px){
+  .is-ey .projs{grid-template-columns:1fr!important;gap:96px!important}
+  .is-ey .proj__tile--w{aspect-ratio:2.4/1!important}
+  .is-ey .proj__tile--w .scr--desk{width:auto!important;height:82%;aspect-ratio:16/10}
+}
