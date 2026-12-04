@@ -427,3 +427,21 @@ html:has(body.is-home)::view-transition-group(site-header){mix-blend-mode:differ
   .is-ey .pdp__gallery--wide,.is-ey .pdp--story .pdp__gallery--wide{aspect-ratio:16/9!important}
   .is-ey .pdp__gallery--wide .cs__card{margin-top:0!important;aspect-ratio:auto!important}
 }
+/* more work: plain index rows under the three featured projects; whole row opens the case */
+.idx{list-style:none;margin:96px 0 0;padding:0;border-top:1px solid var(--line)}
+.idx__a{display:grid;grid-template-columns:48px minmax(0,1.2fr) minmax(0,1.4fr) 80px minmax(0,1fr) 24px;align-items:baseline;column-gap:24px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink-2);font-family:var(--mono);font-size:12px;line-height:1.2;letter-spacing:.02em;text-transform:lowercase;transition:color .2s var(--q),background .2s var(--q)}
+.idx__no,.idx__yr,.idx__cat,.idx__k{color:var(--muted)}
+.idx__t{color:var(--ink);font-family:"Heros",Helvetica,Arial,sans-serif;font-size:20px;letter-spacing:-.4px;text-transform:none;transition:transform .3s var(--q)}
+.idx__cat::before{content:"[ "}.idx__cat::after{content:" ]"}
+.idx__go{justify-self:end;color:var(--muted);transition:transform .3s var(--q),color .2s var(--q)}
+.idx__a:hover .idx__t{transform:translateX(6px)}
+.idx__a:hover .idx__go{transform:translateX(4px);color:var(--accent)}
+.idx__a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:1007px){
+  .idx{margin-top:64px}
+  .idx__a{grid-template-columns:28px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;padding:16px 0;font-size:11px}
+  .idx__t{font-size:17px;grid-column:2}
+  .idx__yr{grid-column:3;grid-row:1}
+  .idx__k{grid-column:2/-1;grid-row:2}
+  .idx__cat,.idx__go{display:none}
+}
