@@ -528,3 +528,18 @@ html.mc-down .mc-dot__sq{transform:scale(.7);transition-duration:.12s}
 html.mc-lbl-on .mc-dot__sq,html.mc-txt .mc-dot__sq{opacity:0;transform:scale(0)}
 html.mc-vis.mc-lbl-on .mc-lbl{opacity:1;transform:translate(-50%,-50%) scale(1)}
 html.mc-lbl-on.mc-down .mc-lbl{transform:translate(-50%,-50%) scale(.9)}
+
+/* Mobile: portrait post galleries (JC in Me) get a 4:5 frame so the whole post shows,
+   and the arrows sit below the photo instead of on top of it */
+@media (max-width:1007px){
+  .is-ey .pdp__gallery:has(.cs--p),.is-ey .pdp--story .pdp__gallery:has(.cs--p){aspect-ratio:4/5!important;overflow:visible!important;margin-bottom:52px!important}
+  .is-ey .pdp__gallery:has(.cs--p) .cs{border-radius:12px}
+  .is-ey .pdp__gallery:has(.cs--p) .cs__card img{object-fit:contain;background:var(--card)}
+  .is-ey .pdp__gallery:has(.cs--p) .gctl{right:-6px;bottom:-50px;background:none}
+}
+/* Mobile: slide decks (Bloom, Fieldnote, video research) show the whole 16:9 slide, arrows below it */
+@media (max-width:1007px){
+  .is-ey .pdp__gallery--wide,.is-ey .pdp--story .pdp__gallery--wide{overflow:visible!important;margin-bottom:56px!important}
+  .is-ey .pdp__gallery--wide .cs{border-radius:12px}
+  .is-ey .pdp__gallery--wide .gctl{right:-6px;bottom:-50px;background:none}
+}

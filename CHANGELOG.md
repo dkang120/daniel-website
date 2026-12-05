@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04 (2) — Mobile galleries, decks, back-to-where-you-were
+- JC in Me (mobile): the post carousel now uses a 4:5 frame, so each post shows whole instead of losing ~40% to a 4:3 crop; arrows sit under the photo.
+- Bloom: the case image is now the actual 24-slide deck (images/bloom-deck-1…24.webp, rendered from the PDF) in a swipeable carousel, replacing the single cover image.
+- Fieldnote (mobile): deck slides show the full 16:9 slide (no crop); arrows sit under the slide. Same for every slide-deck gallery.
+- Back navigation: leaving the homepage for a case study and coming back (browser Back, swipe back, or the case page's "Work" link) returns to the exact scroll spot instead of the top. js/return.js on every page.
+
 ## 2026-12-04 — Matcha cursor
 - New desktop cursor modeled on itseileenyang.com's (same layers and spring values, measured from her build): 12px white square on the pointer (difference blend) with a 30px pixel-art matcha bowl trailing on a spring.
 - Over a project the bowl swaps to a heart version, grows 1.1x, and a mono "View case" label replaces the square (replaces the old boxed "View case →" tag). Shrinks on click; normal text cursor over selectable text.
