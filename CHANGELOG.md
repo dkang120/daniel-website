@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 — "How I made it" (ModelLab, preview)
+- ModelLab case page: new row 05 "How I made it", closed by default under Current result. Inside: three real earlier versions of the site (screenshots rebuilt from the modellab repo history: Nov 12, Nov 17, Dec 1) in a swipe strip, then "the call" (email signup vs. text the buddy, tap one, both verdicts show) with the buddy's real welcome texts typing in.
+- Built from the page's own parts (star__sec row, mono labels, gray 12px tiles, Beyond-style captions, rose marker, --q easing). Files: css/made.css, js/made.js, images/made-modellab-1…3.webp. PostHog events: made_open, made_pick.
+- Version stamps refreshed on the other pages (ey.css and return.js URLs were stale).
+
 ## 2026-12-04 (2) — Mobile galleries, decks, back-to-where-you-were
 - JC in Me (mobile): the post carousel now uses a 4:5 frame, so each post shows whole instead of losing ~40% to a 4:3 crop; arrows sit under the photo.
 - Bloom: the case image is now the actual 24-slide deck (images/bloom-deck-1…24.webp, rendered from the PDF) in a swipeable carousel, replacing the single cover image.
