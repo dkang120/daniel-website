@@ -426,36 +426,51 @@
 
 })();
 
-/* Stat counters: 1,000+ / 155K+ / 60% count up once, the first time they're on screen (skipped for reduced motion) */
+/* Stat counters: 155K+ / 1,000+ / 60% count up from 0 once per visit, the first time they're on screen,
+   after the photocard intro has finished (skipped for reduced motion). Commas stay while counting; widths are
+   locked so nothing next to them shifts. */
 (function () {
-  var els = [].slice.call(document.querySelectorAll('.proof b'));
+  var els = [].slice.call(document.querySelectorAll('.proof b, .ey-proof b'));
   if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var seen = false;
   try { seen = sessionStorage.getItem('dk_counted') === '1'; } catch (e) {}
   if (seen) return;
+  var doc = document.documentElement;
   els.forEach(function (b) {
-    var m = b.textContent.trim().match(/^([\d.,]+)(.*)$/); if (!m) return;
-    b._to = parseFloat(m[1].replace(/,/g, '')); b._suf = m[2]; b._final = b.textContent;
-    b.setAttribute('aria-label', b._final); b.style.fontVariantNumeric = 'tabular-nums';
-    b.textContent = '0' + b._suf;
+    var m = b.textContent.trim().match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/); if (!m) return;
+    b._pre = m[1]; b._to = parseFloat(m[2].replace(/,/g, '')); b._suf = m[3]; b._comma = m[2].indexOf(',') > -1; b._final = b.textContent;
+    b.setAttribute('aria-label', b._final);
+    b.style.fontVariantNumeric = 'tabular-nums'; b.style.display = 'inline-block'; b.style.minWidth = b.getBoundingClientRect().width + 'px';
+    b.textContent = b._pre + '0' + b._suf;
   });
+  function fmt(b, v) { var n = Math.round(v); return b._pre + (b._comma ? n.toLocaleString('en-US') : n) + b._suf; }
   function run(b) {
     if (b._done || b._to == null) return; b._done = true;
     var t0 = null, dur = 1300;
     function step(t) {
       if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      b.textContent = (p < 1 ? Math.round(b._to * e) : b._to) + b._suf;
-      if (p < 1) requestAnimationFrame(step); else { b.textContent = b._final; }
+      b.textContent = p < 1 ? fmt(b, b._to * e) : b._final;
+      if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return; io.unobserve(e.target);
-      var b = e.target; setTimeout(function () { run(b); try { sessionStorage.setItem('dk_counted', '1'); } catch (x) {} }, b.closest('.hero-intro') ? 700 : 150);
-    });
-  }, { threshold: .6 });
-  els.forEach(function (b) { if (b.offsetParent !== null) io.observe(b); else b.textContent = b._final; });
+  function start() {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var b = e.target, i = els.indexOf(b);
+        setTimeout(function () { run(b); try { sessionStorage.setItem('dk_counted', '1'); } catch (x) {} }, 250 + i * 120);
+      });
+    }, { threshold: .6 });
+    els.forEach(function (b) { if (b.offsetParent !== null) io.observe(b); else b.textContent = b._final; });
+  }
+  /* wait until the photocard intro has fully opened into the hero and its layer (.dki) is gone */
+  function introDone() { return !doc.classList.contains('dk-intro') && !document.querySelector('.dki'); }
+  if (introDone()) start();
+  else {
+    var mo = new MutationObserver(function () { if (introDone()) { mo.disconnect(); start(); } });
+    mo.observe(doc, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+  }
 })();
 
 /* Tab title nudge (after OFF+BRAND): 2s after you leave the tab, the title says "saving you a seat 🍵"; it resets when you come back */
