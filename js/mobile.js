@@ -111,14 +111,6 @@
     paint();
     new MutationObserver(paint).observe(hero, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
-    var hint = document.createElement('div'); hint.className = 'hero__hint'; hint.textContent = 'Swipe for more photos';
-    hero.appendChild(hint);
-    var KEY = 'dk-m-hint';
-    try { if (!localStorage.getItem(KEY)) {
-      setTimeout(function () { hint.classList.add('show'); }, 900);
-      var hide = function () { hint.classList.remove('show'); try { localStorage.setItem(KEY, '1'); } catch (e) {} };
-      setTimeout(hide, 4200); hero.addEventListener('touchstart', hide, { once: true, passive: true });
-    } } catch (e) {}
   }
 
   /* ---- case photo stacks: dots + counter ---- */

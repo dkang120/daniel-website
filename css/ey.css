@@ -543,3 +543,18 @@ html.mc-lbl-on.mc-down .mc-lbl{transform:translate(-50%,-50%) scale(.9)}
   .is-ey .pdp__gallery--wide .cs{border-radius:12px}
   .is-ey .pdp__gallery--wide .gctl{right:-6px;bottom:-50px;background:none}
 }
+
+/* ===== Dec 9: small details + case-page motion ===== */
+/* case counter: [ 03 / 08 ] at the right end of the breadcrumb, same mono label as the homepage rows */
+.is-ey .pdp__crumbs{display:flex;align-items:baseline}
+.is-ey .pdp__of{margin-left:auto;padding-left:16px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* back to top: the cursor's pixel matcha bowl rises beside it on hover (the trailing cursor bowl steps aside) */
+.ft__top{position:relative}
+.ft__top::after{content:"";position:absolute;right:calc(100% + 10px);bottom:-2px;width:18px;height:18px;background:url("../images/cursor/matcha.png") no-repeat center bottom/contain;image-rendering:pixelated;opacity:0;transform:translateY(6px);transition:opacity .25s var(--q),transform .5s var(--q);pointer-events:none}
+.ft__top:hover::after,.ft__top:focus-visible::after{opacity:1;transform:translateY(-3px)}
+html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
+@media (prefers-reduced-motion:reduce){.ft__top::after{transition:none;transform:none}}
+/* case pages: rows below the first screen fade up one by one as they arrive (js/reveal.js adds .mrv / .mrv-in).
+   Sits on top of the older per-screen reveal (.rv/.in), which shows the whole column at once on load. */
+.is-ey .mrv{opacity:0!important;transform:translateY(12px)!important;transition:none!important}
+.is-ey .mrv.mrv-in{opacity:1!important;transform:none!important;transition:opacity .7s var(--q),transform .9s var(--q)!important;transition-delay:var(--rvd,0ms)!important}

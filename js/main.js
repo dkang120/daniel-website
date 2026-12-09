@@ -206,15 +206,6 @@
   }
 
   loadSlide(slides[START], 'high');
-  // Make the next frame ready for the existing first-visit hint without competing with the opening image.
-  if (!reduce.matches) {
-    try {
-      if (!localStorage.getItem('dk-hero-nudged') && !document.documentElement.classList.contains('dk-intro')) {
-        window.setTimeout(function () { loadSlide(slides[1], 'low'); }, 1600);
-      }
-    } catch (e) {}
-  }
-
   /* hand-drawn doodles of Daniel's life (matcha, soft serve, travel, fitness, golf) orbit his head on the opening photo */
   (function () {
     var img = slides[START].querySelector('.hero__img');
@@ -433,33 +424,6 @@
   }, { passive: true });
   hero.addEventListener('click', function (e) { if (swiped) { e.stopImmediatePropagation(); swiped = false; } }, true);
 
-  /* one-time nudge: the photo slides over a little to reveal the next one, then settles back */
-  (function () {
-    var KEY = 'dk-hero-nudged', touched = false;
-    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
-    if (reduce.matches || slides.length < 2 || !slides[0].animate) return;
-    ['click', 'keydown', 'touchstart'].forEach(function (t) {
-      (t === 'keydown' ? document : hero).addEventListener(t, function () { touched = true; }, { once: true, passive: true });
-    });
-    setTimeout(async function nudge() {
-      if (document.documentElement.classList.contains('dk-intro')) { setTimeout(nudge, 2400); return; }
-      if (touched || busy || cur !== START || document.hidden) return;
-      var a = slides[START], n = slides[(START + 1) % slides.length];
-      var ready = loadSlide(n, 'low');
-      if (ready) await ready;
-      if (touched || busy || cur !== START || document.hidden) return;
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
-      busy = true;
-      a.classList.add('is-moving'); n.classList.add('is-moving');
-      var o = { duration: 1500, easing: 'ease-in-out', fill: 'both' };
-      a.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-9%)', offset: .45 }, { transform: 'translateX(0)' }], o);
-      var anim = n.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(91%)', offset: .45 }, { transform: 'translateX(100%)' }], o);
-      anim.onfinish = function () {
-        a.getAnimations().forEach(function (x) { x.cancel(); }); n.getAnimations().forEach(function (x) { x.cancel(); });
-        a.classList.remove('is-moving'); n.classList.remove('is-moving'); busy = false;
-      };
-    }, 2400);
-  })();
 })();
 
 /* Stat counters: 1,000+ / 155K+ / 60% count up once, the first time they're on screen (skipped for reduced motion) */
