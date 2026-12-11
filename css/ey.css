@@ -516,7 +516,7 @@ html.custom-cursor.cursor-text,html.custom-cursor.cursor-text *{cursor:text!impo
 .mc-sp,.mc-dot{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
 .mc-sp{z-index:2147483600}
 .mc-dot{z-index:2147483601;mix-blend-mode:difference}
-.mc-sp__img{display:block;height:30px;width:auto;margin:10px 0 0 14px;image-rendering:pixelated;user-select:none;opacity:0;transform:scale(1);transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.mc-sp__img{display:block;height:30px;width:auto;margin:0;image-rendering:pixelated;user-select:none;opacity:0;transform:scale(1);transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
 .mc-dot__sq{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#fff;opacity:0;transform:scale(1);transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
 .mc-lbl{position:absolute;left:0;top:0;white-space:nowrap;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.34,1.4,.64,1)}
 html.mc-vis .mc-sp__img{opacity:1}

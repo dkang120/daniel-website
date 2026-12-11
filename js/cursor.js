@@ -22,7 +22,7 @@
   sp.src = SRC; sp.alt = ''; sp.draggable = false; spW.appendChild(sp);
   var sqW = el('mc-dot'), sq = el('mc-dot__sq'); sqW.appendChild(sq);
   var lbW = el('mc-dot'), lb = el('mc-lbl', 'span'); lbW.appendChild(lb);
-  document.body.append(spW, sqW, lbW);
+  document.body.append(spW, lbW);
   root.classList.add('custom-cursor');
 
   var x = -100, y = -100, sx = -100, sy = -100, vx = 0, vy = 0, last = 0, raf = 0;

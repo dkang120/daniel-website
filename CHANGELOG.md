@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 — Speed pass + cursor square removed
+- PostHog now loads after the page finishes loading (idle callback), and surveys are off (unused), so ~560KB of analytics JS no longer competes with the first paint.
+- Fonts subset to Latin + the symbols the site uses: Geist Mono 400/500 50KB → 25KB each, Heros regular/bold 29KB → 21KB each.
+- Oversized images recompressed under ~200KB: hero-2/6 2000 (366/391KB → 193KB), case-sw-photo 414 → 192KB, hero-1-900 276 → 189KB, case-tmu-3 204 → 188KB. hero-1-2000 (Nara) 867 → 230KB (very grainy photo, can't hit 200KB without visible damage). srcset widths updated to match.
+- Matcha cursor: the 12px square on the pointer is gone; the bowl now sits right on the pointer.
+
 ## 2026-12-09 — "How I made it" (ModelLab, preview)
 - ModelLab case page: new row 05 "How I made it", closed by default under Current result. Inside: three real earlier versions of the site (screenshots rebuilt from the modellab repo history: Nov 12, Nov 17, Dec 1) in a swipe strip, then "the call" (email signup vs. text the buddy, tap one, both verdicts show) with the buddy's real welcome texts typing in.
 - Built from the page's own parts (star__sec row, mono labels, gray 12px tiles, Beyond-style captions, rose marker, --q easing). Files: css/made.css, js/made.js, images/made-modellab-1…3.webp. PostHog events: made_open, made_pick.
