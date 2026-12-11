@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 (2) — Professional first impression, personality as a reward
+- Home hero always opens on Uji (the Seoul fitting-room selfie is out of the hero gallery, now 5 photos). About photo is now the Uji Bridge shot; the Acne Studios selfie moved to Beyond as 07.
+- Doodles 20% smaller; on desktop they and the "good afternoon" note appear only when you hover the photo. Touch keeps them, greeting smaller.
+- Home bio in normal capitalization (name + tagline stay lowercase; mono labels unchanged). ModelLab line on home + About: "3.1% CTR on early Meta tests" (spend figure stays on the case page).
+- About: "Hi, I'm Daniel." and "Want to talk? Email me at…" (no ":)").
+- Mobile header name now uses the same narrow face as desktop and the footer.
+
 ## 2026-12-11 — Speed pass + cursor square removed
 - PostHog now loads after the page finishes loading (idle callback), and surveys are off (unused), so ~560KB of analytics JS no longer competes with the first paint.
 - Fonts subset to Latin + the symbols the site uses: Geist Mono 400/500 50KB → 25KB each, Heros regular/bold 29KB → 21KB each.
