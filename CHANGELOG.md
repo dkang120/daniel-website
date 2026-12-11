@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 (4) — Cursor, Eileen-style About, homepage chapters + type system
+- Cursor: normal arrow is back everywhere; the matcha bowl is a smaller (22px) buddy trailing beside it. No square, no "view case" label, no hidden cursor.
+- About intro rebuilt on itseileenyang.com/about: lowercase "hi! i'm daniel" with tight tracking, five story paragraphs with links into the work, personal line (matcha runs, lifting, driving range, house music in FL Studio, English/Korean, NASM), closing line + ":)". Experience table and kind words stay below.
+- Work order: JC in Me, Fitness 19, TMU Business Network, ModelLab, then Bloom, Still Water, Video Research, Fieldnote (case-page counters and Next links updated).
+- Homepage chapters: hero fills the first screen on desktop; "selected work [08]" and "more work 05–08" openers (hairline + mono label + count) with generous space above.
+- Type system on the homepage: Heros for display/lead/body, DK Mono for every label, DK Narrow only for the name. Desktop 48/22/16/32/12, mobile 40/19/16/26/11. Featured and index project titles now match (22px Heros) and line up on the same column. Footer name now regular weight like the header; split-flap letters use DK Mono.
+
 ## 2026-12-11 (3) — Selfie into the intro, golf photo on About
 - Acne Studios selfie taken off Beyond (back to 6); it's now a mid-stack polaroid in the photocard intro (after Nara), no longer the first card.
 - About photo is the driving-range golf silhouette (about-portrait.webp), caption "Driving range".

@@ -3,7 +3,8 @@
    spring (stiffness 170, damping 20, mass 0.7) offset 14/10px, sprite swaps to the heart
    version + scales 1.1 over project cards, 0.85 on press, a mono label replaces the square
    over [data-cursor-label], native I-beam over selectable text.
-   Desktop pointers only; off with reduced motion. */
+   Desktop pointers only; off with reduced motion.
+   2026-12-11: the normal arrow stays visible (the custom cursor got in the way); the bowl is a small buddy trailing beside it, no square, no label. */
 (function () {
   var MQ = '(pointer: fine) and (prefers-reduced-motion: no-preference)';
   if (!window.matchMedia || !matchMedia(MQ).matches) return;
@@ -22,7 +23,7 @@
   sp.src = SRC; sp.alt = ''; sp.draggable = false; spW.appendChild(sp);
   var sqW = el('mc-dot'), sq = el('mc-dot__sq'); sqW.appendChild(sq);
   var lbW = el('mc-dot'), lb = el('mc-lbl', 'span'); lbW.appendChild(lb);
-  document.body.append(spW, lbW);
+  document.body.append(spW);
   root.classList.add('custom-cursor');
 
   var x = -100, y = -100, sx = -100, sy = -100, vx = 0, vy = 0, last = 0, raf = 0;
@@ -67,7 +68,7 @@
     grow = !!(t && t.closest('.project-card, [data-cursor="grow"]'));
     var lEl = t && t.closest('[data-cursor-label]'); var l = lEl ? lEl.getAttribute('data-cursor-label') : null;
     if (l !== label) { label = l; if (l) lb.textContent = l; }
-    text = !label && !grow && overText(x, y);
+    text = false;
     paint(); if (!raf) raf = requestAnimationFrame(step);
   }, { passive: true });
   addEventListener('pointerdown', function (e) { if (e.button === 0) { down = true; paint(); } }, { passive: true });

@@ -511,12 +511,10 @@ html:has(.is-ey){scroll-snap-type:none!important}
 .proj__card.scr--port{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 
 /* Matcha cursor (js/cursor.js) — mirrors itseileenyang.com's cursor layers */
-html.custom-cursor,html.custom-cursor *{cursor:none!important}
-html.custom-cursor.cursor-text,html.custom-cursor.cursor-text *{cursor:text!important}
 .mc-sp,.mc-dot{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
 .mc-sp{z-index:2147483600}
 .mc-dot{z-index:2147483601;mix-blend-mode:difference}
-.mc-sp__img{display:block;height:30px;width:auto;margin:0;image-rendering:pixelated;user-select:none;opacity:0;transform:scale(1);transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.mc-sp__img{display:block;height:22px;width:auto;margin:18px 0 0 16px;image-rendering:pixelated;user-select:none;opacity:0;transform:scale(1);transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
 .mc-dot__sq{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#fff;opacity:0;transform:scale(1);transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
 .mc-lbl{position:absolute;left:0;top:0;white-space:nowrap;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.34,1.4,.64,1)}
 html.mc-vis .mc-sp__img{opacity:1}
@@ -561,3 +559,41 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 
 /* 2026-12-11: mobile header name matches desktop + footer (narrow face) */
 @media (max-width:1007px){.is-ey .hd__logo{font-family:"DK Narrow","Heros",sans-serif!important;font-weight:400!important;font-size:21px!important;letter-spacing:-.02em!important;line-height:1!important}}
+
+/* 2026-12-11: About intro modeled on itseileenyang.com/about — lowercase, tight display heading, story paragraphs, dark link underlines */
+.is-ey .ey-about .ab__h{letter-spacing:-2.2px}
+.ey-about .ab__body{gap:20px;max-width:400px}
+.ey-about .ab__body a{text-decoration-color:var(--ink);text-underline-offset:2px}
+.ey-about .ab__body a:hover{text-decoration-color:#c9c9cc}
+@media (min-width:1008px){.ey-about .ab__pic{width:min(100%,480px);margin-top:62px;align-self:start}}
+
+/* ===== 2026-12-11 homepage type system + sections =====
+   Three voices only: Heros (display / lead / body), DK Mono (every label + meta), DK Narrow (the name mark only).
+   Desktop scale: 48 display · 22 lead (tagline + every project title) · 16 body · 32 stats · 12 mono labels.
+   Mobile scale:  40 display · 19 lead · 16 body · 26 stats · 11 mono labels. */
+.is-ey.is-home .ey-role,.is-ey.is-home .proj__cap .proj__t,.is-ey.is-home .idx__t{font-family:"Heros",Helvetica,Arial,sans-serif!important;font-size:22px!important;line-height:1.2!important;letter-spacing:-.3px!important;text-transform:none!important;color:var(--ink)!important;font-weight:400!important}
+.is-ey.is-home .ey-bio{font-size:16px;line-height:22px;color:var(--soft)}
+.is-ey.is-home .lbl,.is-ey.is-home .proj__cap>*:not(.proj__t),.is-ey.is-home .idx__a>*:not(.idx__t),.is-ey.is-home .ft__list a,.is-ey.is-home .ey-links a{font-family:var(--mono)!important;font-size:12px!important;letter-spacing:.02em!important;text-transform:lowercase!important}
+.is-ey.is-home .ft__id .ft__brand{font-weight:400!important}
+.is-ey .board__t,.is-ey .board i{font-family:var(--mono)!important}
+.is-ey.is-home .proj__cap{align-items:baseline!important}
+/* section openers: hairline + mono label + count, generous air above */
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:14px 0 0;border-top:1px solid #e6e6e9}
+.sec-h__t{margin:0;font-weight:400;color:var(--ink-2)}
+.sec-h__n{color:var(--muted)}
+.is-ey .ey-work .sec-h{margin-top:clamp(96px,11vw,168px)}
+.is-ey .ey-home .projs{margin-top:40px!important}
+.is-ey .ey-work .sec-h--more{margin-top:clamp(96px,10vw,144px)}
+.is-ey .ey-work .sec-h--more+.idx{margin-top:8px;border-top:0}
+@media (min-width:1008px){
+  /* hero owns the first screen; the work starts below the fold as its own chapter */
+  .is-ey .ey-hero{min-height:calc(100svh - 66px);align-items:center;padding-top:0;padding-bottom:40px;box-sizing:border-box}
+}
+@media (max-width:1007px){
+  .is-ey.is-home .ey-role,.is-ey.is-home .proj__cap .proj__t,.is-ey.is-home .idx__t{font-size:19px!important}
+  .is-ey.is-home .lbl,.is-ey.is-home .proj__cap>*:not(.proj__t),.is-ey.is-home .idx__a>*:not(.idx__t),.is-ey.is-home .ft__list a,.is-ey.is-home .ey-links a{font-size:11px!important}
+  .is-ey .ey-work .sec-h{margin-top:88px}
+  .is-ey .ey-work .sec-h--more{margin-top:80px}
+  .is-ey .ey-home .projs{margin-top:28px!important}
+}
+@media (min-width:1008px){.is-ey.is-home .proj__cap .proj__no{flex:0 0 48px}}
