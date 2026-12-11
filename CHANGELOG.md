@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 (3) — Selfie into the intro, golf photo on About
+- Acne Studios selfie taken off Beyond (back to 6); it's now a mid-stack polaroid in the photocard intro (after Nara), no longer the first card.
+- About photo is the driving-range golf silhouette (about-portrait.webp), caption "Driving range".
+
 ## 2026-12-11 (2) — Professional first impression, personality as a reward
 - Home hero always opens on Uji (the Seoul fitting-room selfie is out of the hero gallery, now 5 photos). About photo is now the Uji Bridge shot; the Acne Studios selfie moved to Beyond as 07.
 - Doodles 20% smaller; on desktop they and the "good afternoon" note appear only when you hover the photo. Touch keeps them, greeting smaller.

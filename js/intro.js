@@ -7,7 +7,6 @@
   try { sessionStorage.setItem('dk_intro', '1'); } catch (e) {}
 
   var CARDS = [
-    ['01-hero-3', 'seoul', 'poly'],
     ['02-life-han-river', 'han river', 'print'],
     ['03-hero-5', 'san francisco', 'print'],
     ['04-life-osaka-street', 'osaka', 'print'],
@@ -15,12 +14,12 @@
     ['06-hero-6', 'seoul', 'print'],
     ['07-life-cafe-hopping', 'café hopping', 'poly'],
     ['08-hero-1', 'nara', 'print'],
+    ['01-hero-3', 'seoul', 'poly'],
     ['09-life-olives', 'olives', 'print'],
     ['10-hero-4', 'jerusalem', 'poly'],
     ['11-hero-2', 'uji', 'print']
   ];
-  // the last print is whichever photo the hero opens on (main.js: Uji before noon, the Seoul fitting room after)
-  if (root.dataset.openingPhoto === '3') { var uji = CARDS.pop(), seoul = CARDS.shift(); CARDS.unshift(uji); CARDS.push(seoul); }
+  // the last print is the photo the hero opens on (Uji); the Seoul fitting-room selfie sits mid-stack
   var STAMPS = ["'16 6 18", "'16 7 04", "'16 7 22", "'16 8 09"];
   var GAPS = [360, 300, 250, 210, 180, 160, 140, 130, 120, 460];
 
