@@ -639,3 +639,11 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 @media (prefers-reduced-motion:reduce){.more--js,.more--js .idx{transition:none}}
 /* header tagline stays muted on every page */
 @media (min-width:1008px){.is-ey .header.hd p.hd__tag,.is-ey.is-inner .header.hd p.hd__tag{color:var(--muted)!important}.is-ey .header.hd .hd__nav sup,.is-ey.is-inner .header.hd .hd__nav sup{color:var(--muted)!important}}
+/* Fitness 19 card: logo on white (wide), their promo playing in the portrait frame (narrow) */
+.is-ey .f19-logo{background:#fff;display:flex!important;align-items:center;justify-content:center}
+.is-ey .f19-logo img{width:56%!important;height:auto!important;object-fit:contain!important}
+.is-ey .f19-vid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#111}
+.is-ey .f19-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:opacity .6s ease}
+.is-ey .f19-vid iframe{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:16/9;transform:translateX(-50%) scale(1.02);border:0;pointer-events:none}
+.is-ey .f19-vid.is-playing img{opacity:0}
+.f19-vid__tag{position:absolute;left:10px;bottom:10px;z-index:2;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.02em;text-transform:lowercase;color:#fff;background:rgba(0,0,0,.45);padding:4px 7px;border-radius:3px}
