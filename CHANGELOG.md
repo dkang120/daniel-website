@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 (6) — Work thumbnails: own-imagery blur, labels on top, Fitness 19 logo
+- Featured work backgrounds are now a heavy blur of each project's own imagery (JC storefront + lemon, Fitness 19's promo footage, TMU event rooms, ModelLab's site), one shared blur/grade/grain so the four read as a set (images/bg2-*).
+- Label row (no. · title · year · category) moved above the tiles, Eileen's order.
+- Fitness 19: wide tile is just the white Fitness 19 logo centred on the blur (no photo, no card); narrow keeps the 60% card.
+
 ## 2026-12-11 (5) — Header A + "more work" dropdown
 - Header (all pages, desktop): name left, mono tagline centred ("social media + sales — san ramon, ca"), work/about/beyond/résumé in one row, thin underline on the current page (draws in on hover), hairline under the header, always white. Mobile keeps name + menu, with the same hairline.
 - Jumping to #work lands with the "selected work" opener right under the header (spacing moved outside the section).

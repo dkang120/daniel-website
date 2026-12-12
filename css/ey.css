@@ -639,3 +639,8 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 @media (prefers-reduced-motion:reduce){.more--js,.more--js .idx{transition:none}}
 /* header tagline stays muted on every page */
 @media (min-width:1008px){.is-ey .header.hd p.hd__tag,.is-ey.is-inner .header.hd p.hd__tag{color:var(--muted)!important}.is-ey .header.hd .hd__nav sup,.is-ey.is-inner .header.hd .hd__nav sup{color:var(--muted)!important}}
+/* 2026-12-11 thumbnails: label row above the tiles (Eileen's order); backgrounds are a heavy blur of each project's own imagery; Fitness 19 wide tile is just the white logo */
+.is-ey.is-home .proj__a>.proj__cap{margin:0 0 24px!important}
+@media (max-width:1007px){.is-ey.is-home .proj__a>.proj__cap{margin:0 0 14px!important}}
+.is-ey .f19-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.25))}
+@media (max-width:1007px){.is-ey .f19-mark{width:46%}}
