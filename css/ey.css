@@ -565,7 +565,7 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 .ey-about .ab__body{gap:20px;max-width:400px}
 .ey-about .ab__body a{text-decoration-color:var(--ink);text-underline-offset:2px}
 .ey-about .ab__body a:hover{text-decoration-color:#c9c9cc}
-@media (min-width:1008px){.ey-about .ab__pic{width:min(100%,480px);margin-top:62px;align-self:start}}
+@media (min-width:1008px){.ey-about .ab__pic{width:min(100%,480px);margin-top:30px;align-self:start}}
 
 /* ===== 2026-12-11 homepage type system + sections =====
    Three voices only: Heros (display / lead / body), DK Mono (every label + meta), DK Narrow (the name mark only).
