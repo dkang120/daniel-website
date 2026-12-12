@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 (5) — Header A + "more work" dropdown
+- Header (all pages, desktop): name left, mono tagline centred ("social media + sales — san ramon, ca"), work/about/beyond/résumé in one row, thin underline on the current page (draws in on hover), hairline under the header, always white. Mobile keeps name + menu, with the same hairline.
+- Jumping to #work lands with the "selected work" opener right under the header (spacing moved outside the section).
+- "more work" is now a dropdown: the opener row is the toggle (05–08 + thin +/−), list slides open. Open state is remembered for the session so Back from a case page lands in the same spot; links into 05–08 open it automatically. js/more.js, PostHog event more_work_toggle.
+
 ## 2026-12-11 (4) — Cursor, Eileen-style About, homepage chapters + type system
 - Cursor: normal arrow is back everywhere; the matcha bowl is a smaller (22px) buddy trailing beside it. No square, no "view case" label, no hidden cursor.
 - About intro rebuilt on itseileenyang.com/about: lowercase "hi! i'm daniel" with tight tracking, five story paragraphs with links into the work, personal line (matcha runs, lifting, driving range, house music in FL Studio, English/Korean, NASM), closing line + ":)". Experience table and kind words stay below.

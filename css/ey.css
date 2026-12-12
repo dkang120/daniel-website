@@ -597,3 +597,45 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
   .is-ey .ey-home .projs{margin-top:28px!important}
 }
 @media (min-width:1008px){.is-ey.is-home .proj__cap .proj__no{flex:0 0 48px}}
+
+/* ===== 2026-12-11 header A ("rule"): name left · mono tagline centred · four links in one row · underline on the current page · hairline below ===== */
+.hd__tag{display:none;margin:0}
+@media (min-width:1008px){
+  .is-ey .header.hd{background:#fff!important;color:var(--ink)!important;mix-blend-mode:normal!important}
+  .is-ey .hd__in{position:relative;display:flex!important;justify-content:space-between;align-items:center;max-width:none!important;padding:22px 20px 18px!important;border-bottom:1px solid #e6e6e9}
+  .is-ey .hd__logo{color:var(--ink)!important}
+  .is-ey .hd__tag{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:lowercase;color:var(--muted);white-space:nowrap}
+  .is-ey .hd__nav{display:flex!important;gap:36px}
+  .is-ey .hd__nav ul{flex-direction:row!important;gap:36px}
+  .is-ey .hd__nav a,.is-ey .hd__nav sup{color:var(--ink)!important}
+  .is-ey .hd__nav sup{color:var(--muted)!important}
+  .is-ey .hd__nav a::before{display:none!important}
+  .is-ey .hd__nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--q)}
+  .is-ey .hd__nav a[aria-current]::after,.is-ey .hd__nav a:hover::after,.is-ey .hd__nav a:focus-visible::after{transform:none}
+}
+@media (max-width:1007px){.is-ey .hd__in{border-bottom:1px solid #e6e6e9}}
+/* chapters: the space above "selected work" lives outside the section, so jumping to #work lands with the opener right under the header */
+.is-ey .ey-work{margin-top:clamp(96px,11vw,168px);scroll-margin-top:66px}
+.is-ey .ey-work>.sec-h:first-child{margin-top:0!important}
+@media (max-width:1007px){.is-ey .ey-work{margin-top:88px;scroll-margin-top:56px}}
+/* "more work" dropdown: the opener row is the toggle; same hairline, mono label and count as "selected work", plus a thin +/− */
+.sec-h__h{margin:0;width:100%;font:inherit}
+.sec-h__btn{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:baseline;cursor:pointer}
+.sec-h__btn:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.sec-h__btn .sec-h__t{color:var(--ink-2)}
+.sec-h__btn .sec-h__n{display:inline-flex;align-items:center;gap:14px;color:var(--muted);transition:color .2s}
+.sec-h__btn:hover .sec-h__n,.sec-h__btn:hover .sec-h__t{color:var(--ink)}
+.sec-h__ic{position:relative;display:inline-block;width:11px;height:11px}
+.sec-h__ic::before,.sec-h__ic::after{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:currentColor;transition:transform .4s var(--q)}
+.sec-h__ic::after{transform:rotate(90deg)}
+.more.is-open .sec-h__ic::after,.sec-h__btn[aria-expanded="true"] .sec-h__ic::after{transform:rotate(0)}
+.more--js{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--q)}
+.more--js.is-open{grid-template-rows:1fr}
+.more--js>.more__in{overflow:hidden;min-height:0}
+.more--js .idx{opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .45s var(--q)}
+.more--js.is-open .idx{opacity:1;transform:none;transition-delay:.08s}
+.more--instant,.more--instant .idx{transition:none!important}
+.is-ey .ey-work .sec-h--more+.more .idx{margin-top:8px;border-top:0}
+@media (prefers-reduced-motion:reduce){.more--js,.more--js .idx{transition:none}}
+/* header tagline stays muted on every page */
+@media (min-width:1008px){.is-ey .header.hd .hd__tag{color:var(--muted)!important}}
