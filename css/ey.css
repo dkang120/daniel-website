@@ -638,4 +638,4 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 .is-ey .ey-work .sec-h--more+.more .idx{margin-top:8px;border-top:0}
 @media (prefers-reduced-motion:reduce){.more--js,.more--js .idx{transition:none}}
 /* header tagline stays muted on every page */
-@media (min-width:1008px){.is-ey .header.hd .hd__tag{color:var(--muted)!important}}
+@media (min-width:1008px){.is-ey .header.hd p.hd__tag,.is-ey.is-inner .header.hd p.hd__tag{color:var(--muted)!important}.is-ey .header.hd .hd__nav sup,.is-ey.is-inner .header.hd .hd__nav sup{color:var(--muted)!important}}
