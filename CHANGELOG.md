@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 (7) — AI Video Research is about what gets comments; Core Values text smaller
+- Case rewritten around comments per 1,000 views, with three short rows and a new thumbnail (vr-table.webp). The old thumbnail had garbled characters. Homepage line updated.
+- Core Values text 16/22, same as the case pages (was 22, 19 on mobile).
+
 ## 2026-12-15 (6) — Core Values page, Fitness 19 leads with membership sales
 - Core Values is a page again (was a redirect to About), restyled on hairlines, linked in the footer under spec work.
 - Fitness 19 case, homepage card and About now lead with #1 in club membership sales (December), up from #2 in November.

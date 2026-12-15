@@ -707,5 +707,5 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 .cv{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:24px}
 .cv li{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
 .cv__n{color:var(--muted)}
-.is-ey .cv p{margin:0;max-width:34em;font-size:22px;line-height:1.2;letter-spacing:-.3px;color:var(--ink);text-wrap:pretty}
-@media (max-width:1007px){.cv{margin-top:40px;display:block}.cv li{grid-template-columns:36px minmax(0,1fr);padding:20px 0}.is-ey .cv p{font-size:19px}.is-ey .ey-cv .lbl{font-size:11px}}
+.is-ey .cv p{margin:0;max-width:34em;font-size:16px;line-height:22px;letter-spacing:0;color:var(--ink);text-wrap:pretty}
+@media (max-width:1007px){.cv{margin-top:40px;display:block}.cv li{grid-template-columns:36px minmax(0,1fr);padding:20px 0}.is-ey .ey-cv .lbl{font-size:11px}}

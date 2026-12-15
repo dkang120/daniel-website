@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Video Research Pipeline — Daniel Kang</title>
-<meta name="description" content="A personal research pipeline: 166 TikToks and Reels collected and coded by Gemini to find what makes a video outperform its account.">
+<meta name="description" content="A research tool that compares 166 TikToks and Reels by comments per 1,000 views to find what makes people respond to a video.">
 <link rel="canonical" href="https://hidanielkang.com/work/video-research/">
 <meta property="og:url" content="https://hidanielkang.com/work/video-research/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daniel Kang">
 <meta property="og:title" content="AI Video Research Pipeline – Daniel Kang">
-<meta property="og:description" content="A research pipeline that collects short videos and has Gemini code why the breakouts work.">
+<meta property="og:description" content="A research tool that compares 166 TikToks and Reels by comments per 1,000 views to find what makes people respond to a video.">
 <meta property="og:image" content="https://hidanielkang.com/images/og-v4.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@ posthog.init('phc_B7iPzXphZGLqzDWSSx6HmA47qos9CYnXTJRYgaCnssFc',{api_host:'https
 <script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("vt-arrive")});</script>
 <link rel="preload" as="script" href="../../js/mobile.js?v=724149ed" media="(max-width:1007px)" fetchpriority="low">
 <link rel="preload" as="script" href="../../js/desktop.js?v=e9c5e5a3" media="(min-width:1008px)" fetchpriority="low">
-<link rel="stylesheet" href="../../css/ey.css?v=17953e80">
+<link rel="stylesheet" href="../../css/ey.css?v=d4f12628">
 </head>
 <body class="is-inner is-case is-ey">
 <header class="header hd" id="header">
@@ -47,20 +47,20 @@ posthog.init('phc_B7iPzXphZGLqzDWSSx6HmA47qos9CYnXTJRYgaCnssFc',{api_host:'https
   <ul class="drawer__list drawer__list--secondary"><li><a href="../../assets/Daniel-Kang-Resume.pdf?v=12" target="_blank" rel="noopener">Résumé</a></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:kangd4u@gmail.com">Email</a></li></ul>
 </div>
 <main class="page"><section class="pdp pdp--story pdp--star" data-dscr>
-  <div class="pdp__gallery pdp__gallery--wide" data-scr><div class="cs" style="view-transition-name:proj-vr" tabindex="0" aria-roledescription="carousel" aria-label="AI Video Research Pipeline images"><div class="cs__card" data-p="0" role="group" aria-roledescription="slide" aria-label="1 of 1"><img src="../../images/thumb-vr-desk.webp?v=1" alt="Dataset view: top analyzed videos ranked by views divided by followers, with hook, format and audio" width="1600" height="900" loading="eager" draggable="false"></div><span class="cs__sr" aria-live="polite">Image 1 of 1</span></div></div>
+  <div class="pdp__gallery pdp__gallery--wide" data-scr><div class="cs" style="view-transition-name:proj-vr" tabindex="0" aria-roledescription="carousel" aria-label="AI Video Research Pipeline images"><div class="cs__card" data-p="0" role="group" aria-roledescription="slide" aria-label="1 of 1"><img src="../../images/vr-table.webp?v=1" alt="Comments per 1,000 views: a cause 26.1, a reason to reply 23.8, an easy question 4.0, a possible freebie 4.0, versus 0.5 for the most-viewed videos" width="1600" height="1000" loading="eager" draggable="false"></div><span class="cs__sr" aria-live="polite">Image 1 of 1</span></div></div>
   <div class="pdp__info">
     <div class="pdp__head">
     <nav class="pdp__crumbs" aria-label="Breadcrumb"><a href="../../#work">Work</a><span class="dot">•</span><span>AI Video Research Pipeline</span><span class="pdp__of" aria-label="Project 5 of 7">[ 05 / 07 ]</span></nav>
     <h1 class="pdp__title pdp__title--lg">AI Video Research Pipeline</h1>
-    <p class="pdp__lede">Why do some short videos outperform the account that posted them? I used data to find out.</p>
+    <p class="pdp__lede">What makes people comment on a video instead of just watching it?</p>
     <p class="lt__m">Personal project · Nov 2026</p>
     </div>
     <div class="pdp__body" data-scr>
-    <div class="star__glance"><ul class="star__stats"><li><b>166</b><span>TikToks and Reels</span></li><li><b>104M</b><span>combined views</span></li><li><b>46</b><span>videos coded by Gemini</span></li></ul></div>
+    <div class="star__glance"><ul class="star__stats"><li><b>166</b><span>TikToks and Reels</span></li><li><b>104M</b><span>combined views</span></li><li><b>0 of 20</b><span>most-viewed were top 20 for comment rate</span></li></ul></div>
     <div class="lt">
-      <section class="lt__r"><h2 class="lt__k">The problem</h2><div class="lt__b"><p>Most short-video advice is a guess.</p></div></section>
-      <section class="lt__r"><h2 class="lt__k">What I did</h2><div class="lt__b"><ul class="lt__l"><li>Collected the videos with Firecrawl</li><li>Scored each one by views per follower</li><li>Had Gemini code the hook, format and pacing</li></ul></div></section>
-      <section class="lt__r"><h2 class="lt__k">What I found</h2><div class="lt__b"><p>In the better half, the product showed up about 4 seconds in, versus about 9. Small sample (24 scored videos), so it’s a direction to test.</p></div></section>
+      <section class="lt__r"><h2 class="lt__k">The problem</h2><div class="lt__b"><p>A video can get millions of views and almost no response. View counts don’t tell a brand what makes people react.</p></div></section>
+      <section class="lt__r"><h2 class="lt__k">What I did</h2><div class="lt__b"><p>Built a tool that collects videos, ranks them by comments per 1,000 views, and uses Gemini to log hooks and formats.</p></div></section>
+      <section class="lt__r"><h2 class="lt__k">What got comments</h2><div class="lt__b"><ul class="lt__l"><li>A reason to reply: “comment SKETCH” for a supplier list</li><li>An easy question: “which hoodie is your favorite?”</li><li>A cause: handmade clothing by Afghan women</li></ul></div></section>
     </div>
     <a class="btn" href="../bloom-spec/">Next: Bloom Nutrition</a>
     </div>
