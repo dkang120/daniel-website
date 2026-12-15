@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 (6) — Core Values page, Fitness 19 leads with membership sales
+- Core Values is a page again (was a redirect to About), restyled on hairlines, linked in the footer under spec work.
+- Fitness 19 case, homepage card and About now lead with #1 in club membership sales (December), up from #2 in November.
+
 ## 2026-12-15 (5) — About page matches the rest of the site
 - Intro: numbers that repeated the Experience table removed. Line height 22, same as Home.
 - Experience: @lats removed; order is TMU, Fitness 19, ModelLab, JC in Me, Student Recruitment. Text 16 (was 14).
