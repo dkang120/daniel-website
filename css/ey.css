@@ -644,3 +644,31 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 @media (max-width:1007px){.is-ey.is-home .proj__a>.proj__cap{margin:0 0 14px!important}}
 .is-ey .f19-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.25))}
 @media (max-width:1007px){.is-ey .f19-mark{width:46%}}
+/* 2026-12-15 case pages: one type scale, same as the homepage. Heros 48/22/16/32 + DK Mono 12 (mobile 32/19/16/26/11), body always 16/22.
+   Drops the leftovers from the older layout: timeline lines behind the numbers, grey result box, italic + black bar. */
+.is-ey .pdp__lede{line-height:22px!important}
+.is-ey .pdp__meta{align-items:baseline;gap:8px 24px}
+.is-ey .pdp__meta dd{font-size:16px!important;line-height:22px!important}
+.is-ey .star__glance{margin-top:32px!important}
+.is-ey .star__stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 24px!important;margin-top:20px!important}
+.is-ey .star__stats span{margin-top:12px;font-size:12px!important;line-height:16px!important;letter-spacing:.02em;max-width:20ch;text-wrap:pretty}
+.is-ey .star__sec{align-items:baseline;padding:24px 0 28px!important}
+.is-ey .star__sec::before,.is-ey .star__sec::after{display:none!important}
+.is-ey .star__n{font-weight:400!important;color:var(--muted)!important}
+.is-ey .star__c,.is-ey .star__sec--result .star__c{margin:0!important;padding:0!important;border-radius:0;background:none!important}
+.is-ey .star__k{font-family:"Heros",Helvetica,Arial,sans-serif!important;font-size:22px!important;line-height:1.2!important;letter-spacing:-.3px!important;color:var(--ink)}
+.is-ey .star__list li,.is-ey .star__quote,.is-ey .mk__ans>p{font-size:16px!important;line-height:22px!important}
+.is-ey .star__quote{margin:14px 0 0!important;padding:0!important;border:0!important;font-style:normal!important;color:var(--ink);text-wrap:pretty}
+.is-ey .star__list li::before,.is-ey .mk__ans>p::before{top:9px}
+.is-ey .mk__q,.is-ey .mk__ot{font-size:16px;line-height:22px}
+@media (max-width:1007px){
+  .is-ey .pdp__lede{font-size:16px!important}
+  .is-ey .star__stats{gap:12px 16px!important}
+  .is-ey .star__stats b{font-size:26px!important}
+  .is-ey .star__stats span{margin-top:10px;font-size:11px!important;line-height:15px!important}
+  .is-ey .star__sec{padding:22px 0 24px!important}
+  .is-ey .star__k{font-size:19px!important}
+  .is-ey .star__list{margin-top:12px!important}
+}
+.is-ey .star__quote cite{display:block;margin-top:8px;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;font-style:normal;color:var(--muted)}
+.is-ey .fn-store figcaption{font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em}

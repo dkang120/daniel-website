@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 (3) — Case pages share the homepage type scale
+- Case titles 48, section titles 22, body 16/22, stats 32, labels DK Mono 12 (mobile 32/19/16/26/11). Section titles were 12px mono, smaller than the text under them.
+- Removed leftovers from the older layout: lines running through the section numbers, the grey Result box, and italic text with a black bar.
+- Results are bullets on every case. Stat rows use the homepage's three equal columns.
+
 ## 2026-12-15 (2) — Site matches the new one-page résumé
 - Résumé PDF replaced with the Dec 15 one-pager (v12). It no longer lists a GPA; the degree and Dean's List now follow the transcript.
 - Opener: bio leads with #2 to #1 in membership sales; proof row is now 155K+ organic views / 1,000+ members in 9 months / 188% of sales target (was 60% of tours closed). Same numbers in the photocard intro, page description and share image (og-v4).
