@@ -33,7 +33,7 @@
   // headline + proof stay readable while the prints land (the real, accessible copy is in the hero)
   var hl = document.createElement('div');
   hl.className = 'dki__hl';
-  hl.innerHTML = '<p class="dki__hl-h">daniel kang. social media marketer who can close.</p><p class="dki__hl-p">155K+ views · 1,000+ members · 60% tours closed</p>';
+  hl.innerHTML = '<p class="dki__hl-h">daniel kang. social media marketer who can close.</p><p class="dki__hl-p">155K+ organic views · 0 to 1,000+ members · 188% of sales target</p>';
   box.appendChild(hl);
   var skip = document.createElement('button');
   skip.type = 'button';

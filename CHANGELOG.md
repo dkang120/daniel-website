@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 (2) — Site matches the new one-page résumé
+- Résumé PDF replaced with the Dec 15 one-pager (v12). It no longer lists a GPA; the degree and Dean's List now follow the transcript.
+- Opener: bio leads with #2 to #1 in membership sales; proof row is now 155K+ organic views / 1,000+ members in 9 months / 188% of sales target (was 60% of tours closed). Same numbers in the photocard intro, page description and share image (og-v4).
+- Header tagline: "grows audiences, closes sales — san ramon, ca".
+- About: degree is B.A. in Interdisciplinary Studies (Business Marketing and Biology); Fitness 19, TMU and JC in Me lines updated.
+- Cases: Fitness 19 (#1 in December 2026, up from #2 in November), TMU (student-professional network, 0 to 1,000+ in 9 months), JC in Me (views marked organic, full dates, Santa Clarita).
+- The #1 ranking is for December 2026: recheck it after the month closes.
+
 ## 2026-12-15 — One through-line: show up, then close
 - Home bio: "I get people to show up, then I close them."
 - About rewritten in lowercase ("hey, i'm daniel"), in Daniel's own wording instead of itseileenyang.com/about's.

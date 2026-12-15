@@ -174,7 +174,7 @@ html:has(.is-ey){scroll-snap-type:none!important}
 .is-ey .ab__sk{margin:0 0 16px;font-weight:400;color:var(--muted);letter-spacing:.02em}
 .xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .xp li{border-bottom:1px solid var(--line)}
-.xp a,.xp__row{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:24px;align-items:baseline;padding:16px 0;font-size:14px;line-height:1.3;text-decoration:none}
+.xp a,.xp__row{display:grid;grid-template-columns:1.3fr 1fr 1fr 148px;gap:24px;align-items:baseline;padding:16px 0;font-size:14px;line-height:1.3;text-decoration:none}
 .xp a{transition:padding .3s var(--q)}
 .xp a:hover{padding-left:8px}
 .xp a:hover .xp__r{color:var(--accent)}

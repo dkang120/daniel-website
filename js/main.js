@@ -426,7 +426,7 @@
 
 })();
 
-/* Stat counters: 155K+ / 1,000+ / 60% count up from 0 once per visit, the first time they're on screen,
+/* Stat counters: 155K+ / 1,000+ / 188% count up from 0 once per visit, the first time they're on screen,
    after the photocard intro has finished (skipped for reduced motion). Commas stay while counting; widths are
    locked so nothing next to them shifts. */
 (function () {
