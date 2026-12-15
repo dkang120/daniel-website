@@ -1,4 +1,4 @@
-/* "more work" dropdown (2026-12-11): projects 05–08 fold under the section opener.
+/* "more work" dropdown (2026-12-11): projects 05–07 fold under the section opener.
    Remembers open/closed for the session so coming back from a case page lands in the same spot. */
 (function () {
   var btn = document.querySelector('.sec-h__btn'), box = document.getElementById('more-work');

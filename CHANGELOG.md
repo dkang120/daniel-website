@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — One through-line: show up, then close
+- Home bio: "I get people to show up, then I close them."
+- About rewritten in lowercase ("hey, i'm daniel"), in Daniel's own wording instead of itseileenyang.com/about's.
+- Work: 7 projects. More work is now AI Video Research, Bloom, Still Water Camps. Fieldnote is off the list; its page stays live, unnumbered. Counters and Next links updated.
+- ModelLab case matches the live site: library + text buddy only, new "What I cut" row, v4 (Dec 10) in the versions strip, and new screenshots, blurs and share image. Dropped the "50+ SEO landing pages" stat (most of those pages were retired Dec 10).
+
 ## 2026-12-11 (6) — Work thumbnails: own-imagery blur, labels on top, Fitness 19 logo
 - Featured work backgrounds are now a heavy blur of each project's own imagery (JC storefront + lemon, Fitness 19's promo footage, TMU event rooms, ModelLab's site), one shared blur/grade/grain so the four read as a set (images/bg2-*).
 - Label row (no. · title · year · category) moved above the tiles, Eileen's order.
