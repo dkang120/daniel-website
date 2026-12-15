@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 (5) — About page matches the rest of the site
+- Intro: numbers that repeated the Experience table removed. Line height 22, same as Home.
+- Experience: @lats removed; order is TMU, Fitness 19, ModelLab, JC in Me, Student Recruitment. Text 16 (was 14).
+- Kind words: hairlines instead of grey boxes; quotes 22 (19 on mobile). Mobile labels 11 (were 10).
+
 ## 2026-12-15 (4) — Lighter case pages
 - Every case is now a one-line intro, role + dates on one line, three stats, then short "The problem" / "What I did" rows. Situation / Obstacle / Action / Result sections removed.
 - Kept: Leslie's quote (JC in Me), "How I made it" (ModelLab, closed), small-sample notes (ModelLab, AI Video Research), "Targets (not results)" (Bloom).

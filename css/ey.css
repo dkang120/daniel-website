@@ -691,3 +691,15 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 @media (max-width:1007px){.is-ey .lt{margin-top:32px}.is-ey .lt__r{grid-template-columns:minmax(0,1fr);row-gap:10px;padding:20px 0}.is-ey .star__glance{margin-top:28px!important}}
 .is-ey .pdp__lede a.u{white-space:nowrap}
 @media (max-width:1007px){.is-ey .pdp__body>.btn--deck{margin-right:0!important;width:100%!important}}
+/* 2026-12-15 (5) about: same type scale as home. Body 16/22, experience 16, kind words on hairlines instead of grey boxes, 22 (19 mobile), labels 12 (11 mobile) */
+.is-ey .ey-about .ab__body p{line-height:22px}
+.is-ey .ey-about .xp a,.is-ey .ey-about .xp__row{font-size:16px;line-height:22px}
+.is-ey .ey-about .kw blockquote{padding:24px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.is-ey .ey-about .kw p{letter-spacing:-.3px;text-wrap:pretty}
+.is-ey .ey-about .kw cite{margin-top:12px}
+@media (max-width:1007px){
+  .is-ey .ey-about .lbl,.is-ey .ey-about .ab__k{font-size:11px}
+  .is-ey .ey-about .kw{gap:28px}
+  .is-ey .ey-about .kw blockquote{padding-top:20px}
+  .is-ey .ey-about .kw p{font-size:19px}
+}
