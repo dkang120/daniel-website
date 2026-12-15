@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 (4) — Lighter case pages
+- Every case is now a one-line intro, role + dates on one line, three stats, then short "The problem" / "What I did" rows. Situation / Obstacle / Action / Result sections removed.
+- Kept: Leslie's quote (JC in Me), "How I made it" (ModelLab, closed), small-sample notes (ModelLab, AI Video Research), "Targets (not results)" (Bloom).
+- ModelLab stats are now the ad test numbers. Fieldnote's phone mockup is replaced by an "Open the deck" button.
+
 ## 2026-12-15 (3) — Case pages share the homepage type scale
 - Case titles 48, section titles 22, body 16/22, stats 32, labels DK Mono 12 (mobile 32/19/16/26/11). Section titles were 12px mono, smaller than the text under them.
 - Removed leftovers from the older layout: lines running through the section numbers, the grey Result box, and italic text with a black bar.

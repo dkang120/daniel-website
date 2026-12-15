@@ -28,9 +28,9 @@
 posthog.init('phc_B7iPzXphZGLqzDWSSx6HmA47qos9CYnXTJRYgaCnssFc',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',disable_surveys:true});
 </script>
 <script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("vt-arrive")});</script>
-<link rel="preload" as="script" href="../../js/mobile.js?v=14b263ea" media="(max-width:1007px)" fetchpriority="low">
-<link rel="preload" as="script" href="../../js/desktop.js?v=295d8911" media="(min-width:1008px)" fetchpriority="low">
-<link rel="stylesheet" href="../../css/ey.css?v=33f15c54">
+<link rel="preload" as="script" href="../../js/mobile.js?v=724149ed" media="(max-width:1007px)" fetchpriority="low">
+<link rel="preload" as="script" href="../../js/desktop.js?v=e9c5e5a3" media="(min-width:1008px)" fetchpriority="low">
+<link rel="stylesheet" href="../../css/ey.css?v=812ad54c">
 </head>
 <body class="is-inner is-case is-ey">
 <header class="header hd" id="header">
@@ -52,17 +52,16 @@ posthog.init('phc_B7iPzXphZGLqzDWSSx6HmA47qos9CYnXTJRYgaCnssFc',{api_host:'https
     <div class="pdp__head">
     <nav class="pdp__crumbs" aria-label="Breadcrumb"><a href="../../#work">Work</a><span class="dot">•</span><span>AI Video Research Pipeline</span><span class="pdp__of" aria-label="Project 5 of 7">[ 05 / 07 ]</span></nav>
     <h1 class="pdp__title pdp__title--lg">AI Video Research Pipeline</h1>
-    <p class="pdp__lede">A personal project to answer one question with data instead of guesses: why do some short videos outperform the account that posted them?</p>
+    <p class="pdp__lede">Why do some short videos outperform the account that posted them? I used data to find out.</p>
+    <p class="lt__m">Personal project · Nov 2026</p>
     </div>
     <div class="pdp__body" data-scr>
-    <dl class="pdp__meta"><div><dt>Role</dt><dd>Personal project</dd></div><div><dt>Timeline</dt><dd>Nov 2026</dd></div><div><dt>Tools</dt><dd>Firecrawl, Supabase, Google Gemini</dd></div></dl>
-    <div class="star__glance"><p class="star__glance-k muted">At a glance</p><ul class="star__stats"><li><b>166</b><span>TikToks and Reels collected</span></li><li><b>104M</b><span>combined views</span></li><li><b>46</b><span>videos coded by Gemini</span></li></ul></div>
-    <div class="star">
-<section class="star__sec"><span class="star__n" aria-hidden="true">01</span><div class="star__c"><h2 class="star__k">Situation<span class="star__tag">Where it started</span></h2><ul class="star__list"><li>Most short-video advice is a guess. I wanted to see what the breakouts actually have in common.</li></ul></div></section>
-<section class="star__sec"><span class="star__n" aria-hidden="true">02</span><div class="star__c"><h2 class="star__k">Obstacle<span class="star__tag">What stood in the way</span></h2><ul class="star__list"><li>Watching hundreds of videos by hand doesn’t scale.</li><li>Raw views hide the real signal: a million views means more from an account with 900 followers.</li></ul></div></section>
-<section class="star__sec"><span class="star__n" aria-hidden="true">03</span><div class="star__c"><h2 class="star__k">Action<span class="star__tag">How I built it</span></h2><ul class="star__list"><li>Collected 166 TikToks and Reels across fitness, brand-launch and creator searches with Firecrawl, stored in Supabase.</li><li>Scored each video by views divided by the creator’s followers, so small accounts that broke out rise to the top.</li><li>Had Gemini watch each video and code the hook type, format, audio, cuts per 10 seconds, when the product first appears, the call to action and why it works.</li></ul></div></section>
-<section class="star__sec star__sec--result"><span class="star__n" aria-hidden="true">04</span><div class="star__c"><h2 class="star__k">Result<span class="star__tag">Early patterns</span></h2><ul class="star__list"><li>In the better-performing half, the product showed up about 4 seconds in, versus about 9 seconds in the other half, with fewer cuts (1.4 vs. 2.6 per 10 seconds).</li><li>Videos on trending sounds or music alone had median views in the millions; original voiceover and talking-head videos sat around 14K.</li><li>The analyzed sample is small (24 scored videos), so these are directions to test, not rules.</li></ul></div></section>
-</div>
+    <div class="star__glance"><ul class="star__stats"><li><b>166</b><span>TikToks and Reels</span></li><li><b>104M</b><span>combined views</span></li><li><b>46</b><span>videos coded by Gemini</span></li></ul></div>
+    <div class="lt">
+      <section class="lt__r"><h2 class="lt__k">The problem</h2><div class="lt__b"><p>Most short-video advice is a guess.</p></div></section>
+      <section class="lt__r"><h2 class="lt__k">What I did</h2><div class="lt__b"><ul class="lt__l"><li>Collected the videos with Firecrawl</li><li>Scored each one by views per follower</li><li>Had Gemini code the hook, format and pacing</li></ul></div></section>
+      <section class="lt__r"><h2 class="lt__k">What I found</h2><div class="lt__b"><p>In the better half, the product showed up about 4 seconds in, versus about 9. Small sample (24 scored videos), so it’s a direction to test.</p></div></section>
+    </div>
     <a class="btn" href="../bloom-spec/">Next: Bloom Nutrition</a>
     </div>
   </div>

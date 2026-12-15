@@ -672,3 +672,22 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 }
 .is-ey .star__quote cite{display:block;margin-top:8px;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;font-style:normal;color:var(--muted)}
 .is-ey .fn-store figcaption{font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em}
+/* 2026-12-15 (4) lighter case pages: one-line intro, role + dates on one mono line, stats, then 2–3 short rows */
+.is-ey .lt__m{margin:16px 0 0;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--muted);text-wrap:balance}
+.is-ey .pdp__lede{text-wrap:pretty}
+.is-ey .star__glance{margin-top:40px!important;padding-top:24px!important}
+.is-ey .star__glance-k{margin:0 0 20px}
+.is-ey .star__stats{margin-top:0!important}
+.is-ey .lt{margin-top:40px}
+.is-ey .lt__r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:24px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.is-ey .lt__k{margin:0;font-family:var(--mono);font-size:12px;font-weight:400;line-height:16px;letter-spacing:.02em;color:var(--muted)}
+.is-ey .lt__b{min-width:0}
+.is-ey .lt__b>p,.is-ey .lt__l li{margin:0;font-size:16px;line-height:22px;color:var(--ink);text-wrap:pretty}
+.is-ey .lt__l{list-style:none;margin:0;padding:0}
+.is-ey .lt__l li+li{margin-top:10px}
+.is-ey .lt__b>p.lt__c{margin-top:8px;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--muted)}
+.is-ey .lt__r--mk{grid-template-columns:minmax(0,1fr)}
+.is-ey .mk__sum:hover .lt__k{color:var(--accent)}
+@media (max-width:1007px){.is-ey .lt{margin-top:32px}.is-ey .lt__r{grid-template-columns:minmax(0,1fr);row-gap:10px;padding:20px 0}.is-ey .star__glance{margin-top:28px!important}}
+.is-ey .pdp__lede a.u{white-space:nowrap}
+@media (max-width:1007px){.is-ey .pdp__body>.btn--deck{margin-right:0!important;width:100%!important}}
