@@ -733,10 +733,8 @@ div[data-tip],.proj__a--static{cursor:default}
 .rr__no,.rr__s,.rr__k,.rr__c{position:relative;top:3px}.rr__no,.rr__c{color:#171717}.rr__c::before{content:"[ "}.rr__c::after{content:" ]"}
 .rr__t{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-size:22px;font-weight:400;line-height:1.2;letter-spacing:-.3px;transition:color .3s var(--q)}
 .rr__k{margin:0;padding-right:24px}
-.rr__m{display:block;height:150px;border-radius:12px;overflow:hidden;background:#e6e6e6}
-.rr__m img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--q)}
-a.rr__a:hover .rr__t{color:var(--accent)}a.rr__a:hover .rr__m img{transform:scale(1.03)}
-@media (max-width:1007px){.rrs{margin-top:64px}.rr__a{grid-template-columns:40px minmax(0,1fr) auto;row-gap:6px;align-items:baseline;padding:20px 0 24px}.rr__t{font-size:19px}.rr__no,.rr__s,.rr__k,.rr__c{font-size:11px;top:0}.rr__no{color:var(--muted)}.rr__k{grid-column:2;grid-row:2}.rr__s{grid-column:3;grid-row:1;text-align:right}.rr__c{grid-column:3;grid-row:2;text-align:right}.rr__m{grid-column:1/-1;margin-top:14px;height:auto;aspect-ratio:16/10}}
+a.rr__a:hover .rr__t{color:var(--accent)}
+@media (max-width:1007px){.rrs{margin-top:64px}.rr__a{grid-template-columns:40px minmax(0,1fr) auto;row-gap:6px;align-items:baseline;padding:20px 0 24px}.rr__t{font-size:19px}.rr__no,.rr__s,.rr__k,.rr__c{font-size:11px;top:0}.rr__no{color:var(--muted)}.rr__k{grid-column:2;grid-row:2}.rr__s{grid-column:3;grid-row:1;text-align:right}.rr__c{grid-column:3;grid-row:2;text-align:right}}
 /* More work sits directly under the Fitness 19 row and shares its hairline (2026-12-16) */
 .rrs{border-bottom:0}
 .is-ey .ey-work .rrs+.sec-h--more{margin-top:0}
@@ -768,13 +766,7 @@ a.rr__a:hover .rr__t{color:var(--accent)}a.rr__a:hover .rr__m img{transform:scal
 html{caret-color:transparent;cursor:default}
 input,textarea,[contenteditable]{caret-color:auto;cursor:text}
 
-/* ModelLab thumbnail sits beside its name; Fitness 19 is text only (2026-12-16) */
+/* ModelLab and Fitness 19 are text-only rows (2026-12-16) */
 .rr__a{min-height:72px;box-sizing:border-box}
-@media (min-width:1008px){
-  .rr__n{display:flex;align-items:center;gap:32px;padding-right:32px}
-  .rr__n .rr__t{flex:none}
-  .rr__n .rr__v{display:block;margin:6px 0 0}
-  .rr__n .rr__m{flex:0 1 224px;height:auto;aspect-ratio:16/10}
-  .rr__c{text-align:right}
-}
-@media (max-width:1007px){.rr__n{display:contents}.rr__t{grid-column:2;grid-row:1}.rr__m{grid-row:3}.rr__a{min-height:0}}
+@media (min-width:1008px){.rr__c{text-align:right}}
+@media (max-width:1007px){.rr__a{min-height:0}.rr__t{grid-column:2;grid-row:1}}
