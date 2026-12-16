@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 (2) — Mai Mai, skills list, résumé wording
+- Mai Mai (Growth Marketing Intern) is project 01 on Home, first in About's experience, and in both intros. No case page yet: the tile isn't a link, and an "in progress" label follows the mouse or shows on tap (after itseileenyang.com). js/progress.js, PostHog event in_progress_click.
+- Placeholder art is drawn by tools/maimai_art.py (bg2-mm-*). Swap for real photos when they exist.
+- Project count 8; more work is 06–08.
+- About: new Skills section (replaces the credentials line); /skills/ now lands on it.
+- ModelLab's homepage and About lines no longer quote ad numbers; student recruitment line leads with sales.
+
 ## 2026-12-16 — Résumé PDF updated
 - New PDF from the Google Doc: Mai Mai (Growth Marketing Intern) added, Still Water Ministries removed. Résumé links bumped to v=13.
 

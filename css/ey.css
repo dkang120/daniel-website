@@ -709,3 +709,17 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 .cv__n{color:var(--muted)}
 .is-ey .cv p{margin:0;max-width:34em;font-size:16px;line-height:22px;letter-spacing:0;color:var(--ink);text-wrap:pretty}
 @media (max-width:1007px){.cv{margin-top:40px;display:block}.cv li{grid-template-columns:36px minmax(0,1fr);padding:20px 0}.is-ey .ey-cv .lbl{font-size:11px}}
+
+/* About: skills list (2026-12-16), same hairline rows as Experience */
+.sk{margin:0;border-top:1px solid var(--line)}
+.sk>div{display:grid;grid-template-columns:calc((100% - 220px)*.39394) minmax(0,1fr);gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.sk dt,.sk dd{margin:0;font-size:16px;line-height:22px}
+.sk dt{color:var(--ink)}
+.sk dd{color:var(--soft);text-wrap:pretty}
+@media (max-width:1007px){.sk>div{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* "in progress" label (js/progress.js) */
+[data-progress]{cursor:default}
+.ipl{position:fixed;left:0;top:0;z-index:2147483000;padding:7px 9px;border-radius:4px;background:#fff;color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s var(--q);box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.ipl.is-on{opacity:1}
+.ipl.is-hit{background:var(--ink);color:#fff}
