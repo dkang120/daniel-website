@@ -37,14 +37,3 @@
   }, { rootMargin: '100px 0px' });
   [].forEach.call(vids, function (v) { v.muted = true; io.observe(v); });
 })();
-
-/* Fitness 19 bars grow once when they scroll into view */
-(function () {
-  var brs = document.querySelectorAll('.rr__m--bars .br');
-  if (!brs.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  [].forEach.call(brs, function (b) { b.classList.add('br--wait'); });
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { [].forEach.call(brs, function (b) { b.classList.remove('br--wait'); }); io.disconnect(); } });
-  }, { threshold: 0.4 });
-  io.observe(brs[0].parentNode);
-})();

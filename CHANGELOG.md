@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (11) — ModelLab thumbnail by its name, Fitness 19 text only
+- ModelLab's thumbnail sits next to its name on desktop; on phones it stays full width under the text.
+- Fitness 19 keeps its row without the bars thumbnail.
+
 ## 2026-12-16 (10) — No text cursor on page text
 - Clicking text no longer shows a blinking cursor (seen when the browser's caret browsing is on), and the pointer stays an arrow over text. Text can still be selected.
 
