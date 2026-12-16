@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 (3) — Work: three case studies, two that speak for themselves
+- Order: Mai Mai (in progress), JC in Me, TMU Business Network, ModelLab, Fitness 19. All five keep the full-size tiles.
+- ModelLab opens the live site in a new tab ("visit site" label). Fitness 19 isn't a link; its numbers are on the tile.
+- /work/modellab/ and /work/fitness-19/ now redirect to their tiles. The old case pages are in git before this commit.
+- JC in Me tile darkened to match TMU and ModelLab: muted blur (images/bg3-jc-*), and the card is eight posts edge to edge (thumb-jc-posts.webp) instead of a grid on white.
+
 ## 2026-12-16 (2) — Mai Mai, skills list, résumé wording
 - Mai Mai (Growth Marketing Intern) is project 01 on Home, first in About's experience, and in both intros. No case page yet: the tile isn't a link, and an "in progress" label follows the mouse or shows on tap (after itseileenyang.com). js/progress.js, PostHog event in_progress_click.
 - Tiles are two 6-second black-and-white loops made in Figma ("Mai Mai motion tile"): a reformer and a ring with a ball (media/mm-*.mp4, posters images/mm-*.webp). They play only on screen and stay still with reduced motion.

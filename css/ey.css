@@ -719,7 +719,8 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 @media (max-width:1007px){.sk>div{grid-template-columns:minmax(0,1fr);gap:6px}}
 
 /* "in progress" label (js/progress.js) */
-[data-progress]{cursor:default}
+div[data-tip],.proj__a--static{cursor:default}
+.is-ey .proj__a--static:hover .proj__in::after{opacity:0}
 .ipl{position:fixed;left:0;top:0;z-index:2147483000;padding:7px 9px;border-radius:4px;background:#fff;color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s var(--q);box-shadow:0 4px 16px rgba(0,0,0,.14)}
 .ipl.is-on{opacity:1}
 .ipl.is-hit{background:var(--ink);color:#fff}
