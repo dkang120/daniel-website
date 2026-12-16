@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-16 (7) — Hero copy
-- Intro: "Now I’m also the" is now "I’m currently the".
+- Intro: "Now I’m also the" is now "I’m currently a Growth Intern at Mai Mai and building ModelLab".
 - Hero stats no longer show the company name under each number; the links are unchanged.
 
 ## 2026-12-16 (6) — More work sits right below Fitness 19
