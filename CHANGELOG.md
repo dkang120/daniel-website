@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (7) — Hero copy
+- Intro: "Now I’m also the" is now "I’m currently the".
+- Hero stats no longer show the company name under each number; the links are unchanged.
+
 ## 2026-12-16 (6) — More work sits right below Fitness 19
 - Removed the gap above the more work dropdown; it shares one hairline with the Fitness 19 row.
 
