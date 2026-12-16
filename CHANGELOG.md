@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (9) — TMU photocards, tighter Work spacing
+- TMU's right tile is three of Daniel's own Instagram posts (from his Canva) as photocard prints, like the intro. They fan out a little on hover.
+- Less space between projects, and ModelLab sits closer to TMU Business Network.
+
 ## 2026-12-16 (8) — Dates on every project
 - Work rows show real date ranges, matching About and the resume. "Case study", "in progress" and "visit site" stay.
 - Fitness 19's line now names December, since its date slot shows the full job dates.
