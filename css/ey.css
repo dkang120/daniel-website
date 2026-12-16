@@ -769,3 +769,6 @@ a.rr__a:hover .rr__t{color:var(--accent)}a.rr__a:hover .rr__m img{transform:scal
 .is-ey.is-home .ey-home .projs,.is-ey .ey-work .projs{gap:56px!important;padding-bottom:0}
 .rrs{margin-top:56px}
 @media (max-width:1007px){.is-ey.is-home .ey-home .projs,.is-ey .ey-work .projs{gap:40px!important}.rrs{margin-top:40px}}
+/* no blinking text cursor or I-beam on page text; text can still be selected and copied (2026-12-16) */
+html{caret-color:transparent;cursor:default}
+input,textarea,[contenteditable]{caret-color:auto;cursor:text}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-16 (10) — No text cursor on page text
+- Clicking text no longer shows a blinking cursor (seen when the browser's caret browsing is on), and the pointer stays an arrow over text. Text can still be selected.
+
 ## 2026-12-16 (9) — TMU photocards, tighter Work spacing
 - TMU's right tile is three of Daniel's own Instagram posts (from his Canva) as photocard prints, like the intro. They fan out a little on hover.
 - Less space between projects, and ModelLab sits closer to TMU Business Network.
