@@ -721,20 +721,12 @@ html.custom-cursor:has(.ft__top:hover) .mc-sp__img{opacity:0}
 /* "in progress" label (js/progress.js) */
 div[data-tip],.proj__a--static{cursor:default}
 .is-ey .proj__a--static:hover .proj__in::after{opacity:0}
-.ipl{position:fixed;left:0;top:0;z-index:2147483000;padding:7px 9px;border-radius:4px;background:#fff;color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s var(--q);box-shadow:0 4px 16px rgba(0,0,0,.14)}
-.ipl.is-on{opacity:1}
-.ipl.is-hit{background:var(--ink);color:#fff}
+.ipl{position:fixed;left:0;top:0;z-index:2147483601;pointer-events:none}
+.ipl span{position:absolute;left:0;top:0;padding:8px 10px;border-radius:999px;background:#fff;white-space:nowrap;font:400 12px/1 var(--mono);letter-spacing:.02em;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.14);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s,transform .35s cubic-bezier(.34,1.4,.64,1)}
+.ipl.is-on span{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.ipl.is-hit span{transform:translate(-50%,-50%) scale(.9);transition-duration:.12s}
+@media (hover:hover) and (pointer:fine){div[data-tip] .proj__media{cursor:none}html:has(.ipl.is-on) .mc-sp__img{opacity:0}}
 
-/* Work: slim result rows for projects without a case study (2026-12-16) */
-.rrs{margin-top:96px;border-bottom:1px solid var(--line)}
-.rr{border-top:1px solid var(--line);scroll-margin-top:calc(var(--hh,64px) + 24px)}
-.rr__a{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.2fr) 136px 120px;align-items:center;padding:16px 0;color:var(--ink);text-decoration:none}
-.rr__no,.rr__s,.rr__k,.rr__c{font-family:var(--mono);font-size:12px;font-weight:400;line-height:16px;letter-spacing:.02em;text-transform:lowercase;color:var(--muted)}
-.rr__no,.rr__s,.rr__k,.rr__c{position:relative;top:3px}.rr__no,.rr__c{color:#171717}.rr__c::before{content:"[ "}.rr__c::after{content:" ]"}
-.rr__t{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-size:22px;font-weight:400;line-height:1.2;letter-spacing:-.3px;transition:color .3s var(--q)}
-.rr__k{margin:0;padding-right:24px}
-a.rr__a:hover .rr__t{color:var(--accent)}
-@media (max-width:1007px){.rrs{margin-top:64px}.rr__a{grid-template-columns:40px minmax(0,1fr) auto;row-gap:6px;align-items:baseline;padding:20px 0 24px}.rr__t{font-size:19px}.rr__no,.rr__s,.rr__k,.rr__c{font-size:11px;top:0}.rr__no{color:var(--muted)}.rr__k{grid-column:2;grid-row:2}.rr__s{grid-column:3;grid-row:1;text-align:right}.rr__c{grid-column:3;grid-row:2;text-align:right}}
 /* More work sits directly under the Fitness 19 row and shares its hairline (2026-12-16) */
 .rrs{border-bottom:0}
 .is-ey .ey-work .rrs+.sec-h--more{margin-top:0}
@@ -742,15 +734,11 @@ a.rr__a:hover .rr__t{color:var(--accent)}
 /* Work: dates on every project (2026-12-16) */
 .is-ey .proj__d{margin-left:auto;color:var(--muted);white-space:nowrap}
 .is-ey .proj__d+.proj__yr{margin-left:0}
-.rr__v{margin-left:10px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:lowercase;white-space:nowrap;color:var(--muted)}
-.rr__s{white-space:nowrap}
 @media (max-width:1007px){
   .is-ey .proj__d{grid-column:3;grid-row:1;margin:0;text-align:right}
   .is-ey .proj__yr{grid-column:3;grid-row:2;text-align:right}
   .is-ey .proj__k{grid-column:2;grid-row:2}
-  .rr__v{font-size:11px;margin-left:6px}
 }
-@media (min-width:1008px) and (max-width:1239px){.rr__v{display:block;margin:6px 0 0}}
 
 /* TMU narrow tile: three of his Instagram posts as photocard prints (same white border as the intro) (2026-12-16) */
 .prints{position:absolute;inset:0;display:block}
@@ -766,7 +754,22 @@ a.rr__a:hover .rr__t{color:var(--accent)}
 html{caret-color:transparent;cursor:default}
 input,textarea,[contenteditable]{caret-color:auto;cursor:text}
 
-/* ModelLab and Fitness 19 are text-only rows (2026-12-16) */
-.rr__a{min-height:72px;box-sizing:border-box}
-@media (min-width:1008px){.rr__c{text-align:right}}
-@media (max-width:1007px){.rr__a{min-height:0}.rr__t{grid-column:2;grid-row:1}}
+
+/* Work: text rows for projects without a case study: name, line, dates, [ Role ] at the end (2026-12-16) */
+.rr{border-top:1px solid var(--line);scroll-margin-top:calc(var(--hh,64px) + 24px)}
+.rr__a{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.2fr) 136px 120px;align-items:baseline;padding:22px 0;color:var(--ink);text-decoration:none}
+.rr__no,.rr__s,.rr__k,.rr__v,.rr__c{font-family:var(--mono);font-size:12px;font-weight:400;line-height:16px;letter-spacing:.02em;text-transform:lowercase;color:var(--muted)}
+.rr__no,.rr__c{color:#171717}.rr__c{text-align:right}.rr__c::before{content:"[ "}.rr__c::after{content:" ]"}
+.rr__t{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-size:22px;font-weight:400;line-height:1.2;letter-spacing:-.3px;transition:color .3s var(--q)}
+.rr__v{margin-left:10px;white-space:nowrap}.rr__k{margin:0;padding-right:24px}.rr__s{white-space:nowrap}
+a.rr__a:hover .rr__t{color:var(--accent)}
+@media (min-width:1008px) and (max-width:1239px){.rr__v{display:block;margin:6px 0 0}}
+@media (max-width:1007px){
+  .rr__a{grid-template-columns:40px minmax(0,1fr) auto;row-gap:6px;padding:20px 0 24px}
+  .rr__t{grid-column:2;grid-row:1;font-size:19px}.rr__no,.rr__s,.rr__k,.rr__v,.rr__c{font-size:11px}.rr__no{color:var(--muted)}
+  .rr__v{margin-left:6px}.rr__k{grid-column:2;grid-row:2}.rr__s{grid-column:3;grid-row:1;text-align:right}.rr__c{grid-column:3;grid-row:2}
+}
+/* Scroll reveal on every page, itseileenyang.com's numbers: up 20px, .9s, starts when the top passes 88% (2026-12-16) */
+.rise-pre{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
+.rise-in{opacity:1!important;transform:none!important;transition:opacity .9s var(--q) var(--rd,0ms),transform .9s var(--q) var(--rd,0ms)!important}
+.is-ey .mrv{transform:translateY(20px)!important}.is-ey .mrv.mrv-in{transform:none!important;transition:opacity .9s var(--q),transform .9s var(--q)!important}

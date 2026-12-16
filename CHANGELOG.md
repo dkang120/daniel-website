@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (12) — Smoother "in progress", Eileen's scroll feel
+- "In progress" on Mai Mai replaces the arrow instead of floating beside it as a box. It springs in and keeps up while scrolling.
+- Scroll glide matches itseileenyang.com (lerp .09, wheel .95). Every block on Home, About, Beyond and Core Values fades up as it arrives (20px, .9s).
+
 ## 2026-12-16 (11) — ModelLab and Fitness 19 are text only
 - Both rows keep their text and layout with no thumbnails. ModelLab still opens its site.
 

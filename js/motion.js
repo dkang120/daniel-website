@@ -58,7 +58,7 @@
 
   function initSmoothScroll() {
     var lenis = new window.Lenis({
-      lerp: 0.11, smoothWheel: true, autoRaf: true, allowNestedScroll: true,
+      lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true, autoRaf: true, allowNestedScroll: true,
       prevent: function (n) { return !!(n.matches && n.matches('dialog, [role="dialog"], .rsm, .drawer, iframe, textarea')); }
     });
     window.__lenis = lenis;
@@ -97,14 +97,22 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* 5. Work projects rise in as they reach the screen (ones already on screen at load stay put) */
-  var projs = [].slice.call(document.querySelectorAll('.proj'));
-  if (projs.length && !reduce && 'IntersectionObserver' in window) {
+  /* 5. Blocks below the first screen fade up once as they arrive (itseileenyang.com's reveal: 20px, .9s, at 88% of the
+     screen, 80ms apart within a batch). Case pages have their own version in reveal.js. */
+  var rise = [].slice.call(document.querySelectorAll('.proj, .rr, .ey-work .sec-h, .ab__sec, .bt, .cv > li'));
+  if (rise.length && !reduce && 'IntersectionObserver' in window) {
     var pio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); e.target.classList.remove('is-pre'); pio.unobserve(e.target); } });
+      var n = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; pio.unobserve(el);
+        el.style.setProperty('--rd', Math.min(n++, 3) * 80 + 'ms');
+        el.classList.add('rise-in'); el.classList.remove('rise-pre');
+        setTimeout(function () { el.classList.remove('rise-in'); el.style.removeProperty('--rd'); }, 1300);
+      });
     }, { rootMargin: '0px 0px -12% 0px' });
-    var belowFold = projs.filter(function (p) { return p.getBoundingClientRect().top > window.innerHeight; });
-    belowFold.forEach(function (p) { p.classList.add('is-pre'); pio.observe(p); });
+    rise.filter(function (p) { return p.getBoundingClientRect().top > window.innerHeight; })
+      .forEach(function (p) { p.classList.add('rise-pre'); pio.observe(p); });
   }
 
   /* 4. Screen-recording loops: play while at least a quarter is visible, pause otherwise.
