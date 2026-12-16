@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-16 — Résumé PDF updated
+- New PDF from the Google Doc: Mai Mai (Growth Marketing Intern) added, Still Water Ministries removed. Résumé links bumped to v=13.
+
 ## 2026-12-15 (7) — AI Video Research is about what gets comments; Core Values text smaller
 - Case rewritten around comments per 1,000 views, with three short rows and a new thumbnail (vr-table.webp). The old thumbnail had garbled characters. Homepage line updated.
 - Core Values text 16/22, same as the case pages (was 22, 19 on mobile).
