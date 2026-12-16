@@ -742,3 +742,6 @@ a.rr__a:hover .rr__t{color:var(--accent)}a.rr__a:hover .rr__m img{transform:scal
 .br i{display:block;height:22px;border-radius:3px;background:#BC2738;transform-origin:0 50%}.br--t i{width:53.333%;background:#b4b4b4}
 @media (prefers-reduced-motion:no-preference){.br.br--wait i{transform:scaleX(0)}.br i{transition:transform 1s var(--q)}.br--t i{transition-delay:.12s}}
 @media (max-width:1007px){.rrs{margin-top:64px}.rr__a{grid-template-columns:40px minmax(0,1fr) auto;row-gap:6px;align-items:baseline;padding:20px 0 24px}.rr__t{font-size:19px}.rr__no,.rr__s,.rr__k,.rr__c,.rr__m--bars{font-size:11px;top:0}.rr__no{color:var(--muted)}.rr__k{grid-column:2;grid-row:2}.rr__s{grid-column:3;grid-row:1;text-align:right}.rr__c{grid-column:3;grid-row:2;text-align:right}.rr__m{grid-column:1/-1;margin-top:14px;height:auto;aspect-ratio:16/10}.rr__m--bars{aspect-ratio:auto;height:170px}.br i{height:28px}}
+/* More work sits directly under the Fitness 19 row and shares its hairline (2026-12-16) */
+.rrs{border-bottom:0}
+.is-ey .ey-work .rrs+.sec-h--more{margin-top:0}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-16 (6) — More work sits right below Fitness 19
+- Removed the gap above the more work dropdown; it shares one hairline with the Fitness 19 row.
+
 ## 2026-12-16 (5) — Slim rows match the case study captions
 - ModelLab and Fitness 19 use the same type as the rest of the Work section: 22px names, 12px mono for everything else (19/11px on phones). The oversized results are gone.
 - Roles added in brackets: founder (ModelLab), sales (Fitness 19).
