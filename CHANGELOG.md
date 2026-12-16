@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (8) — Dates on every project
+- Work rows show real date ranges, matching About and the resume. "Case study", "in progress" and "visit site" stay.
+- Fitness 19's line now names December, since its date slot shows the full job dates.
+
 ## 2026-12-16 (7) — Hero copy
 - Intro: "Now I’m also the" is now "I’m currently the Growth Intern at Mai Mai and building ModelLab".
 - Hero stats no longer show the company name under each number; the links are unchanged.

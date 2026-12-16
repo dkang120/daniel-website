@@ -728,7 +728,7 @@ div[data-tip],.proj__a--static{cursor:default}
 /* Work: slim result rows for projects without a case study (2026-12-16) */
 .rrs{margin-top:96px;border-bottom:1px solid var(--line)}
 .rr{border-top:1px solid var(--line);scroll-margin-top:calc(var(--hh,64px) + 24px)}
-.rr__a{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.5fr) 120px 130px 250px;align-items:center;padding:16px 0;color:var(--ink);text-decoration:none}
+.rr__a{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.5fr) 136px 130px 250px;align-items:center;padding:16px 0;color:var(--ink);text-decoration:none}
 .rr__no,.rr__s,.rr__k,.rr__c,.rr__m--bars{font-family:var(--mono);font-size:12px;font-weight:400;line-height:16px;letter-spacing:.02em;text-transform:lowercase;color:var(--muted)}
 .rr__no,.rr__s,.rr__k,.rr__c{position:relative;top:3px}.rr__no,.rr__c{color:#171717}.rr__c::before{content:"[ "}.rr__c::after{content:" ]"}
 .rr__t{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-size:22px;font-weight:400;line-height:1.2;letter-spacing:-.3px;transition:color .3s var(--q)}
@@ -745,3 +745,16 @@ a.rr__a:hover .rr__t{color:var(--accent)}a.rr__a:hover .rr__m img{transform:scal
 /* More work sits directly under the Fitness 19 row and shares its hairline (2026-12-16) */
 .rrs{border-bottom:0}
 .is-ey .ey-work .rrs+.sec-h--more{margin-top:0}
+
+/* Work: dates on every project (2026-12-16) */
+.is-ey .proj__d{margin-left:auto;color:var(--muted);white-space:nowrap}
+.is-ey .proj__d+.proj__yr{margin-left:0}
+.rr__v{margin-left:10px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:lowercase;white-space:nowrap;color:var(--muted)}
+.rr__s{white-space:nowrap}
+@media (max-width:1007px){
+  .is-ey .proj__d{grid-column:3;grid-row:1;margin:0;text-align:right}
+  .is-ey .proj__yr{grid-column:3;grid-row:2;text-align:right}
+  .is-ey .proj__k{grid-column:2;grid-row:2}
+  .rr__v{font-size:11px;margin-left:6px}
+}
+@media (min-width:1008px) and (max-width:1239px){.rr__v{display:block;margin:6px 0 0}}
