@@ -25,3 +25,13 @@
   });
   addEventListener('scroll', hide, { passive: true });
 })();
+
+/* Looping tile videos (Mai Mai): play only while on screen, stay on the poster with reduced motion */
+(function () {
+  var vids = document.querySelectorAll('video[data-loop]');
+  if (!vids.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause(); });
+  }, { rootMargin: '100px 0px' });
+  [].forEach.call(vids, function (v) { v.muted = true; io.observe(v); });
+})();
