@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (4) — ModelLab and Fitness 19 are slim result rows
+- The three case studies keep the big two-tile rows. ModelLab and Fitness 19 sit under them as hairline rows: name, result, status, small thumbnail.
+- Fitness 19's logo tile is replaced by bars: 15 memberships a month against a target of 8 (first 2 months). They grow once on scroll. The top bar is Fitness 19 red (#BC2738, from fitness19.com).
+
 ## 2026-12-16 (3) — Work: three case studies, two that speak for themselves
 - Order: Mai Mai (in progress), JC in Me, TMU Business Network, ModelLab, Fitness 19. All five keep the full-size tiles.
 - ModelLab opens the live site in a new tab ("visit site" label). Fitness 19 isn't a link; its numbers are on the tile.
