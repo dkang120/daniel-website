@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 (13) — Bloom opens the deck, Still Water is text only
+- more work order: Bloom Nutrition, AI Video Research, Still Water Camps.
+- Bloom Nutrition (Work row and footer "spec work") opens the slide deck PDF in a new tab. The old page address forwards to the PDF.
+- Still Water Camps stays listed in more work but no longer opens a case page. The old address forwards to the row.
+- Old pages and slide images are in git history before this commit.
+
 ## 2026-12-16 (12) — Smoother "in progress", Eileen's scroll feel
 - "In progress" on Mai Mai replaces the arrow instead of floating beside it as a box. It springs in and keeps up while scrolling.
 - Scroll glide matches itseileenyang.com (lerp .09, wheel .95). Every block on Home, About, Beyond and Core Values fades up as it arrives (20px, .9s).

@@ -773,3 +773,6 @@ a.rr__a:hover .rr__t{color:var(--accent)}
 .rise-pre{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
 .rise-in{opacity:1!important;transform:none!important;transition:opacity .9s var(--q) var(--rd,0ms),transform .9s var(--q) var(--rd,0ms)!important}
 .is-ey .mrv{transform:translateY(20px)!important}.is-ey .mrv.mrv-in{transform:none!important;transition:opacity .9s var(--q),transform .9s var(--q)!important}
+
+/* more work: a row without a page (Still Water Camps) has no hover or pointer (2026-12-16) */
+.idx__a--off{cursor:default}.idx__a--off:hover .idx__t{transform:none}
