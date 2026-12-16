@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (5) — Slim rows match the case study captions
+- ModelLab and Fitness 19 use the same type as the rest of the Work section: 22px names, 12px mono for everything else (19/11px on phones). The oversized results are gone.
+- Roles added in brackets: founder (ModelLab), sales (Fitness 19).
+
 ## 2026-12-16 (4) — ModelLab and Fitness 19 are slim result rows
 - The three case studies keep the big two-tile rows. ModelLab and Fitness 19 sit under them as hairline rows: name, result, status, small thumbnail.
 - Fitness 19's logo tile is replaced by bars: 15 memberships a month against a target of 8 (first 2 months). They grow once on scroll. The top bar is Fitness 19 red (#BC2738, from fitness19.com).
