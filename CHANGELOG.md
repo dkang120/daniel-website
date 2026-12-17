@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (17) — New home intro: one print, a day in photos
+- Replaces the photocard drop. One still print, nine photos from morning to night, about 3.6s, then Uji opens into the hero photo.
+- Still once per visit, skippable (button, Esc, Enter), off for reduced motion and slow connections.
+
 ## 2026-12-16 (16) — JC in Me tile shows the post template and the feed
 - Left: three of Daniel's real posts move through one template with thin guides; photo fades, headline rises. Text is live, photos are his posts with the text lifted off.
 - Right: the feed as a grid, with the post on the left lit up. Both run off one timer, pause off screen, and stay still with reduced motion.
