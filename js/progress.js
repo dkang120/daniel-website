@@ -69,3 +69,25 @@
   new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; set(); }, { threshold: 0.35 }).observe(tpl);
   document.addEventListener('visibilitychange', set);
 })();
+
+/* TMU tile: every few seconds the three prints trade places, so each post gets a turn in front (2026-12-17).
+   Runs only while the tile is on screen and the tab is visible; stays still with reduced motion. */
+(function () {
+  var box = document.querySelector('.prints');
+  if (!box || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var timer = 0, busy = false, seen = false;
+  function at(s) { return box.querySelector('.print--' + s); }
+  function step() {
+    var l = at('l'), c = at('c'), r = at('r'); busy = true;
+    box.classList.add('is-shift');
+    c.className = 'print print--l'; l.className = 'print print--r'; r.className = 'print print--c';
+    setTimeout(function () { box.classList.remove('is-shift'); busy = false; }, 820);
+  }
+  function set() {
+    var go = seen && !document.hidden;
+    if (go && !timer) timer = setInterval(function () { if (!busy) step(); }, 3400);
+    if (!go && timer) { clearInterval(timer); timer = 0; }
+  }
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; set(); }, { threshold: 0.35 }).observe(box);
+  document.addEventListener('visibilitychange', set);
+})();

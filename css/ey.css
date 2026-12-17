@@ -736,6 +736,11 @@ div[data-tip],.proj__a--static{cursor:default}
 .print img{display:block;width:100%;height:auto}
 .print--l{--x:-78%;--y:-4%;--r:-6deg}.print--r{--x:78%;--y:4%;--r:6deg}.print--c{--r:-1.5deg}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.proj__a:hover .print--l{--x:-81%;--r:-8deg}.proj__a:hover .print--r{--x:81%;--r:8deg}}
+/* TMU prints trade places on a timer (js/progress.js), all three in one .75s glide. The front print leads by a hair,
+   so the layers swap at 140ms, once it is clear of the next one (2026-12-17) */
+.print--l{z-index:2}.print--r{z-index:1}.print--c{z-index:3}
+.prints.is-shift .print{will-change:transform;transition:transform .75s cubic-bezier(.55,0,.15,1),z-index 0s linear 140ms}
+.prints.is-shift .print--l{transition-timing-function:cubic-bezier(.3,.7,.3,1),linear}
 /* Work: tighter rhythm between projects (2026-12-16) */
 .is-ey.is-home .ey-home .projs,.is-ey .ey-work .projs{gap:56px!important;padding-bottom:0}
 .rrs{margin-top:56px}

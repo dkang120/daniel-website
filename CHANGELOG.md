@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 — TMU prints take turns in front
+- The three Instagram posts on TMU's right tile trade places in one quick glide (.75s) about every 3.5 seconds. Pauses off screen, stays still with reduced motion.
+
 ## 2026-12-16 (17) — New home intro: one print, a day in photos
 - Replaces the photocard drop. One still print, nine photos from morning to night, about 3.6s, then Uji opens into the hero photo.
 - Still once per visit, skippable (button, Esc, Enter), off for reduced motion and slow connections.
