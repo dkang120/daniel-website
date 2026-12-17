@@ -1,9 +1,11 @@
 # Changelog
 
+## 2026-12-16 (15) — About: Experience follows the LinkedIn order
+- Mai Mai, ModelLab, TMU Business Network, Fitness 19, JC in Me, The Master’s University. Skills order is back to what it was.
+
 ## 2026-12-16 (14) — Deeper case studies for JC in Me and TMU Business Network
 - Each page opens with a resume-style summary (role, dates, three results), then Background, Process, Growth, posts, What I learned, and the owner quote on JC in Me.
 - One straight image replaces the tilted photo pile. TMU posts come from Daniel's Canva.
-- About: skills order in Tools is Canva, then Figma.
 
 ## 2026-12-16 (13) — Bloom opens the deck, Still Water is text only
 - more work order: Bloom Nutrition, AI Video Research, Still Water Camps.
