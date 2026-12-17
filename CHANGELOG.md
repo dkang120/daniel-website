@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (16) — JC in Me tile shows the post template and the feed
+- Left: three of Daniel's real posts move through one template with thin guides; photo fades, headline rises. Text is live, photos are his posts with the text lifted off.
+- Right: the feed as a grid, with the post on the left lit up. Both run off one timer, pause off screen, and stay still with reduced motion.
+
 ## 2026-12-16 (15) — About: Experience follows the LinkedIn order
 - Mai Mai, ModelLab, TMU Business Network, Fitness 19, JC in Me, The Master’s University. Skills order is back to what it was.
 

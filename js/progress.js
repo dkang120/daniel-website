@@ -41,3 +41,31 @@
   }, { rootMargin: '100px 0px' });
   [].forEach.call(vids, function (v) { v.muted = true; io.observe(v); });
 })();
+
+/* JC in Me tile: every few seconds the template moves to the next post and the feed lights the same one (2026-12-16).
+   Runs only while the tile is on screen and the tab is visible; stays on the first post with reduced motion. */
+(function () {
+  var tpl = document.querySelector('[data-tpl]');
+  if (!tpl || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ps = [].slice.call(tpl.querySelectorAll('.tpl__p')), box = tpl.querySelector('.tpl__box'),
+      feed = [].slice.call(document.querySelectorAll('#p-jc .feed img')), k = 0, timer = 0, busy = false, seen = false;
+  function guide(p) { box.style.setProperty('--b', p.style.getPropertyValue('--b')); }
+  guide(ps[0]);
+  function step() {
+    var a = ps[k], b = ps[k = (k + 1) % ps.length]; busy = true;
+    a.classList.remove('is-txt');
+    setTimeout(function () {
+      a.classList.add('is-under'); a.classList.remove('is-on'); b.classList.add('is-on'); guide(b);
+      feed.forEach(function (m) { m.classList.toggle('is-lit', m.dataset.n === b.dataset.n); });
+    }, 400);
+    setTimeout(function () { b.classList.add('is-txt'); }, 1200);
+    setTimeout(function () { a.classList.remove('is-under'); busy = false; }, 1650);
+  }
+  function set() {
+    var go = seen && !document.hidden;
+    if (go && !timer) timer = setInterval(function () { if (!busy) step(); }, 4600);
+    if (!go && timer) { clearInterval(timer); timer = 0; }
+  }
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; set(); }, { threshold: 0.35 }).observe(tpl);
+  document.addEventListener('visibilitychange', set);
+})();

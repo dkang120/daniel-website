@@ -817,3 +817,22 @@ a.rr__a:hover .rr__t{color:var(--accent)}
   .cz__q blockquote{font-size:19px;line-height:27px}.cz__next{margin-top:48px!important}
 }
 @media (min-width:700px) and (max-width:1007px){.cz__steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* JC in Me: his post template cycling through real posts, with the same post lit in the feed beside it (2026-12-16) */
+@font-face{font-family:"Inter JC";font-weight:400;font-display:swap;src:url(../fonts/inter-jc-400.woff2?v=1) format("woff2")}
+@font-face{font-family:"Inter JC";font-weight:700;font-display:swap;src:url(../fonts/inter-jc-700.woff2?v=1) format("woff2")}
+.tpl{position:absolute;inset:0;display:block;overflow:hidden}
+.tpl__box{position:absolute;left:50%;top:50%;height:83.4%;aspect-ratio:4/5;transform:translate(-50%,-50%)}
+.tpl__p{position:absolute;inset:0;overflow:hidden;opacity:0}.tpl__p.is-under{opacity:1}
+.tpl__p.is-on{opacity:1;z-index:1;transition:opacity 1.1s ease-in-out}
+.tpl__p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.01)}.tpl__p.is-on img{transform:scale(1.035);transition:transform 7s linear}
+.tpl__p.is-under img{transform:scale(1.035)}
+.tpl__tx{position:absolute;inset:0;width:100%;height:100%}.tpl__tx text{font-family:"Inter JC",Inter,Arial,sans-serif;fill:#0d0d0d}
+.tpl__ln{overflow:hidden}.tpl__ln text{font-weight:700;letter-spacing:-.026em;opacity:0;transform:translateY(110%);transform-box:fill-box;transition:opacity .4s ease-in-out,transform 0s .4s}
+.tpl__sb{letter-spacing:-.01em;opacity:0;transition:opacity .4s ease-in-out}
+.is-txt .tpl__ln text{opacity:1;transform:none;transition:transform .9s var(--q) calc(var(--i)*110ms),opacity .01s}.is-txt .tpl__sb{opacity:1;transition:opacity .7s ease-in-out .5s}
+.tpl__g{position:absolute;z-index:2;background:rgba(255,255,255,.34)}.tpl__g--l,.tpl__g--m,.tpl__g--r{top:-50%;height:200%;width:1px}.tpl__g--t,.tpl__g--d,.tpl__g--b{left:-400%;width:900%;height:1px}
+.tpl__g--l{left:0}.tpl__g--m{left:9.3%}.tpl__g--r{left:100%}.tpl__g--t{top:0}.tpl__g--d{top:100%}.tpl__g--b{top:var(--b,83%);transition:top 1.1s ease-in-out}
+.feed{position:absolute;left:50%;top:50%;height:83.4%;aspect-ratio:776/968;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#23251e}
+.feed img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;opacity:.42;transition:opacity 1.1s ease-in-out}.feed img.is-lit{opacity:1}
+@media (prefers-reduced-motion:reduce){.tpl *,.feed img{transition:none!important}}
