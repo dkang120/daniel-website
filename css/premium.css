@@ -82,14 +82,15 @@ html.pv7 .is-case .cz__sec{margin-top:96px!important}
   html.pv7 .is-case .cz__tile{min-height:300px!important}
 }
 
-/* ---------- 8 · finishing touches: thin scroll line on the right edge, cards grow 1.5% on hover ---------- */
+/* ---------- 8 · finishing touches: thin scroll line on the right edge, picture boxes grow 1.5% on hover ---------- */
 .pv-progress{display:none}
 html.pv8 .pv-progress{display:block;position:fixed;top:0;bottom:0;right:3px;width:2px;z-index:60;pointer-events:none;opacity:.45;transition:opacity .5s}
 html.pv8 .pv-progress.is-on{opacity:1;transition-duration:.15s}
 html.pv8 .pv-progress i{position:absolute;inset:0;transform-origin:top;transform:scaleY(0);background:linear-gradient(to bottom,rgba(15,15,15,0) 0%,rgba(15,15,15,.12) 45%,rgba(15,15,15,.55) 85%,#0f0f0f 100%)}
 @media (hover:hover) and (min-width:1008px) and (prefers-reduced-motion:no-preference){
-  html.pv8 .is-ey a.proj__a{transition:transform .5s cubic-bezier(.22,1,.36,1)}
-  html.pv8 .is-ey a.proj__a:hover{transform:scale(1.015)}
+  /* soft hover: each picture box grows 1.5%, the caption row and number stay still */
+  html.pv8 .is-ey a.proj__a .proj__tile{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  html.pv8 .is-ey a.proj__a:hover .proj__tile{transform:scale(1.015)}
   html.pv8 .is-ey a.proj__a:hover .proj__in{transform:none!important}
 }
 @media (max-width:1007px){html.pv8 .pv-progress{display:none!important}}

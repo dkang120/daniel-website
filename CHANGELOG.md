@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — Softer Work tile hover
+
+- On hover, only the two picture boxes grow 1.5% (0.5s quint); the caption line and project number stay still, so the number no longer reaches the page edge on desktop.
+
 ## 2026-12-19 — Smoothness pass
 
 - Work videos on the home page play once most of a tile is on screen and hold still while the page is moving, then resume about 0.14s after it stops (js/calm.js). Scroll test: 40 to 60 fps on desktop, 54 to 60 at phone width.
