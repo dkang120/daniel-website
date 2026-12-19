@@ -61,8 +61,8 @@
     var modes = (location.search.match(/modes=([\w+,]+)/) || [0, 'base,blend,vid,anim,fx,blend+vid+anim+fx'])[1].split(','), rows = [], i = 0;
     (function next() {
       if (i >= modes.length) { setMode(''); panel(['DIAG scroll test (fps avg / dropped / worst)'].concat(rows)); return; }
-      var m = modes[i++]; setMode(m === 'base' ? '' : m);
-      setTimeout(function () { scrollTest(function (r) { rows.push((m === 'base' ? 'as is' : m + ' off') + ': ' + r.fps + ' fps / ' + r.drop + ' of ' + r.n + ' / ' + r.worst + 'ms'); panel(['DIAG running ' + i + '/' + modes.length].concat(rows)); setTimeout(next, 400); }); }, 500);
+      var m = modes[i++]; var cm = m.match(/^calm(\w+)/); if (cm && window.__calm) { window.__calm(cm[1]); setMode(''); } else setMode(m === 'base' ? '' : m);
+      setTimeout(function () { scrollTest(function (r) { rows.push((m === 'base' ? 'as is' : /^calm/.test(m) ? 'videos ' + m.slice(4) : m + ' off') + ': ' + r.fps + ' fps / ' + r.drop + ' of ' + r.n + ' / ' + r.worst + 'ms'); panel(['DIAG running ' + i + '/' + modes.length].concat(rows)); setTimeout(next, 400); }); }, 500);
     })();
   }
   function go() {
