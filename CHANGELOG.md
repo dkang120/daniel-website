@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19 · Premium round 2 (all 8, approved)
+- Home hero is compact with the gallery kept beside the text, so the work starts on the first screen.
+- Work tiles sit on flat light grey cards; labels show number, name and role only.
+- Projects 04–08 are a small 3-across grid (real images for Fitness 19, Bloom, AI Video Research; text tiles for ModelLab and Still Water).
+- Leslie Bess quote above the footer; footer opens with "Let's work together." at heading size (48px).
+- Softer, slightly slower page crossfade; JC feed shown inside a phone outline with its real stats.
+- All rules live in css/premium.css under classes r1–r8 on the home page's <html>; ?r=1,4 shows only those ideas.
+
 ## 2026-12-19 — Premium pass (ideas 2–8, approved)
 - Header: no white bar, hairline or tagline; small uppercase nav that floats over the page and tucks on scroll.
 - Hero: button row removed; the three stats sit as quiet lines (number + mono label).
