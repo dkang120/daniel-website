@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-19 — Premium pass (ideas 2–8, approved)
+- Header: no white bar, hairline or tagline; small uppercase nav that floats over the page and tucks on scroll.
+- Hero: button row removed; the three stats sit as quiet lines (number + mono label).
+- No accent colour: hovers are black; project labels slide to "VIEW PROJECT →".
+- Small mono labels in capitals site-wide; hero copy and body text unchanged.
+- Tighter type: 22px leads −0.6px, body −0.16px, page titles −1.6px.
+- Case pages: no site header, "← Work / name" top left, one centred column, Role · When · Where row.
+- Thin scroll line on the right edge; project cards grow 1.5% on hover.
+- All in css/premium.css + js/premium.js, scoped to html.pv2–pv8 so any idea can be switched off. Preview branch: preview-premium.
+
 ## 2026-12-19 — "values", not "value"
 - Header, phone menu and footer label now read values.
 
