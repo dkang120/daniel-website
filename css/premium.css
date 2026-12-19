@@ -142,7 +142,8 @@ html.r5 .pv-quote{display:block;max-width:640px;margin:clamp(88px,8vw,120px) aut
 .pv-quote__by a{color:inherit}
 
 /* r6: a real closing at the top of the footer. */
-html.r6 .pv-close{display:block;padding:0 0 clamp(32px,3vw,44px)}
+html.r6 .pv-close{display:block;padding:clamp(40px,4vw,56px) 0 clamp(32px,3vw,44px);border-top:1px solid var(--line)}
+html.r6 .pv-close+.ft__grid{border-top:0!important}
 html.r6 .is-ey .footer.ft{margin-top:clamp(72px,7vw,104px)!important}
 .pv-close__h{margin:0;font-size:clamp(24px,2.1vw,30px);line-height:1.15;letter-spacing:-.8px;color:var(--ink)}
 .pv-close__a{display:flex;gap:32px;margin-top:16px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
