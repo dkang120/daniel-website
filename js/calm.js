@@ -1,0 +1,21 @@
+/* Smoother scrolling past the looping work videos (2026-12-19, preview).
+   Decoding several videos at once is what drops frames while scrolling. A video only plays once most of it is on screen,
+   so at most one row plays at a time; mode "scroll" also holds them still while the page is moving. */
+(function () {
+  var m = (location.search.match(/[?&]calm=(\w+)/) || [0, 'row'])[1];
+  if (m === 'off' || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function init() {
+    var vids = [].slice.call(document.querySelectorAll('video[data-loop], .rec video'));
+    if (!vids.length) return;
+    var seen = new Map(), moving = false, t = 0;
+    function want(v) { return (seen.get(v) || 0) >= 0.6 && !(m === 'scroll' && moving); }
+    function sync(v) { if (want(v)) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else if (!v.paused) v.pause(); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.intersectionRatio); sync(e.target); }); }, { threshold: [0, 0.6] });
+    vids.forEach(function (v) { seen.set(v, 0); io.observe(v); v.addEventListener('play', function () { if (!want(v)) v.pause(); }); });
+    if (m === 'scroll') addEventListener('scroll', function () {
+      if (!moving) { moving = true; vids.forEach(sync); }
+      clearTimeout(t); t = setTimeout(function () { moving = false; vids.forEach(sync); }, 140);
+    }, { passive: true });
+  }
+  if (document.readyState === 'complete') init(); else addEventListener('load', init);
+})();
