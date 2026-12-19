@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — more work on one row
+- Bloom Nutrition, AI Video Research and Still Water Camps sit side by side in three equal sections on desktop. Same type, hairlines and hover; each section stacks name, line, then year and category.
+- Phones keep the stacked rows, since three across won't fit.
+
 ## 2026-12-17 — TMU prints take turns in front
 - The three Instagram posts on TMU's right tile trade places in one quick glide (.75s) about every 3.5 seconds. Pauses off screen, stays still with reduced motion.
 

@@ -840,3 +840,18 @@ a.rr__a:hover .rr__t{color:var(--accent)}
 .dki__full{position:absolute;object-fit:cover}
 .dki__skip{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147483002;padding:12px 0;border:0;background:none;font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.02em;text-transform:lowercase;color:var(--muted);cursor:pointer}.dki__skip:hover{color:var(--ink)}.dki__skip:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media (max-width:1007px){.dki__print{padding:12px 12px 0;width:calc(var(--w) + 24px)}.dki__cap{height:52px;font-size:17px}.dki__cap span{font-size:11px}}
+
+/* more work: Bloom, AI Video Research and Still Water Camps on one row, three equal sections (desktop, 2026-12-19).
+   Same type, colours, hairlines and hover as the rows; each section stacks: no / name / arrow, then the line, then year and [ category ].
+   Under 1008px the three stay as stacked rows (three across would be ~110px each on a phone). */
+@media (min-width:1008px){
+  .is-ey .more .idx,.idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .idx__i{display:flex}
+  .idx__a{flex:1;grid-template-columns:48px minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:0;row-gap:10px;padding:20px 0 22px}
+  .idx__no{grid-column:1;grid-row:1}
+  .idx__t{grid-column:2;grid-row:1}
+  .idx__go{grid-column:3;grid-row:1}
+  .idx__k{grid-column:2/-1;grid-row:2}
+  .idx__yr{grid-column:2;grid-row:3;align-self:end}
+  .idx__cat{grid-column:3;grid-row:3;align-self:end;justify-self:end;text-align:right;white-space:nowrap}
+}
