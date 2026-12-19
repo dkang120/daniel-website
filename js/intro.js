@@ -24,7 +24,7 @@
   box.innerHTML = '<div class="dki__print"><div class="dki__ph"></div><p class="dki__cap"><b>daniel kang</b><span></span></p></div>';
   var print = box.firstChild, ph = print.firstChild, place = box.querySelector('.dki__cap span');
   var ims = DAY.map(function (d) {
-    var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'images/intro/day-' + d[0] + '.webp?v=1'; ph.appendChild(m); return m;
+    var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'images/intro/day-' + d[0] + '.webp?v=2'; ph.appendChild(m); return m;
   });
   place.textContent = DAY[0][1];
   var skip = document.createElement('button');

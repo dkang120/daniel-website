@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19 — Smoothness pass
+
+- Work videos on the home page play once most of a tile is on screen and hold still while the page is moving, then resume about 0.14s after it stops (js/calm.js). Scroll test: 40 to 60 fps on desktop, 54 to 60 at phone width.
+- While the home intro plays, the first row's videos load in the background so they start at once (skipped when Data Saver is on).
+- Heros regular and DK Mono 400 are preloaded on the 8 main pages, so text shows in the right font on first paint with no shift.
+- Intro photos re-cut at 840x1050 from the higher-res originals (were 640x800); intro.js ?v=2.
+- Speculation rules prerender a page after a short hover on its link (Chrome/Edge). PostHog waits until a prerendered page is actually shown, so pageviews stay accurate.
+
 ## 2026-12-19 — Scroll matched to itseileenyang.com
 - Checked every smooth-scroll setting against her live code. Glide (lerp .09) and wheel speed (.95) already matched.
 - Changed to match: smooth scroll now runs at every window width, not only 1008px and up (touch scrolling on phones stays native, as on hers); in-page links glide with the same scroll (anchors on, and the site's own scroll-to calls use the same glide instead of a fixed 1.1s ease); nested scroll areas opt out by selector instead of allowNestedScroll, as she does. Off with reduced motion, as before.
