@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Values page: the deck
+- core-values: page rebuilt around one card stack (html class cv-d, new section .cvx). Left: title, big 01 / 12 counter, 12 jump bars, prev / next / shuffle, hint. Right: the deck. Phone stacks title, deck, controls.
+- js/deck.js: click/tap or swipe sends the top card off to the back, arrow keys and buttons work, shuffle fans the top cards. Without JS the old card grid shows.
+- premium.css: "Values page: the deck" block.
+
 ## 2026-12-19 — Work tiles start early
 - js/calm.js: JC, TMU and ModelLab tile clips now load a screen ahead and start a quarter screen before they appear, so they're already playing when you reach them (no freeze). Mai Mai videos keep the hold-while-scrolling rule. Tested: desktop 49 fps, phone 54 fps in a GPU-less test browser; tiles already playing on arrival.
 
