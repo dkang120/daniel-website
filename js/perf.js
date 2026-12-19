@@ -4,8 +4,9 @@
   if (/githack\.com$/.test(location.hostname)) {
     var fix = function () { [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
       var h = a.getAttribute('href'); if (/^(https?:|mailto:|#)/.test(h)) return;
-      var m = h.match(/^([^#?]*\/)(\?[^#]*)?(#.*)?$/); if (m) a.setAttribute('href', m[1] + 'index.html' + (m[2] || '') + (m[3] || ''));
-    }); };
+      var m = h.match(/^([^#?]*\/)(\?[^#]*)?(#.*)?$/); if (m) a.setAttribute('href', m[1] + 'index.html' + (m[2] || carry) + (m[3] || ''));
+    }); if (/[?&]spec=0/.test(location.search)) [].forEach.call(document.querySelectorAll('script[type=speculationrules]'), function (n) { n.remove(); }); };
+    var carry = (location.search.match(/perf=1/) ? '?perf=1' + (/spec=0/.test(location.search) ? '&spec=0' : '') : '');
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
   }
   if (!/[?&]perf=1/.test(location.search)) return;
