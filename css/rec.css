@@ -13,3 +13,8 @@
   font:11px/1.4 var(--mono,ui-monospace,Menlo,monospace);letter-spacing:.02em;text-transform:uppercase;color:#6f6f7a}
 .rec--empty span{border:1px dashed #c9c9cf;border-radius:inherit;position:absolute;inset:6px;display:flex;align-items:center;justify-content:center;padding:8px}
 @media (max-width:1007px){.rec--desk{width:80%}}
+
+/* Full-tile scene clips (laptop / phones / column), Dec 19 2026 */
+.rec--full{inset:0;left:0;top:0;transform:none;width:100%;height:100%;padding:0;border-radius:inherit;background:transparent;box-shadow:none}
+.rec--full video{object-fit:cover;object-position:50% 45%;border-radius:0}
+.rec-full-on>:not(.rec){visibility:hidden}

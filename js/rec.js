@@ -1,10 +1,12 @@
-/* Recording slots (2026-12-19). Each entry puts a screen recording on top of a work tile's photo.
+/* Recording slots (2026-12-19). frame 'full' = a laptop/phone scene clip that covers the whole tile (Eileen-style). Each entry puts a screen recording on top of a work tile's photo.
    To turn one on: drop the compressed MP4 + poster in media/ and images/, then fill in src and poster.
    Empty slots stay hidden for visitors; open the page with ?rec=preview to see where they sit. */
 (function () {
   var SLOTS = [
-    { tile: '#p-tmu .proj__tile--w',    frame: 'desk',  hide: '.scr',        src: '', poster: '', label: 'TMU LinkedIn page · 15–20s' },
-    { tile: '#p-jc .proj__tile--n',     frame: 'phone', hide: '.feed',       src: '', poster: '', label: 'JC in Me Instagram · 15s' }
+    { tile: '#p-tmu .proj__tile--w', frame: 'full', src: 'media/tile-tmu-wide.mp4?v=1',   poster: 'images/tile-tmu-wide.webp?v=1' },
+    { tile: '#p-tmu .proj__tile--n', frame: 'full', src: 'media/tile-tmu-narrow.mp4?v=1', poster: 'images/tile-tmu-narrow.webp?v=1' },
+    { tile: '#p-jc .proj__tile--w',  frame: 'full', src: 'media/tile-jc-wide.mp4?v=1',    poster: 'images/tile-jc-wide.webp?v=1' },
+    { tile: '#p-jc .proj__tile--n',  frame: 'full', src: 'media/tile-jc-narrow.mp4?v=1',  poster: 'images/tile-jc-narrow.webp?v=1' }
   ];
   var preview = /[?&]rec=preview\b/.test(location.search);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,6 +29,7 @@
       var t = document.createElement('span'); t.textContent = s.label; box.appendChild(t);
     }
     if (s.hide) [].forEach.call(host.querySelectorAll(s.hide), function (el) { el.classList.add('rec-hide'); });
+    if (s.frame === 'full' && s.src) host.classList.add('rec-full-on');
     host.appendChild(box);
   });
   if (!live.length || reduce || !('IntersectionObserver' in window)) return;
