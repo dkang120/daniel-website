@@ -9,3 +9,10 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Round 2 preview: ?r=1,4 keeps only those ideas, ?r=0 shows the live site's look. */
+(function () {
+  var m = /[?&]r=([0-9,]+)/.exec(location.search); if (!m) return;
+  var keep = m[1].split(','), h = document.documentElement;
+  for (var i = 1; i <= 8; i++) if (keep.indexOf(String(i)) < 0) h.classList.remove('r' + i);
+})();
