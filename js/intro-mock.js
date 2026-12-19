@@ -37,6 +37,7 @@
       ims.forEach(function (c, i) { var s = i * BEAT, k = eo((t - s) / 380); c.style.opacity = k; c.style.transform = 'translateY(' + (10 * (1 - k)) + 'px) scale(' + (.97 + .03 * k) + ')'; });
       var g = eo((t - (n * BEAT + 420)) / 520); // others fade, last frame centres and grows
       ims.forEach(function (c, i) { if (i < n - 1) c.style.opacity = Math.min(+c.style.opacity, 1 - g); });
+      if (g > 0) ims[n - 1].style.transform = 'translate(calc(' + (-g) + ' * (100% + 10px)), calc(' + (-g) + ' * (100% + 10px))) scale(' + (1 + .5 * g) + ')';
       box.querySelector('.dkm__sc').style.opacity = 1 - g;
       return;
     }
