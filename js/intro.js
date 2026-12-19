@@ -3,7 +3,7 @@
    snippet adds html.dk-intro), skippable, off for reduced motion, bails out on slow connections. */
 (function () {
   var root = document.documentElement;
-  if (!root.classList.contains('dk-intro')) return;
+  if (!root.classList.contains('dk-intro') || /[?&]iv=/.test(location.search)) return;
   try { sessionStorage.setItem('dk_intro', '1'); } catch (e) {}
 
   var DAY = [
