@@ -94,15 +94,16 @@ html.pv8 .pv-progress i{position:absolute;inset:0;transform-origin:top;transform
 }
 @media (max-width:1007px){html.pv8 .pv-progress{display:none!important}}
 
-/* ===== Round 2 preview (2026-12-19): classes r1–r8 on <html>. New blocks stay hidden without their class. ===== */
+/* ===== Round 2 (2026-12-19, approved and live): classes r1–r8 on <html>. New blocks stay hidden without their class. ===== */
 .pv-grid,.pv-quote,.pv-close{display:none}
 
-/* r1: work above the fold. The photo gallery leaves the home page (it moves to About when shipped). */
-html.r1 .is-ey .ey-hero__media{display:none!important}
-html.r1 .is-ey .ey-hero{display:block!important;min-height:0!important;padding:clamp(128px,13vw,184px) 0 0!important}
-html.r1 .is-ey .ey-hero__text{max-width:560px;padding-bottom:0}
+/* r1: work above the fold. Compact hero, gallery kept beside the text, work starts on the first screen. */
+@media (min-width:1008px){
+  html.r1 .is-ey .ey-hero{min-height:0!important;align-items:end!important;padding:clamp(112px,11vw,152px) 0 0!important}
+  html.r1 .is-ey .ey-hero__media{height:clamp(320px,29vw,440px)!important}
+}
 html.r1 .is-ey .ey-work{margin-top:clamp(72px,7vw,112px)!important}
-@media (max-width:1007px){html.r1 .is-ey .ey-hero{padding-top:112px!important}html.r1 .is-ey .ey-work{margin-top:64px!important}}
+@media (max-width:1007px){html.r1 .is-ey .ey-hero{padding-top:96px!important}html.r1 .is-ey .ey-hero__media{aspect-ratio:5/4!important}html.r1 .is-ey .ey-work{margin-top:64px!important}}
 
 /* r2: quiet tiles. Flat light grey card, the work centred, no colourful blurred backdrop. */
 html.r2 .is-ey .proj__in{background:#efefef}
@@ -141,8 +142,8 @@ html.r5 .pv-quote{display:block;max-width:760px;margin:clamp(128px,12vw,192px) a
 .pv-quote__by a{color:inherit}
 
 /* r6: a real closing at the top of the footer. */
-html.r6 .pv-close{display:block;padding:clamp(96px,10vw,160px) 0 clamp(48px,5vw,72px)}
-.pv-close__h{margin:0;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-2px;color:var(--ink)}
+html.r6 .pv-close{display:block;padding:clamp(88px,9vw,136px) 0 clamp(40px,4vw,56px)}
+.pv-close__h{margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.05;letter-spacing:-1.4px;color:var(--ink)}
 .pv-close__a{display:flex;gap:32px;margin-top:28px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
 .pv-close__a a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
