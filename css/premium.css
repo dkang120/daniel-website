@@ -209,3 +209,5 @@ html.cv-deck .cv.is-deck>li.rise-pre,html.cv-deck .cv.is-deck>li.rise-in{opacity
   html.cv-deck .is-ey .cv.is-deck p{font-size:28px;letter-spacing:-.9px}
 }
 @media (prefers-reduced-motion:reduce){html.cv-deck .is-ey .cv.is-deck>li{transition:none}}
+html.cv-deck .is-ey .cvx__hm{display:none}
+@media (max-width:1007px),(hover:none){html.cv-deck .is-ey .cvx__hm{display:inline}html.cv-deck .is-ey .cvx__hd{display:none}}
