@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-19 — "values", not "value"
+- Header, phone menu and footer label now read values.
+
 ## 2026-12-19 — Value in the header, Beyond in the footer
 - Header and phone menu: Beyond is replaced by Value (the Core Values page), same spot. Footer "pages" follows the header (work, about, value).
 - Footer "files": core values is replaced by beyond. The Beyond page itself stays.
