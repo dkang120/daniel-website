@@ -8,7 +8,7 @@
   var css = document.createElement('style'); var ease = 'cubic-bezier(.22,1,.36,1)';
   css.textContent = [
     /* shared */
-    '.cv[data-play] li{position:relative}',
+    '.cv[data-play] li{position:relative}','.ey-cv{overflow-x:clip}',
     '.cvk{font-size:44px;line-height:46px;letter-spacing:-1.4px;color:var(--ink)}',
     /* flip: front = number + keyword, back = the full line on black */
     '.cv[data-play=flip] li{padding:0!important;background:none!important;perspective:1200px;cursor:pointer}',
@@ -51,7 +51,7 @@
     ol.after(bar);
     function lay() { order.forEach(function (li, k) {
       li.style.zIndex = 20 - k;
-      li.style.transform = 'translateY(' + Math.min(k, 3) * 10 + 'px) scale(' + (1 - Math.min(k, 3) * .03) + ') rotate(' + (k ? rnd(lis.indexOf(li), 3) : 0) + 'deg)';
+      li.style.transform = 'translateY(' + Math.min(k, 3) * 14 + 'px) scale(' + (1 - Math.min(k, 3) * .03) + ') rotate(' + (k ? rnd(lis.indexOf(li), 3) : 0) + 'deg)';
       li.style.opacity = k > 3 ? 0 : 1;
     }); bar.querySelector('.cvd__c').textContent = ('0' + (lis.indexOf(order[0]) + 1)).slice(-2) + ' / 12'; }
     function next() { if (lock) return; lock = true; var top = order.shift(); top.classList.add('out');
