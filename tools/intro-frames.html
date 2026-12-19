@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>intro frames</title>
+<style>
+body{margin:0;padding:14px 18px;background:#fff;font:12px/1.3 ui-monospace,Menlo,monospace;color:#111}
+.r{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.lab{width:150px;flex:none;padding-top:4px}.lab b{display:block;font:600 13px/1.2 ui-monospace,monospace;margin-bottom:4px;text-transform:uppercase}.lab span{color:#777}
+.f{width:276px;flex:none}.f p{margin:0 0 3px;color:#888}
+.w{width:276px;height:207px;overflow:hidden;border:1px solid #e4e4e4;border-radius:6px}
+iframe{width:1200px;height:900px;border:0;transform:scale(.23);transform-origin:0 0;pointer-events:none}
+</style></head><body><script>
+var R=[['a','calm print','5 photos, slow blur-in, numbered',[300,1500,2900]],
+['b','name first','name and title, then the print',[350,900,1900]],
+['c','contact sheet','9 frames fill in, one stays',[450,1250,1950]],
+['d','dk tile','black dk tile, photos play inside',[250,800,1700]]];
+R.forEach(function(r){var h='<div class="r"><div class="lab"><b>'+r[0]+' · '+r[1]+'</b><span>'+r[2]+'</span></div>';
+r[3].forEach(function(t){h+='<div class="f"><p>'+(t/1000).toFixed(1)+'s</p><div class="w"><iframe loading="eager" src="../index.html?iv='+r[0]+'&t='+t+'"></iframe></div></div>';});
+document.write(h+'</div>');});
+</script></body></html>
