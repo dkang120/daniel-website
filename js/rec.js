@@ -3,7 +3,6 @@
    Empty slots stay hidden for visitors; open the page with ?rec=preview to see where they sit. */
 (function () {
   var SLOTS = [
-    { tile: '#p-maimai .proj__tile--w', frame: 'desk',  hide: '',            src: '', poster: '', label: 'Mai Mai launch plan · 15–20s' },
     { tile: '#p-tmu .proj__tile--w',    frame: 'desk',  hide: '.scr',        src: '', poster: '', label: 'TMU LinkedIn page · 15–20s' },
     { tile: '#p-jc .proj__tile--n',     frame: 'phone', hide: '.feed',       src: '', poster: '', label: 'JC in Me Instagram · 15s' }
   ];
