@@ -1,7 +1,7 @@
 /* Motion layer (2026-12-03, after itseileenyang.com, adapted):
    1. letter-roll hover on header and footer links (desktop, fine pointer)
    2. header tucks away on scroll down and returns on scroll up (desktop)
-   3. Lenis smooth wheel scrolling (desktop; native touch scrolling on phones is untouched)
+   3. Lenis smooth wheel scrolling, matched to itseileenyang.com (every width; touch scrolling stays native)
    4. screen-recording loops play only while on screen
    All of it is off with prefers-reduced-motion. */
 (function () {
@@ -49,7 +49,7 @@
 
   /* 3. Lenis smooth wheel scrolling; pauses while the intro, menu, résumé preview or any dialog is open */
   var motionScript = document.currentScript;
-  if (desktop && !reduce) {
+  if (!reduce) {
     var engine = document.createElement('script');
     engine.src = motionScript.dataset.lenis;
     engine.onload = initSmoothScroll;
@@ -57,8 +57,11 @@
   }
 
   function initSmoothScroll() {
+    /* Same setup as itseileenyang.com (read from her live code, 2026-12-19): lerp .09, wheel .95, anchors on,
+       every screen width (touch stays native), off only with reduced motion, nested scrollers opt out by selector
+       instead of allowNestedScroll. She drives it from GSAP's ticker; autoRaf is the same frame loop without GSAP. */
     var lenis = new window.Lenis({
-      lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true, autoRaf: true, allowNestedScroll: true,
+      lerp: 0.09, wheelMultiplier: 0.95, anchors: true, autoRaf: true,
       prevent: function (n) { return !!(n.matches && n.matches('dialog, [role="dialog"], .rsm, .drawer, iframe, textarea')); }
     });
     window.__lenis = lenis;
@@ -73,7 +76,7 @@
       else if (block === 'end') y -= vh - r.height;
       else if (block === 'start') y -= (parseFloat(getComputedStyle(this).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0);
       else if (r.top >= 0 && r.bottom <= vh) return;
-      lenis.scrollTo(Math.max(0, y), { immediate: o.behavior !== 'smooth', duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+      lenis.scrollTo(Math.max(0, y), { immediate: o.behavior !== 'smooth' });   /* same lerp glide as her anchor scrolls */
     };
     function syncScrollLock() {
       var lock = doc.classList.contains('dk-intro') || body.classList.contains('no-scroll') || !!document.querySelector('dialog[open]');

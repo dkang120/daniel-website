@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — Scroll matched to itseileenyang.com
+- Checked every smooth-scroll setting against her live code. Glide (lerp .09) and wheel speed (.95) already matched.
+- Changed to match: smooth scroll now runs at every window width, not only 1008px and up (touch scrolling on phones stays native, as on hers); in-page links glide with the same scroll (anchors on, and the site's own scroll-to calls use the same glide instead of a fixed 1.1s ease); nested scroll areas opt out by selector instead of allowNestedScroll, as she does. Off with reduced motion, as before.
+
 ## 2026-12-19 · Values page: card grid
 - Core values now sit in light grey cards (#efefef, 12px radius), three across on desktop and stacked on phone, number top-left and value at 21px. Label reads CORE VALUES [12]. Picked from 4 mockups (branch preview-values).
 - Footer: faint line moved above "Let's work together"; none below it.
