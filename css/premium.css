@@ -1,0 +1,103 @@
+/* Premium pass preview (2026-12-19). Every rule is scoped to html.pvN, so each idea switches on and off on its own.
+   2 header · 3 hero · 4 no accent · 5 uppercase labels · 6 tighter type · 7 case pages · 8 finishing touches */
+
+/* ---------- 2 · lighter header: no white bar, no hairline, no tagline; floats over the page (blend), small uppercase nav ---------- */
+html.pv2 .is-ey .header.hd{background:transparent!important;mix-blend-mode:difference!important;transition:transform .5s cubic-bezier(.22,1,.36,1)!important}
+html.pv2 .is-ey .header.hd a,html.pv2 .is-ey .header.hd sup,html.pv2 .is-ey .header.hd .hd__logo{color:#fff!important}
+html.pv2 .is-ey .header__burger span{background:#fff!important}
+html.pv2 .is-ey .hd__in{border-bottom:0!important;padding-top:24px!important;padding-bottom:16px!important}
+html.pv2 .is-ey .hd__tag{display:none!important}
+html.pv2 .is-ey .hd__nav a{font-family:var(--mono)!important;font-size:12px!important;letter-spacing:.02em!important;text-transform:uppercase!important;line-height:1.15!important}
+html.pv2 .is-ey .hd__nav a::after{display:none!important}
+html.pv2 .is-ey .hd__nav a::before{background:#fff!important}
+@media (min-width:1008px){html.pv2 .is-ey .hd__nav ul{gap:40px!important}html.pv2 .is-ey .hd__nav{display:flex!important;gap:40px}}
+html.pv2 .is-ey .header.hd.header--tuck{transform:translateY(-100%)!important}
+
+/* ---------- 3 · calmer hero: stats in one quiet line, button row gone (header and footer carry résumé and email) ---------- */
+html.pv3 .ey-hero .ey-links{display:none!important}
+html.pv3 .ey-hero .ey-proof{display:flex!important;flex-wrap:wrap;gap:6px 28px;margin-top:28px!important;padding-top:0!important;border-top:0!important;max-width:none!important}
+html.pv3 .ey-hero .ey-proof a{flex-direction:row!important;align-items:baseline;gap:8px!important}
+html.pv3 .ey-hero .ey-proof b{font-size:16px!important;line-height:20px!important;letter-spacing:-.2px!important;color:var(--ink)}
+html.pv3 .ey-hero .ey-proof .lbl br{display:none}
+html.pv3 .ey-hero .ey-proof .lbl{line-height:20px!important}
+html.pv3 .ey-hero .ey-bio{margin-top:12px!important}
+@media (min-width:1008px){html.pv3 .is-ey .ey-hero{align-items:end!important}html.pv3 .ey-hero__text{padding-bottom:8px}}
+
+/* ---------- 4 · no accent colour: black only; card label slides to "view project →" on hover ---------- */
+html.pv4{--accent:#0f0f0f}
+html.pv4 body{--accent:#0f0f0f}
+html.pv4 .is-ey a.proj__a .proj__cap{position:relative}
+html.pv4 .is-ey a.proj__a .proj__cat,html.pv4 .is-ey a.proj__a .proj__yr{transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  html.pv4 .is-ey a.proj__a .proj__cap::after{content:"view project →";position:absolute;right:0;top:50%;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink);opacity:0;transform:translateY(calc(-50% + .6em));transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1);pointer-events:none;white-space:nowrap}
+  html.pv4 .is-ey a.proj__a:hover .proj__cap::after{opacity:1;transform:translateY(-50%)}
+  html.pv4 .is-ey a.proj__a:hover .proj__cat,html.pv4 .is-ey a.proj__a:hover .proj__yr{opacity:0;transform:translateY(-.6em)}
+  html.pv4.pv5 .is-ey a.proj__a .proj__cap::after{content:"VIEW PROJECT →"}
+}
+
+/* ---------- 5 · uppercase labels: every small mono label in capitals; hero copy and body text stay as written ---------- */
+html.pv5 .is-ey .lbl,html.pv5 .is-ey.is-home .lbl,
+html.pv5 .is-ey .proj__cap>*:not(.proj__t),html.pv5 .is-ey.is-home .proj__cap>*:not(.proj__t),
+html.pv5 .is-ey .idx__a>*:not(.idx__t),html.pv5 .is-ey.is-home .idx__a>*:not(.idx__t),
+html.pv5 .is-ey .rr__no,html.pv5 .is-ey .rr__s,html.pv5 .is-ey .rr__k,html.pv5 .is-ey .rr__v,html.pv5 .is-ey .rr__c,
+html.pv5 .is-ey .ft__list a,html.pv5 .is-ey.is-home .ft__list a,html.pv5 .is-ey .ft__h,html.pv5 .is-ey .ft__meta,html.pv5 .is-ey .ft__base,
+html.pv5 .is-ey .sec-h,html.pv5 .is-ey .sec-h *,html.pv5 .is-ey .hd__nav a,
+html.pv5 .is-ey .cz__k,html.pv5 .is-ey .cz__meta,html.pv5 .is-ey .cz__n,html.pv5 .is-ey .pdp__crumbs,html.pv5 .is-ey .hero__caption,html.pv5 .is-ey .gctl,
+html.pv5 .is-ey .ab__k,html.pv5 .is-ey main .eyebrow{text-transform:uppercase!important}
+html.pv5 .is-ey .idx__t,html.pv5 .is-ey .rr__t,html.pv5 .is-ey .proj__t{text-transform:none!important}
+
+/* ---------- 6 · tighter type: the 48px name already sits at −1.4px; pull in the 22px leads, titles and body copy ---------- */
+html.pv6 .is-ey .ey-role,html.pv6 .is-ey .proj__cap .proj__t,html.pv6 .is-ey .idx__t,html.pv6 .is-ey .rr__t,html.pv6 .is-ey .cz__res dt{letter-spacing:-.6px!important}
+html.pv6 .is-ey .ey-bio,html.pv6 .is-ey .cz__lede,html.pv6 .is-ey .cz__txt p,html.pv6 .is-ey main p:not(.lbl):not(.proj__cap):not(.cz__meta):not(.cz__n){letter-spacing:-.16px}
+html.pv6 .is-ey main h1:not(.sr){letter-spacing:-1.6px!important}
+html.pv6 .is-ey .ey-proof b{letter-spacing:-1.2px}
+
+/* ---------- 7 · case pages: no site header, breadcrumb top-left, one centred column, role · dates · place row, big media ---------- */
+html.pv7 .is-case .header.hd{display:none!important}
+html.pv7 .is-case .cz{max-width:782px;margin:0 auto;padding:0 24px!important;box-sizing:border-box}
+html.pv7 .is-case .cz__top{display:block!important;padding-top:168px!important}
+html.pv7 .is-case .pdp__crumbs{position:fixed;left:28px;top:24px;z-index:50;display:flex;gap:8px;align-items:center;margin:0!important;font-family:"Heros",Helvetica,Arial,sans-serif!important;font-size:14px!important;letter-spacing:-.1px!important;text-transform:none!important;color:var(--ink)}
+html.pv7 .is-case .pdp__crumbs a{color:var(--muted);text-decoration:none}
+html.pv7 .is-case .pdp__crumbs a::before{content:"← ";}
+html.pv7 .is-case .pdp__crumbs a:hover{color:var(--ink)}
+html.pv7 .is-case .pdp__crumbs .dot{font-size:0}html.pv7 .is-case .pdp__crumbs .dot::after{content:"/";font-size:14px;color:var(--muted)}
+html.pv7 .is-case .pdp__crumbs .pdp__of{display:none}
+html.pv7 .is-case .cz h1{font-size:40px!important;line-height:1.2!important;margin:0!important}
+html.pv7 .is-case .cz__lede{max-width:none!important;margin-top:16px!important;font-size:18px!important;line-height:25px!important;color:var(--soft)!important}
+html.pv7 .is-case .cz__meta{display:none!important}
+html.pv7 .is-case .pv-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin:40px 0 0;padding:0}
+html.pv7 .is-case .pv-meta dt{font-size:14px;color:#a3a3a8;margin:0 0 6px}
+html.pv7 .is-case .pv-meta dd{margin:0;font-size:16px;line-height:20px;color:var(--ink)}
+html.pv7 .is-case .cz__res{margin-top:40px!important}
+html.pv7 .is-case .cz__tile{margin-top:56px;min-height:440px!important}
+html.pv7 .is-case .cz__sec--row{display:block!important}
+html.pv7 .is-case .cz__sec--row>.cz__k{margin-bottom:16px!important}
+html.pv7 .is-case .cz__sec{margin-top:96px!important}
+@media (max-width:1007px){
+  html.pv7 .is-case .cz{padding:0 20px!important}
+  html.pv7 .is-case .cz__top{padding-top:112px!important}
+  html.pv7 .is-case .pdp__crumbs{left:20px;top:20px}
+  html.pv7 .is-case .pv-meta{grid-template-columns:1fr 1fr}
+  html.pv7 .is-case .cz h1{font-size:32px!important}
+  html.pv7 .is-case .cz__tile{min-height:300px!important}
+}
+
+/* ---------- 8 · finishing touches: thin scroll line on the right edge, cards grow 1.5% on hover ---------- */
+.pv-progress{display:none}
+html.pv8 .pv-progress{display:block;position:fixed;top:0;bottom:0;right:3px;width:2px;z-index:60;pointer-events:none;opacity:.45;transition:opacity .5s}
+html.pv8 .pv-progress.is-on{opacity:1;transition-duration:.15s}
+html.pv8 .pv-progress i{position:absolute;inset:0;transform-origin:top;transform:scaleY(0);background:linear-gradient(to bottom,rgba(15,15,15,0) 0%,rgba(15,15,15,.12) 45%,rgba(15,15,15,.55) 85%,#0f0f0f 100%)}
+@media (hover:hover) and (min-width:1008px) and (prefers-reduced-motion:no-preference){
+  html.pv8 .is-ey a.proj__a{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  html.pv8 .is-ey a.proj__a:hover{transform:scale(1.015)}
+  html.pv8 .is-ey a.proj__a:hover .proj__in{transform:none!important}
+}
+@media (max-width:1007px){html.pv8 .pv-progress{display:none!important}}
+
+/* ---------- preview switch panel (preview copy only) ---------- */
+.pv-panel{position:fixed;left:16px;bottom:16px;z-index:2147483000;width:212px;padding:12px 14px 10px;background:#fff;border:1px solid #e6e6e9;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.08);font:400 12px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.02em;color:#171717;mix-blend-mode:normal}
+.pv-panel b{display:flex;justify-content:space-between;font-weight:400;color:#6f6f7a;margin-bottom:8px}
+.pv-panel button{all:unset;cursor:pointer;color:#6f6f7a}
+.pv-panel label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}
+.pv-panel input{accent-color:#0f0f0f;margin:0}
+.pv-panel.is-min label{display:none}.pv-panel.is-min b{margin:0}
