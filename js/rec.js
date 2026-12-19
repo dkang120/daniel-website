@@ -6,7 +6,8 @@
     { tile: '#p-tmu .proj__tile--w', frame: 'full', src: 'media/tile-tmu-wide.mp4?v=1',   poster: 'images/tile-tmu-wide.webp?v=1' },
     { tile: '#p-tmu .proj__tile--n', frame: 'full', src: 'media/tile-tmu-narrow.mp4?v=1', poster: 'images/tile-tmu-narrow.webp?v=1' },
     { tile: '#p-jc .proj__tile--w',  frame: 'full', src: 'media/tile-jc-wide.mp4?v=1',    poster: 'images/tile-jc-wide.webp?v=1' },
-    { tile: '#p-jc .proj__tile--n',  frame: 'full', src: 'media/tile-jc-narrow.mp4?v=1',  poster: 'images/tile-jc-narrow.webp?v=1' }
+    { tile: '#p-jc .proj__tile--n',  frame: 'full', src: 'media/tile-jc-narrow.mp4?v=1',  poster: 'images/tile-jc-narrow.webp?v=1' },
+    { tile: '.pv-grid a.pvg[href*="modellab"] .pvg__m', frame: 'full', src: 'media/tile-modellab.mp4?v=1', poster: 'images/tile-modellab.webp?v=1' }
   ];
   var preview = /[?&]rec=preview\b/.test(location.search);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
