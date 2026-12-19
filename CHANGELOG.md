@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — Value in the header, Beyond in the footer
+- Header and phone menu: Beyond is replaced by Value (the Core Values page), same spot. Footer "pages" follows the header (work, about, value).
+- Footer "files": core values is replaced by beyond. The Beyond page itself stays.
+
 ## 2026-12-19 — more work on one row
 - Bloom Nutrition, AI Video Research and Still Water Camps sit side by side in three equal sections on desktop. Same type, hairlines and hover; each section stacks name, line, then year and category.
 - Phones keep the stacked rows, since three across won't fit.
