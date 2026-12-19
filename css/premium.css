@@ -141,7 +141,7 @@ html.r5 .pv-quote{display:block;max-width:760px;margin:clamp(128px,12vw,192px) a
 .pv-quote__by a{color:inherit}
 
 /* r6: a real closing at the top of the footer. */
-html.r6 .pv-close{display:block;padding:clamp(96px,10vw,160px) 0 clamp(56px,6vw,88px);border-bottom:1px solid var(--line);margin-bottom:40px}
+html.r6 .pv-close{display:block;padding:clamp(96px,10vw,160px) 0 clamp(48px,5vw,72px)}
 .pv-close__h{margin:0;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-2px;color:var(--ink)}
 .pv-close__a{display:flex;gap:32px;margin-top:28px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
 .pv-close__a a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
@@ -151,6 +151,7 @@ html.r7::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,.2,1)
 html.r7::view-transition-new(root){animation:vt-in .5s cubic-bezier(.22,1,.36,1) .12s both}
 
 /* r8: device frame. The JC feed sits inside a phone outline on the flat card (real-scene photos still to come). */
-html.r8 .is-ey #p-jc .feed{height:86%;aspect-ratio:9/18;border:6px solid #0f0f0f;border-radius:30px;padding:30px 6px 6px;background:#fff;align-content:start;grid-auto-rows:auto;gap:3px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+html.r8 .is-ey #p-jc .feed{height:86%;aspect-ratio:9/18;border:6px solid #0f0f0f;border-radius:30px;padding:6px;background:#fff;align-content:end;grid-auto-rows:auto;gap:3px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
 html.r8 .is-ey #p-jc .feed img{height:auto;aspect-ratio:4/5}
-html.r8 .is-ey #p-jc .feed::before{content:"jcinmethegatheringplace";position:absolute;top:10px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:8px;letter-spacing:.02em;color:#0f0f0f}
+html.r8 .is-ey #p-jc .feed::before{content:"jcinmethegatheringplace";position:absolute;top:22px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.02em;color:#0f0f0f}
+html.r8 .is-ey #p-jc .feed::after{content:"1,020 followers  ·  155K views in 90 days";position:absolute;top:44px;left:0;right:0;text-align:center;font-size:10px;color:#4c4c4c;white-space:pre}
