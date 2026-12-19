@@ -158,3 +158,10 @@ html.r8 .is-ey #p-jc .feed{height:86%;aspect-ratio:9/18;border:6px solid #0f0f0f
 html.r8 .is-ey #p-jc .feed img{height:auto;aspect-ratio:4/5}
 html.r8 .is-ey #p-jc .feed::before{content:"jcinmethegatheringplace";position:absolute;top:22px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.02em;color:#0f0f0f}
 html.r8 .is-ey #p-jc .feed::after{content:"1,020 followers  ·  155K views in 90 days";position:absolute;top:44px;left:0;right:0;text-align:center;font-size:10px;color:#4c4c4c;white-space:pre}
+
+/* ===== Values page: card grid (option B, approved 2026-12-19). Class cv-b on core-values <html>. ===== */
+html.cv-b .is-ey .ey-cv .pg-k::after{content:"  [12]";white-space:pre}
+html.cv-b .is-ey .cv{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:24px;margin-top:64px}
+html.cv-b .is-ey .cv li{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:22px 24px 26px;border:0;border-radius:12px;background:#efefef}
+html.cv-b .is-ey .cv p{max-width:20em;font-size:21px;line-height:27px;letter-spacing:-.4px}
+@media (max-width:1007px){html.cv-b .is-ey .cv{display:grid;grid-template-columns:1fr;gap:12px;margin-top:40px}html.cv-b .is-ey .cv li{min-height:150px;padding:18px 20px 22px}html.cv-b .is-ey .cv p{font-size:18px;line-height:24px;letter-spacing:-.3px}}

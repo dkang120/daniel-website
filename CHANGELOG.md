@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 · Values page: card grid
+- Core values now sit in light grey cards (#efefef, 12px radius), three across on desktop and stacked on phone, number top-left and value at 21px. Label reads CORE VALUES [12]. Picked from 4 mockups (branch preview-values).
+- Footer: faint line moved above "Let's work together"; none below it.
+
 ## 2026-12-19 · Premium round 2 (all 8, approved)
 - Home hero is compact with the gallery kept beside the text, so the work starts on the first screen.
 - Work tiles sit on flat light grey cards; labels show number, name and role only.
