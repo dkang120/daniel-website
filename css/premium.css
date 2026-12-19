@@ -214,8 +214,8 @@ html.cv-deck .is-ey .cvx__hm{display:none}
 
 /* ===== Values page: flashcards (2026-12-19). cv-f on core-values <html>; js/flash.js adds .cv-fc. ===== */
 html.cv-fc .is-ey .ey-cv .cv{display:none}
-html.cv-fc .is-ey .fc{margin:40px 0 150px}
-html.cv-fc .is-ey .fc__stage{perspective:1800px;transition:transform .26s var(--q),opacity .2s ease}
+html.cv-fc .is-ey .fc{margin:40px 0 150px;overflow-x:clip;overflow-y:visible}
+html.cv-fc .is-ey .fc__stage{perspective:3200px;transition:transform .26s var(--q),opacity .2s ease}
 html.cv-fc .is-ey .fc__stage.fc--out-l{transform:translate3d(-56px,0,0);opacity:0}
 html.cv-fc .is-ey .fc__stage.fc--out-r{transform:translate3d(56px,0,0);opacity:0}
 html.cv-fc .is-ey .fc__stage.fc--in-r{transition:none;transform:translate3d(56px,0,0);opacity:0}
