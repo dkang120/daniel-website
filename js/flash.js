@@ -7,7 +7,7 @@
   });
   var N = items.length; if (N < 2) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, i = 0, flipped = false, busy = false;
-  var touch = matchMedia('(hover: none)').matches;
+  var touch = matchMedia('(hover: none), (max-width: 1007px)').matches;
   var wrap = document.createElement('div'); wrap.className = 'fc';
   wrap.innerHTML =
     '<div class="fc__stage"><button type="button" class="fc__card" aria-label="Flip card">' +

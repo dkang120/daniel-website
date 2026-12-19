@@ -252,8 +252,9 @@ html.cv-fc .is-ey .fc__keys{justify-self:end;color:var(--muted);text-transform:u
   html.cv-fc .is-ey .fc__n{top:20px;left:22px}
   html.cv-fc .is-ey .fc__k{font-size:52px;letter-spacing:-2px}
   html.cv-fc .is-ey .fc__t{font-size:26px;letter-spacing:-.8px}
-  html.cv-fc .is-ey .fc__ctl{grid-template-columns:auto 1fr;row-gap:14px}
-  html.cv-fc .is-ey .fc__nav{grid-column:1/-1;grid-row:1;justify-content:center}
-  html.cv-fc .is-ey .fc__keys{grid-row:2}
+  html.cv-fc .is-ey .fc__ctl{grid-template-columns:1fr;row-gap:18px;justify-items:center}
+  html.cv-fc .is-ey .fc__nav{grid-row:1}
+  html.cv-fc .is-ey .fc__shuf{grid-row:2;justify-self:center}
+  html.cv-fc .is-ey .fc__keys{display:none}
 }
 @media (prefers-reduced-motion:reduce){html.cv-fc .is-ey .fc__card,html.cv-fc .is-ey .fc__stage{transition:none}}
