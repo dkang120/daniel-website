@@ -44,9 +44,28 @@
     }
     requestAnimationFrame(tick);
   }
+  var CSS = {
+    blend: '*{mix-blend-mode:normal!important}',
+    anim: '*,*::before,*::after{animation-play-state:paused!important}',
+    fx: '*{box-shadow:none!important;filter:none!important;backdrop-filter:none!important}'
+  };
+  function setMode(m) {
+    var st = document.getElementById('perf-x') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'perf-x' }));
+    st.textContent = m.split('+').map(function (k) { return CSS[k] || ''; }).join('');
+    [].forEach.call(document.querySelectorAll('video'), function (v) { if (/vid/.test(m)) { v.dataset.pp = v.paused ? '' : '1'; v.pause(); v.style.visibility = 'hidden'; } else v.style.visibility = ''; });
+  }
+  function diag() {
+    var modes = ['base', 'blend', 'vid', 'anim', 'fx', 'blend+vid+anim+fx'], rows = [], i = 0;
+    (function next() {
+      if (i >= modes.length) { setMode(''); panel(['DIAG scroll test (fps avg / dropped / worst)'].concat(rows)); return; }
+      var m = modes[i++]; setMode(m === 'base' ? '' : m);
+      setTimeout(function () { scrollTest(function (r) { rows.push((m === 'base' ? 'as is' : m + ' off') + ': ' + r.fps + ' fps / ' + r.drop + ' of ' + r.n + ' / ' + r.worst + 'ms'); panel(['DIAG running ' + i + '/' + modes.length].concat(rows)); setTimeout(next, 400); }); }, 500);
+    })();
+  }
   function go() {
     report();
     if (/[?&]scroll=1/.test(location.search)) setTimeout(function () { scrollTest(report); }, 600);
+    if (/[?&]diag=1/.test(location.search)) setTimeout(diag, 600);
   }
   function whenShown(fn) { if (document.prerendering) document.addEventListener('prerenderingchange', function () { setTimeout(fn, 1200); }, { once: true }); else fn(); }
   if (document.readyState === 'complete') whenShown(function () { setTimeout(go, 1500); });
