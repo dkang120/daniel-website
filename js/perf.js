@@ -76,7 +76,31 @@
       setTimeout(function () { scrollTest(function (r) { rows.push((m === 'base' ? 'as is' : /^calm/.test(m) ? ({ off: 'today', scroll: 'with fix', row: 'one row at a time' })[m.slice(4)] : m + ' off') + ': ' + r.fps + ' fps / ' + r.drop + ' of ' + r.n + ' / ' + r.worst + 'ms'); panel(['DIAG running ' + i + '/' + modes.length].concat(rows)); setTimeout(next, 400); }); }, 500);
     })();
   }
+  function hoverTest() {
+    var a = document.querySelector('#p-jc a.proj__a') || document.querySelector('a.proj__a');
+    if (!a) return panel(['no tile']);
+    a.scrollIntoView({ block: 'center' });
+    function run(on, done) {
+      var t0 = 0, last = 0, n = 0, drop = 0, worst = 0, k = 0, tg = 0;
+      function tick(t) {
+        if (!t0) t0 = last = t;
+        var dt = t - last; last = t; if (n) { if (dt > 25) drop++; if (dt > worst) worst = dt; } n++;
+        if (on && t - tg > 600) { tg = t; k++; a.style.transform = k % 2 ? 'scale(1.015)' : ''; }
+        if (t - t0 < 4800) requestAnimationFrame(tick); else { a.style.transform = ''; done({ fps: Math.round((n - 1) / ((t - t0) / 1000)), drop: drop, n: n - 1, worst: Math.round(worst) }); }
+      }
+      requestAnimationFrame(tick);
+    }
+    setTimeout(function () {
+      var vs = [].map.call(a.querySelectorAll('video'), function (v) { return v.paused ? 'paused' : 'playing'; }).join(',');
+      run(false, function (r1) { run(true, function (r2) {
+        panel(['Hovering a playing work tile (videos: ' + (vs || 'none') + ')', '(frames per second / dropped / slowest)',
+          'no hover: ' + r1.fps + ' fps / ' + r1.drop + ' of ' + r1.n + ' / ' + r1.worst + 'ms',
+          'grow 1.5% on and off: ' + r2.fps + ' fps / ' + r2.drop + ' of ' + r2.n + ' / ' + r2.worst + 'ms']);
+      }); });
+    }, 1500);
+  }
   function go() {
+    if (/[?&]hover=1/.test(location.search)) return setTimeout(hoverTest, 600);
     report();
     if (/[?&]scroll=1/.test(location.search)) setTimeout(function () { scrollTest(report); }, 600);
     if (/[?&]diag=1/.test(location.search)) setTimeout(diag, 600);
