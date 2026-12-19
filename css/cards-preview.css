@@ -1,0 +1,41 @@
+/* PREVIEW ONLY: four card looks for the Values page, ?card=a|b|c|d. None stacks like playing cards. */
+html.cv-deck .is-ey .cv.is-deck[data-card]>li{transition:transform .55s var(--q),opacity .4s ease!important;box-shadow:none!important;border-radius:0}
+html.cv-deck .is-ey .cv.is-deck[data-card]>li:not(.is-top):not(.is-out){opacity:0!important;transform:translate3d(0,28px,0)!important;pointer-events:none}
+html.cv-deck .is-ey .cv.is-deck[data-card]>li.is-top{opacity:1!important;transform:none!important}
+html.cv-deck .is-ey .cv.is-deck[data-card]>li.is-out{opacity:0!important;transform:translate3d(0,-28px,0)!important}
+html.cv-deck .is-ey .cv.is-deck[data-card]>li>*{opacity:1!important}
+
+/* A: editorial. No box: a hairline, the number, one very large line of type. */
+html.cv-deck .is-ey .cv[data-card=a]>li{background:none!important;height:100%;padding:24px 0 0;border-top:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+html.cv-deck .is-ey .cv[data-card=a] p{font-size:clamp(40px,4.6vw,68px)!important;line-height:1.04!important;letter-spacing:-2.4px!important;max-width:12em!important}
+
+/* B: black panel. One solid panel, white type, number set large in the corner. */
+html.cv-deck .is-ey .cv[data-card=b]>li{background:#0f0f0f!important;height:100%;border-radius:14px!important;padding:32px 36px 40px;display:flex;flex-direction:column;justify-content:space-between}
+html.cv-deck .is-ey .cv[data-card=b] p{color:#fff!important;font-size:clamp(32px,3.4vw,52px)!important;line-height:1.08!important;letter-spacing:-1.6px!important}
+html.cv-deck .is-ey .cv[data-card=b] .cv__n{color:#8a8a8a!important}
+
+/* C: index. All 12 rows stay listed; the current one opens up large. */
+html.cv-deck .is-ey .cv.is-deck[data-card=c]{height:auto}
+html.cv-deck .is-ey .cv.is-deck[data-card=c]>li{position:relative!important;height:auto!important;opacity:1!important;transform:none!important;pointer-events:auto!important;background:none!important;
+  display:grid;grid-template-columns:64px minmax(0,1fr);align-items:baseline;padding:16px 0!important;border-top:1px solid #e6e6e6;cursor:pointer}
+html.cv-deck .is-ey .cv[data-card=c]>li:last-child{border-bottom:1px solid #e6e6e6}
+html.cv-deck .is-ey .cv[data-card=c] p{font-size:16px!important;line-height:22px!important;letter-spacing:0!important;color:#a3a3a3!important;transition:font-size .45s var(--q),line-height .45s var(--q),color .3s!important;max-width:none!important}
+html.cv-deck .is-ey .cv[data-card=c]>li:hover p{color:var(--ink)!important}
+html.cv-deck .is-ey .cv[data-card=c]>li.is-top{padding:22px 0 28px!important}
+html.cv-deck .is-ey .cv[data-card=c]>li.is-top p{font-size:36px!important;line-height:1.12!important;letter-spacing:-1.2px!important;color:var(--ink)!important}
+html.cv-deck .is-ey .cv[data-card=c]>li.is-top .cv__n{color:var(--ink)}
+
+/* D: big number. A huge light-grey numeral, the line set over it. */
+html.cv-deck .is-ey .cv[data-card=d]>li{background:none!important;height:100%;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
+html.cv-deck .is-ey .cv[data-card=d] .cv__n{position:absolute;top:-40px;right:0;font-family:var(--font)!important;font-size:clamp(220px,26vw,380px)!important;line-height:1!important;letter-spacing:-14px!important;color:#efefef!important;z-index:0}
+html.cv-deck .is-ey .cv[data-card=d] p{position:relative;z-index:1;font-size:clamp(34px,3.6vw,54px)!important;line-height:1.08!important;letter-spacing:-1.8px!important;max-width:13em!important;padding-bottom:42px}
+
+@media (max-width:1007px){
+  html.cv-deck .is-ey .cv[data-card=a] p{font-size:34px!important;letter-spacing:-1.2px!important}
+  html.cv-deck .is-ey .cv[data-card=b]>li{padding:22px 22px 26px}
+  html.cv-deck .is-ey .cv[data-card=b] p{font-size:28px!important}
+  html.cv-deck .is-ey .cv[data-card=c]>li.is-top p{font-size:26px!important}
+  html.cv-deck .is-ey .cv[data-card=c]>li{grid-template-columns:44px minmax(0,1fr)}
+  html.cv-deck .is-ey .cv[data-card=d] .cv__n{font-size:200px!important;letter-spacing:-8px!important;top:-10px}
+  html.cv-deck .is-ey .cv[data-card=d] p{font-size:30px!important;padding-bottom:20px}
+}

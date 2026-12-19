@@ -7,6 +7,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var order = cards.map(function (c, i) { return i; }), busy = false, OUT = 460;
   var now = ctl.querySelector('.cvx__now'), ticksBox = ctl.querySelector('.cvx__ticks');
+  var cm = (location.search.match(/[?&]card=(\w+)/) || [])[1]; if (cm) ol.setAttribute('data-card', cm);
   document.documentElement.classList.add('cv-deck'); ol.classList.add('is-deck'); ctl.hidden = false;
   ol.setAttribute('aria-roledescription', 'card stack');
   var ticks = cards.map(function (c, i) {
@@ -79,6 +80,7 @@
     if (Math.abs(dx) > Math.min(110, c.offsetWidth * 0.22)) next(dx < 0 ? -1 : 1);
     else c.style.setProperty('--t', pos(0).t);
   }
+  ol.addEventListener('click', function (e) { var c = e.target.closest('li'); if (c && !c.classList.contains('is-top') && !busy && ol.getAttribute('data-card')) jump(cards.indexOf(c)); });
   ol.addEventListener('pointerup', end); ol.addEventListener('pointercancel', end);
   ctl.addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]'); if (!b) return; var g = b.getAttribute('data-go');
