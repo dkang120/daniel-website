@@ -13,7 +13,7 @@
       vids.slice(0, 2).forEach(function (v) { v.preload = 'auto'; try { v.load(); } catch (e) {} });
     var near = new Map(), ratio = new Map(), moving = false, t = 0;
     function want(v) {
-      if (m === 'scroll') return (ratio.get(v) || 0) >= 0.6 && !moving;
+      if (m === 'scroll' || (m === 'mix' && !v.closest('.rec'))) return (ratio.get(v) || 0) >= 0.6 && !moving;
       return !!near.get(v);
     }
     function sync(v) { if (want(v)) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else if (!v.paused) v.pause(); }
@@ -30,7 +30,7 @@
     var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { ratio.set(e.target, e.intersectionRatio); sync(e.target); }); }, { threshold: [0, 0.6] });
     vids.forEach(function (v) { io.observe(v); rio.observe(v); });
     addEventListener('scroll', function () {
-      if (m !== 'scroll') return;
+      if (m === 'early') return;
       if (!moving) { moving = true; vids.forEach(sync); }
       clearTimeout(t); t = setTimeout(function () { moving = false; vids.forEach(sync); }, 140);
     }, { passive: true });
