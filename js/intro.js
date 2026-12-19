@@ -48,6 +48,7 @@
     if (refocus) { var s = document.querySelector('.skip-link'); if (s) s.focus(); }
     var hero = document.querySelector('.hero__slide.is-active .hero__img');
     if (instant || !hero) { cleanup(); return; }
+    if (!hero.offsetWidth) { box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }).onfinish = cleanup; return; }
 
     // the last photo slides out of the print and becomes the hero photo
     var a = ph.getBoundingClientRect(), b = hero.getBoundingClientRect(), full = new Image(), ease = 'cubic-bezier(.65,0,.35,1)';

@@ -93,3 +93,66 @@ html.pv8 .pv-progress i{position:absolute;inset:0;transform-origin:top;transform
   html.pv8 .is-ey a.proj__a:hover .proj__in{transform:none!important}
 }
 @media (max-width:1007px){html.pv8 .pv-progress{display:none!important}}
+
+/* ===== Round 2 (2026-12-19, approved and live): classes r1–r8 on <html>. New blocks stay hidden without their class. ===== */
+.pv-grid,.pv-quote,.pv-close{display:none}
+
+/* r1: work above the fold. Compact hero, gallery kept beside the text, work starts on the first screen. */
+@media (min-width:1008px){
+  html.r1 .is-ey .ey-hero{min-height:0!important;align-items:end!important;padding:clamp(112px,11vw,152px) 0 0!important}
+  html.r1 .is-ey .ey-hero__media{height:clamp(320px,29vw,440px)!important}
+}
+html.r1 .is-ey .ey-work{margin-top:clamp(72px,7vw,112px)!important}
+@media (max-width:1007px){html.r1 .is-ey .ey-hero{padding-top:96px!important}html.r1 .is-ey .ey-hero__media{aspect-ratio:5/4!important}html.r1 .is-ey .ey-work{margin-top:64px!important}}
+
+/* r2: quiet tiles. Flat light grey card, the work centred, no colourful blurred backdrop. */
+html.r2 .is-ey .proj__in{background:#efefef}
+html.r2 .is-ey img.proj__bg{display:none!important}
+html.r2 .is-ey .proj__tile{border-radius:12px}
+
+/* r3: cleaner labels. Number, name, role. Dates and "case study" move to the case page. */
+html.r3 .is-ey .proj__k,html.r3 .is-ey .proj__d,html.r3 .is-ey .proj__yr,
+html.r3 .is-ey .rr__s,html.r3 .is-ey .idx__yr{display:none!important}
+html.r3 .is-ey .proj__cat{display:inline!important;margin-left:auto!important}
+html.r3 .is-ey .proj__cat::before,html.r3 .is-ey .proj__cat::after{content:none!important}
+@media (max-width:1007px){html.r3 .is-ey .proj__cap{display:flex!important;align-items:baseline;gap:16px}}
+
+/* r4: small-work grid. Projects 04–08 as small 3:2 tiles, caption on hover. */
+html.r4 .is-ey .rrs,html.r4 .is-ey .sec-h--more,html.r4 .is-ey #more-work{display:none!important}
+html.r4 .pv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;margin-top:clamp(96px,9vw,144px)}
+.pvg{display:block;color:inherit;text-decoration:none}
+.pvg__m{position:relative;display:block;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#efefef}
+.pvg__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pvg__m--txt{display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+.pvg__m--txt span{font-size:22px;line-height:27px;letter-spacing:-.5px;color:var(--ink);max-width:16ch}
+.pvg__hov{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.92);font-family:var(--mono);font-size:11px;line-height:14px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.pvg:hover .pvg__hov{opacity:1;transform:none}
+.pvg:hover .pvg__m img{transform:scale(1.015)}
+.pvg__cap{display:flex;align-items:baseline;gap:16px;margin-top:12px}
+.pvg__no,.pvg__c{font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.pvg__t{font-size:16px;line-height:20px;letter-spacing:-.3px;color:var(--ink)}
+.pvg__c{margin-left:auto;white-space:nowrap}
+@media (max-width:1007px){html.r4 .pv-grid{grid-template-columns:1fr 1fr;gap:28px 12px;margin-top:72px}.pvg__c{display:none}.pvg__m--txt span{font-size:16px;line-height:20px}.pvg__hov{display:none}}
+
+/* r5: one quote before the footer. */
+html.r5 .pv-quote{display:block;max-width:760px;margin:clamp(128px,12vw,192px) auto 0;text-align:center}
+.pv-quote blockquote{margin:0}
+.pv-quote blockquote p{margin:0;font-size:clamp(22px,2.4vw,32px);line-height:1.3;letter-spacing:-.6px;color:var(--ink)}
+.pv-quote__by{margin-top:24px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.pv-quote__by a{color:inherit}
+
+/* r6: a real closing at the top of the footer. */
+html.r6 .pv-close{display:block;padding:clamp(88px,9vw,136px) 0 clamp(40px,4vw,56px)}
+.pv-close__h{margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.05;letter-spacing:-1.4px;color:var(--ink)}
+.pv-close__a{display:flex;gap:32px;margin-top:28px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.pv-close__a a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* r7: a softer, slightly slower cross-fade between pages. */
+html.r7::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,.2,1) both}
+html.r7::view-transition-new(root){animation:vt-in .5s cubic-bezier(.22,1,.36,1) .12s both}
+
+/* r8: device frame. The JC feed sits inside a phone outline on the flat card (real-scene photos still to come). */
+html.r8 .is-ey #p-jc .feed{height:86%;aspect-ratio:9/18;border:6px solid #0f0f0f;border-radius:30px;padding:6px;background:#fff;align-content:end;grid-auto-rows:auto;gap:3px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+html.r8 .is-ey #p-jc .feed img{height:auto;aspect-ratio:4/5}
+html.r8 .is-ey #p-jc .feed::before{content:"jcinmethegatheringplace";position:absolute;top:22px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.02em;color:#0f0f0f}
+html.r8 .is-ey #p-jc .feed::after{content:"1,020 followers  ·  155K views in 90 days";position:absolute;top:44px;left:0;right:0;text-align:center;font-size:10px;color:#4c4c4c;white-space:pre}
