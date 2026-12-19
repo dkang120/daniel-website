@@ -135,16 +135,17 @@ html.r4 .pv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:
 @media (max-width:1007px){html.r4 .pv-grid{grid-template-columns:1fr 1fr;gap:28px 12px;margin-top:72px}.pvg__c{display:none}.pvg__m--txt span{font-size:16px;line-height:20px}.pvg__hov{display:none}}
 
 /* r5: one quote before the footer. */
-html.r5 .pv-quote{display:block;max-width:760px;margin:clamp(128px,12vw,192px) auto 0;text-align:center}
+html.r5 .pv-quote{display:block;max-width:640px;margin:clamp(88px,8vw,120px) auto 0;text-align:center}
 .pv-quote blockquote{margin:0}
-.pv-quote blockquote p{margin:0;font-size:clamp(22px,2.4vw,32px);line-height:1.3;letter-spacing:-.6px;color:var(--ink)}
-.pv-quote__by{margin-top:24px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.pv-quote blockquote p{margin:0;font-size:clamp(19px,1.7vw,24px);line-height:1.35;letter-spacing:-.4px;color:var(--ink)}
+.pv-quote__by{margin-top:16px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
 .pv-quote__by a{color:inherit}
 
 /* r6: a real closing at the top of the footer. */
-html.r6 .pv-close{display:block;padding:clamp(88px,9vw,136px) 0 clamp(40px,4vw,56px)}
-.pv-close__h{margin:0;font-size:clamp(32px,3.4vw,48px);line-height:1.05;letter-spacing:-1.4px;color:var(--ink)}
-.pv-close__a{display:flex;gap:32px;margin-top:28px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+html.r6 .pv-close{display:block;padding:0 0 clamp(32px,3vw,44px)}
+html.r6 .is-ey .footer.ft{margin-top:clamp(72px,7vw,104px)!important}
+.pv-close__h{margin:0;font-size:clamp(24px,2.1vw,30px);line-height:1.15;letter-spacing:-.8px;color:var(--ink)}
+.pv-close__a{display:flex;gap:32px;margin-top:16px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
 .pv-close__a a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
 /* r7: a softer, slightly slower cross-fade between pages. */
