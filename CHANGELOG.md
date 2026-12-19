@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-19 — Work tiles start early
+- js/calm.js: JC, TMU and ModelLab tile clips now load a screen ahead and start a quarter screen before they appear, so they're already playing when you reach them (no freeze). Mai Mai videos keep the hold-while-scrolling rule. Tested: desktop 49 fps, phone 54 fps in a GPU-less test browser; tiles already playing on arrival.
+
 ## 2026-12-19 — Softer Work tile hover
 
 - On hover, only the two picture boxes grow 1.5% (0.5s quint); the caption line and project number stay still, so the number no longer reaches the page edge on desktop.
