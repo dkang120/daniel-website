@@ -29,10 +29,10 @@ html.pv4 body{--accent:#0f0f0f}
 html.pv4 .is-ey a.proj__a .proj__cap{position:relative}
 html.pv4 .is-ey a.proj__a .proj__cat,html.pv4 .is-ey a.proj__a .proj__yr{transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){
-  html.pv4 .is-ey a.proj__a .proj__cap::after{content:"view project →";position:absolute;right:0;top:50%;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink);opacity:0;transform:translateY(calc(-50% + .6em));transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1);pointer-events:none;white-space:nowrap}
+  html.pv4 .is-ey a.proj__a .proj__cap::after{content:"view project →";position:absolute;right:0;top:50%;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink);opacity:0;transform:translateY(calc(-50% + .6em));transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1);pointer-events:none;white-space:nowrap;text-transform:none!important}
   html.pv4 .is-ey a.proj__a:hover .proj__cap::after{opacity:1;transform:translateY(-50%)}
   html.pv4 .is-ey a.proj__a:hover .proj__cat,html.pv4 .is-ey a.proj__a:hover .proj__yr{opacity:0;transform:translateY(-.6em)}
-  html.pv4.pv5 .is-ey a.proj__a .proj__cap::after{content:"VIEW PROJECT →"}
+  html.pv4.pv5 .is-ey a.proj__a .proj__cap::after{content:"VIEW PROJECT →";text-transform:uppercase!important}
 }
 
 /* ---------- 5 · uppercase labels: every small mono label in capitals; hero copy and body text stay as written ---------- */
