@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — Values page: flashcards (replaces the deck)
+- core-values: one wide black card with the full value, progress bar, ← 1 / 12 → and shuffle under it. Click, arrows or swipe move between cards with a slide. No flip and no one-word front (per Daniel). html class cv-f; js/flash.js; premium.css "Values page: flashcards" block.
+- Removed the deck (js/deck.js and its CSS).
+
 ## 2026-12-19 — Values page: the deck
 - core-values: page rebuilt around one card stack (html class cv-d, new section .cvx). Left: title, big 01 / 12 counter, 12 jump bars, prev / next / shuffle, hint. Right: the deck. Phone stacks title, deck, controls.
 - js/deck.js: click/tap or swipe sends the top card off to the back, arrow keys and buttons work, shuffle fans the top cards. Without JS the old card grid shows.
