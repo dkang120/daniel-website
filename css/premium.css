@@ -214,7 +214,7 @@ html.cv-deck .is-ey .cvx__hm{display:none}
 
 /* ===== Values page: flashcards (2026-12-19). cv-f on core-values <html>; js/flash.js adds .cv-fc. ===== */
 html.cv-fc .is-ey .ey-cv .cv{display:none}
-html.cv-fc .is-ey .fc{margin:56px 0 150px}
+html.cv-fc .is-ey .fc{margin:40px 0 150px}
 html.cv-fc .is-ey .fc__stage{perspective:1800px;transition:transform .26s var(--q),opacity .2s ease}
 html.cv-fc .is-ey .fc__stage.fc--out-l{transform:translate3d(-56px,0,0);opacity:0}
 html.cv-fc .is-ey .fc__stage.fc--out-r{transform:translate3d(56px,0,0);opacity:0}
@@ -222,7 +222,7 @@ html.cv-fc .is-ey .fc__stage.fc--in-r{transition:none;transform:translate3d(56px
 html.cv-fc .is-ey .fc__stage.fc--in-l{transition:none;transform:translate3d(-56px,0,0);opacity:0}
 html.cv-fc .is-ey .fc__stage.fc--nudge{animation:fcnudge .32s var(--q)}
 @keyframes fcnudge{30%{transform:translateX(-8px)}60%{transform:translateX(5px)}}
-html.cv-fc .is-ey .fc__card{position:relative;display:block;width:100%;height:clamp(380px,54vh,540px);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;
+html.cv-fc .is-ey .fc__card{position:relative;display:block;width:100%;height:clamp(320px,calc(100svh - 470px),480px);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;
   transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.1,.2,1);-webkit-tap-highlight-color:transparent}
 html.cv-fc .is-ey .fc__card.is-flipped{transform:rotateX(180deg)}
 html.cv-fc .is-ey .fc__card.no-tr{transition:none}
