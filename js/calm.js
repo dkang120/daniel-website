@@ -2,7 +2,7 @@
    Decoding several videos at once is what drops frames while scrolling. A video only plays once most of it is on screen,
    so at most one row plays at a time; mode "scroll" also holds them still while the page is moving. */
 (function () {
-  var m = (location.search.match(/[?&]calm=(\w+)/) || [0, 'row'])[1];
+  var m = (location.search.match(/[?&]calm=(\w+)/) || [0, 'scroll'])[1];
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function init() {
     var vids = [].slice.call(document.querySelectorAll('video[data-loop], .rec video'));

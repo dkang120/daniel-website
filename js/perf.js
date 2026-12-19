@@ -1,12 +1,21 @@
 /* Preview-only measuring panel (?perf=1). Not shipped to the live site. */
 (function () {
+  /* preview host only: folder links need index.html there */
+  if (/githack\.com$/.test(location.hostname)) {
+    var fix = function () { [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      var h = a.getAttribute('href'); if (/^(https?:|mailto:|#)/.test(h)) return;
+      var m = h.match(/^([^#?]*\/)(\?[^#]*)?(#.*)?$/); if (m) a.setAttribute('href', m[1] + 'index.html' + (m[2] || '') + (m[3] || ''));
+    }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  }
   if (!/[?&]perf=1/.test(location.search)) return;
   var out = { cls: 0, loaf: 0, loafMs: 0 }, P = performance;
   function obs(type, fn) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(fn); }).observe({ type: type, buffered: true }); } catch (e) {} }
   obs('paint', function (e) { if (e.name === 'first-contentful-paint') out.fcp = e.startTime; });
   obs('largest-contentful-paint', function (e) { out.lcp = e.startTime; });
   obs('layout-shift', function (e) { if (!e.hadRecentInput) out.cls += e.value; });
-  obs('long-animation-frame', function (e) { out.loaf++; out.loafMs += Math.max(0, e.duration - 50); });
+  obs('long-animation-frame', function (e) { out.loaf++; out.loafMs += Math.max(0, e.duration - 50);
+    if (!out.top || e.duration > out.top.d) { var sc = (e.scripts || []).slice().sort(function (a, b) { return b.duration - a.duration; })[0]; out.top = { d: e.duration, s: sc ? (sc.sourceURL.split('/').pop().split('?')[0] + ' ' + (sc.invoker || '') + ' ' + Math.round(sc.duration) + 'ms') : 'render/paint' }; } });
   function f(n) { return n == null ? '–' : Math.round(n) + 'ms'; }
   function panel(lines) {
     var p = document.getElementById('perf-out') || document.body.appendChild(Object.assign(document.createElement('pre'), { id: 'perf-out' }));
@@ -24,7 +33,8 @@
       'layout shift: ' + out.cls.toFixed(3),
       'heros font ready: ' + f(fontAt == null ? null : Math.max(0, fontAt - act)) + (fontAt != null && out.fcp != null ? (fontAt <= out.fcp ? ' (before first paint)' : ' (after first paint)') : ''),
       'requests: ' + res.length + ' · ' + Math.round(kb / 1024) + ' KB',
-      'long frames (>50ms): ' + out.loaf + ' · blocking ' + Math.round(out.loafMs) + 'ms'
+      'long frames (>50ms): ' + out.loaf + ' · blocking ' + Math.round(out.loafMs) + 'ms',
+      'longest frame: ' + (out.top ? Math.round(out.top.d) + 'ms · ' + out.top.s : '–')
     ];
     if (scroll) lines.push('scroll test: ' + scroll.fps + ' fps avg · ' + scroll.drop + ' dropped of ' + scroll.n + ' · worst ' + scroll.worst + 'ms');
     panel(lines);
