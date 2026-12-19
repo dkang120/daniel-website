@@ -34,12 +34,13 @@
     if (busy) return; busy = true;
     var ci = order.shift(), c = cards[ci]; order.push(ci);
     if (from) snap(c, from, 1);
-    c.style.zIndex = n + 1;
+    c.style.zIndex = n + 1; c.classList.add('is-out'); c.classList.remove('is-top'); c.setAttribute('aria-hidden', 'true');
+    cards[order[0]].classList.add('is-top'); cards[order[0]].setAttribute('aria-hidden', 'false');
     c.style.setProperty('--t', 'translate3d(' + (dir < 0 ? -118 : 118) + '%,' + '-4%,0) rotate(' + (dir < 0 ? -9 : 9) + 'deg)');
     c.style.setProperty('--o', 0);
     order.slice(0, -1).forEach(function (cj, k) { var p = pos(k), e = cards[cj]; e.style.setProperty('--t', p.t); e.style.setProperty('--o', p.o); e.style.setProperty('--k', Math.min(k, 3)); e.style.zIndex = n - k; });
     var top = order[0]; now.textContent = pad(top); ticks.forEach(function (t, i) { t.classList.toggle('on', i === top); });
-    setTimeout(function () { var p = pos(n - 1); snap(c, p.t, p.o); lay(); busy = false; }, reduce ? 0 : OUT);
+    setTimeout(function () { var p = pos(n - 1); c.classList.remove('is-out'); snap(c, p.t, p.o); lay(); busy = false; }, reduce ? 0 : OUT);
   }
   function prev() {
     if (busy) return; busy = true;
