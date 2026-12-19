@@ -52,10 +52,13 @@
   function setMode(m) {
     var st = document.getElementById('perf-x') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'perf-x' }));
     st.textContent = m.split('+').map(function (k) { return CSS[k] || ''; }).join('');
-    [].forEach.call(document.querySelectorAll('video'), function (v) { if (/vid/.test(m)) { v.dataset.pp = v.paused ? '' : '1'; v.pause(); v.style.visibility = 'hidden'; } else v.style.visibility = ''; });
+    [].forEach.call(document.querySelectorAll('video'), function (v) {
+      var off = /vid/.test(m) || (/vmm/.test(m) && v.hasAttribute('data-loop')) || (/vrec/.test(m) && v.closest('.rec'));
+      if (off) { v.pause(); v.style.visibility = 'hidden'; } else v.style.visibility = '';
+    });
   }
   function diag() {
-    var modes = ['base', 'blend', 'vid', 'anim', 'fx', 'blend+vid+anim+fx'], rows = [], i = 0;
+    var modes = (location.search.match(/modes=([\w+,]+)/) || [0, 'base,blend,vid,anim,fx,blend+vid+anim+fx'])[1].split(','), rows = [], i = 0;
     (function next() {
       if (i >= modes.length) { setMode(''); panel(['DIAG scroll test (fps avg / dropped / worst)'].concat(rows)); return; }
       var m = modes[i++]; setMode(m === 'base' ? '' : m);
