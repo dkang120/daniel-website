@@ -860,7 +860,7 @@ a.rr__a:hover .rr__t{color:var(--accent)}
 .dkm--a .dki__print{--w:min(340px,60vw,44svh)}
 .dkm--a .dki__cap span{white-space:pre}
 .dkm--b{grid-template-rows:auto auto;align-content:center;gap:28px}
-.dkm__name{text-align:center}.dkm__name h1,.dkm__name p{overflow:hidden;margin:0}.dkm__name span{display:inline-block}
+.dkm__name{text-align:center}.dkm__name h1,.dkm__name p{overflow:hidden;margin:0;padding-bottom:.14em}.dkm__name span{display:inline-block}
 .dkm__name h1{font:400 clamp(40px,5vw,64px)/1.05 "Heros",Helvetica,Arial,sans-serif;letter-spacing:-.04em;color:var(--ink)}
 .dkm__name p{margin-top:10px;font:12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .dkm--b .dki__print{--w:min(300px,56vw,34svh);margin:0}
