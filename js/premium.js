@@ -19,6 +19,8 @@
         else if (h === './' || h === '.') a.setAttribute('href', 'index.html');
       });
     }
+    /* 3: keep a space where the stat labels break, so they read as one line when the break is hidden */
+    Array.prototype.forEach.call(document.querySelectorAll('.ey-proof .lbl br'), function (br) { br.before(document.createTextNode(' ')); });
     /* 7: role · dates · place row on case pages, built from the existing meta lines */
     var top = document.querySelector('.is-case .cz__info');
     if (top && !top.querySelector('.pv-meta')) {
@@ -42,7 +44,9 @@
       c.addEventListener('change', function () { on = ALL.filter(function (k) { return k === n ? c.checked : on.indexOf(k) > -1; }); try { localStorage.setItem('dk_pv', on.join(',')); } catch (e) {} apply(); });
       p.appendChild(l);
     });
-    p.querySelector('button').addEventListener('click', function () { p.classList.toggle('is-min'); this.textContent = p.classList.contains('is-min') ? '+' : '–'; });
+    var btn = p.querySelector('button'); function setMin(m) { p.classList.toggle('is-min', m); btn.textContent = m ? '+' : '–'; try { localStorage.setItem('dk_pv_min', m ? '1' : '0'); } catch (e) {} }
+    try { if (localStorage.getItem('dk_pv_min') === '1' || /[?&]min=1/.test(location.search)) setMin(true); } catch (e) {}
+    btn.addEventListener('click', function () { setMin(!p.classList.contains('is-min')); });
     document.body.appendChild(p);
   });
 })();

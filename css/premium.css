@@ -15,8 +15,8 @@ html.pv2 .is-ey .header.hd.header--tuck{transform:translateY(-100%)!important}
 
 /* ---------- 3 · calmer hero: stats in one quiet line, button row gone (header and footer carry résumé and email) ---------- */
 html.pv3 .ey-hero .ey-links{display:none!important}
-html.pv3 .ey-hero .ey-proof{display:flex!important;flex-wrap:wrap;gap:6px 28px;margin-top:28px!important;padding-top:0!important;border-top:0!important;max-width:none!important}
-html.pv3 .ey-hero .ey-proof a{flex-direction:row!important;align-items:baseline;gap:8px!important}
+html.pv3 .ey-hero .ey-proof{display:flex!important;flex-direction:column;gap:6px;margin-top:28px!important;padding-top:0!important;border-top:0!important;max-width:none!important}
+html.pv3 .ey-hero .ey-proof a{display:grid!important;grid-template-columns:72px auto;align-items:baseline;gap:0!important}
 html.pv3 .ey-hero .ey-proof b{font-size:16px!important;line-height:20px!important;letter-spacing:-.2px!important;color:var(--ink)}
 html.pv3 .ey-hero .ey-proof .lbl br{display:none}
 html.pv3 .ey-hero .ey-proof .lbl{line-height:20px!important}
@@ -100,4 +100,4 @@ html.pv8 .pv-progress i{position:absolute;inset:0;transform-origin:top;transform
 .pv-panel button{all:unset;cursor:pointer;color:#6f6f7a}
 .pv-panel label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}
 .pv-panel input{accent-color:#0f0f0f;margin:0}
-.pv-panel.is-min label{display:none}.pv-panel.is-min b{margin:0}
+.pv-panel.is-min{width:auto}.pv-panel.is-min label{display:none}.pv-panel.is-min b{margin:0}
