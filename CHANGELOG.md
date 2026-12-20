@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 · Motion audit
+- Removed: flip-board photo caption, hover doodles, "good afternoon" greeting, matcha cursor bowl, away-tab title, hidden JC/TMU tile timers.
+- Photo caption is plain and sits at the photo's right edge, under the arrows box.
+- "in progress" label leaves at once when the pointer leaves Mai Mai.
+- Added: tap feedback on tiles (phones), fade-in for small work tiles, quote and closing, "copied ✓" in place on copy email, arrow nudges on hover, rolling photo counter, underlines that draw in.
+
 ## 2026-12-20 · More work: Fitness 19 tile
 - Fitness 19 tile is now the club photo with the white Fitness 19 logo and the "#1 in club membership sales · Dec 2026" line, with the sign on the glass removed.
 
