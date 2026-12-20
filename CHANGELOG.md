@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 · Footer name
+- Footer name now matches the header: dk square plus DANIEL KANG in mono caps.
+
 ## 2026-12-20 · Header name
 - Top-left name is now a small dk square plus DANIEL KANG in the menu's mono caps, on every page. Bowl mark removed from the header (tab icon unchanged).
 

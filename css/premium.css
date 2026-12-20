@@ -284,6 +284,10 @@ a.is-copied{animation:cpIn .3s cubic-bezier(.22,1,.36,1)}
 .is-ey .hd__logo{position:relative;display:inline-flex!important;align-items:center;font-family:var(--mono)!important;font-weight:500!important;font-size:12px!important;letter-spacing:.06em!important;text-transform:uppercase;line-height:1!important;margin-top:0!important}
 .is-ey .hd__logo::before{content:"";flex:none;width:24px;height:24px;border-radius:6px;background:currentColor;margin-right:10px}
 .is-ey .hd__logo::after{content:"dk";position:absolute;left:0;top:50%;width:24px;height:24px;margin-top:-12px;display:flex;align-items:center;justify-content:center;padding-bottom:1px;box-sizing:border-box;color:currentColor;filter:invert(1);font:500 13px/1 "Heros",sans-serif;letter-spacing:-.05em;text-transform:none}
+/* Footer name matches the header: dk square + DANIEL KANG mono caps, a size up (Dec 20). */
+.is-ey .ft__id .ft__brand,.is-ey.is-home .ft__id .ft__brand{position:relative;display:inline-flex!important;align-items:center;font-family:var(--mono)!important;font-weight:500!important;font-size:14px!important;letter-spacing:.06em!important;text-transform:uppercase;line-height:1!important;color:var(--ink)!important}
+.is-ey .ft__id .ft__brand::before{content:"";flex:none;width:32px;height:32px;border-radius:8px;background:currentColor;margin-right:12px}
+.is-ey .ft__id .ft__brand::after{content:"dk";position:absolute;left:0;top:50%;width:32px;height:32px;margin-top:-16px;display:flex;align-items:center;justify-content:center;padding-bottom:1px;box-sizing:border-box;color:currentColor;filter:invert(1);font:500 17px/1 "Heros",sans-serif;letter-spacing:-.05em;text-transform:none}
 
 /* ===== Audit build (2026-12-20) ===== */
 /* Case pages: résumé link top right, opposite the breadcrumb */
