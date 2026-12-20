@@ -344,3 +344,7 @@ html.pv7 .is-case .cz__res dd{display:block;margin:0!important;font-size:14px!im
 @media (max-width:1007px){.hero__focus{object-position:var(--pm)}}
 .hero__slide.is-focus .hero__focus{opacity:1}
 @media (prefers-reduced-motion:reduce){.hero__focus{display:none}}
+
+/* Footer credit: quiet plain-text line next to the copyright */
+.ft__legal{display:inline-flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+@media (max-width:1007px){.ft__base{align-items:flex-end}.ft__legal{flex-direction:column;gap:6px}}
