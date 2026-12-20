@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 · Header name
+- Top-left name is now a small dk square plus DANIEL KANG in the menu's mono caps, on every page. Bowl mark removed from the header (tab icon unchanged).
+
 ## 2026-12-20 — Values: standard footer, peeking into the first screen
 - Values landing (title, card, controls) fills the first screen; the same footer as every other page follows, with its top line and name showing at the bottom. Card slightly smaller on desktop.
 
