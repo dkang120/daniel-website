@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — GitHub link
+- Added github ↗ (github.com/dkang120) under contact in every footer, in the phone menu, and in the home page's structured data.
+
 ## 2026-12-20 — Landing photo: light centred on Daniel
 - The soft light now centres on Daniel; his friend dims slightly and the sky and edges a little more. Still no blur, landing photo only.
 
