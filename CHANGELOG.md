@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 · Values order
+- "live boldly" moved from card 01 to card 12; the rest move up one.
+
 ## 2026-12-20 · Values page: centered, index-card size
 - Flash card is index-card shaped (5:3, 640px wide) and the heading and card sit in one centered column on desktop.
 - Space under the header matches the space above the footer on desktop and phone.
