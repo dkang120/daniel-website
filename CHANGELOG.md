@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 · Audit fixes 1: work links, lighter tiles, hero size
+- "my Fitness 19 club", the #1 stat, About's "fitness 19" and the old /work/fitness-19, /work/modellab, /work/still-water-camps links now land on the visible tiles (their ids moved onto the more-work grid).
+- Removed the hidden old work rows and "more work" dropdown (and js/more.js).
+- JC in Me and TMU tiles: the old pictures under the video scenes no longer load (~500 KB less); each tile holds its scene poster, which the video layer reuses. Scene photos load lazily.
+- Hero photo size hint matches its real width on laptops (58vw), so non-retina laptops get the 900px file.
+
 ## 2026-12-19 · About: first screen is the description with the photo
 
 - About page on laptops: the description and the photo fill the first screen (1440×900 and 1280×800 checked); experience, skills and kind words follow below as before. Phone unchanged. Rules in css/os.css under html.ab1.

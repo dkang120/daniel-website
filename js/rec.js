@@ -27,7 +27,7 @@
       if (s.scene) {
         // frame 'scene': still photo of the whole scene + a sharp video over the laptop screen only (Eileen's build)
         var st = document.createElement('span'); st.className = 'rec__stage';
-        var im = document.createElement('img'); im.src = s.scene; im.alt = ''; im.decoding = 'async';
+        var im = document.createElement('img'); im.loading = 'lazy'; im.src = s.scene; im.alt = ''; im.decoding = 'async';
         st.appendChild(im); st.appendChild(v); box.appendChild(st);
       } else box.appendChild(v);
       live.push(v);
