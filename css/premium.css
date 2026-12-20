@@ -225,3 +225,9 @@ html.cv-fc .is-ey .fc__nav{gap:20px}
   html.cv-fc .is-ey .fc__t{font-size:20px;letter-spacing:-.4px}
 }
 
+/* Values: centered column on desktop (2026-12-20). Heading and card share one 640px column in the middle of the page. */
+@media (min-width:1008px){
+  html.cv-f .is-ey .ey-cv .fcx{max-width:640px;margin:0 auto}
+  html.cv-f .is-ey .ey-cv .pg-head{max-width:none;text-align:center}
+  html.cv-fc .is-ey .fc{margin-left:auto;margin-right:auto}
+}
