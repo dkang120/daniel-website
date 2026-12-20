@@ -282,11 +282,11 @@
 
 })();
 
-/* Stat counters: 155K+ / 1,000+ / 188% count up from 0 once per visit, the first time they're on screen,
+/* Stat counters: 155K+ / 1,000+ count up (a b[data-static] like #1 stays as is) from 0 once per visit, the first time they're on screen,
    after the photocard intro has finished (skipped for reduced motion). Commas stay while counting; widths are
    locked so nothing next to them shifts. */
 (function () {
-  var els = [].slice.call(document.querySelectorAll('.proof b, .ey-proof b'));
+  var els = [].slice.call(document.querySelectorAll('.proof b:not([data-static]), .ey-proof b:not([data-static])'));
   if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var seen = false;
   try { seen = sessionStorage.getItem('dk_counted') === '1'; } catch (e) {}
