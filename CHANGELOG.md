@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-20 · Audit fixes 4: new pages, case polish, footer, share images
+- New pages: /writing/ with three notes (Bloom's creator engine, what 166 videos taught about comments, the tour is the pitch), /work/fitness-19/ (case page, replaces the redirect), /work/spec/ (Bloom spec with slides), and a site-styled 404.html.
+- "writing" added to the header, menu and footer on every page. Work count [08] → [09].
+- More work: Fitness 19 tile links to its case page; Still Water is a dark card with "$20K"; Fieldnote added as 09.
+- Case pages: "résumé ↗" fixed top right; JC and TMU meta gain a "With" field; results show as bordered cards.
+- Footer: shows the email address with a copy mark; a square marks the page you're on. "spec work" goes to /work/spec/.
+- Share previews: own images for JC, TMU, Fitness 19, Video Research, Fieldnote and spec work.
+- Beyond: photos after the first two load lazily, all have width/height.
+- Home: "Growth Marketing Intern"; richer Person data for search. Sitemap lists the new pages with lastmod.
+
 ## 2026-12-20 · Audit fixes 3: shorter intro, header bar, bowl mark, results on rows
 - Intro contact sheet now runs ~1.2s plus a 0.5s opening (was ~2.9s) and waits at most 0.9s for its photos (was 2s), so there is no long blank frame.
 - Desktop header gets a soft white bar once you scroll past 120px, so its text no longer sits on top of page text (blend look stays at the top).

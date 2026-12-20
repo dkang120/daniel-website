@@ -16,3 +16,15 @@
   var keep = m[1].split(','), h = document.documentElement;
   for (var i = 1; i <= 8; i++) if (keep.indexOf(String(i)) < 0) h.classList.remove('r' + i);
 })();
+
+/* Footer: mark the page you're on (Eileen-style square) */
+(function () {
+  var path = location.pathname.replace(/index\.html$/, '');
+  [].forEach.call(document.querySelectorAll('.ft__list a[href]'), function (a) {
+    if (/^(mailto:|https?:\/\/(?!hidanielkang))/.test(a.getAttribute('href')) || a.target === '_blank') return;
+    var p = a.pathname.replace(/index\.html$/, '');
+    var here = p === path || (p === '/' && a.hash === '#work' && /^\/work\//.test(path)) || (p !== '/' && path.indexOf(p) === 0 && p.length > 1);
+    if (p === '/' && path !== '/' && !/^\/work\//.test(path)) here = false;
+    if (here) { a.classList.add('is-here'); a.setAttribute('aria-current', 'page'); }
+  });
+})();
