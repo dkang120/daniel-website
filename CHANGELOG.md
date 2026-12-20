@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — Sales copy, essay dates, nav order
+- Sales essay adds "the tour is discovery" and "closing is part of the service"; Fitness 19 How I sell, its intro and the About line match.
+- Essay dates: Nov 12, Dec 2, Dec 18, 2026 (newest first).
+- Nav order everywhere (header, phone menu, footer): work, about, values, essays, résumé. Values page header now has the essays link.
+
 ## 2026-12-20 — Footer credit
 - Plain grey line next to the copyright: "inspired by people with great taste" (no link). Stacks under the copyright on phones.
 
