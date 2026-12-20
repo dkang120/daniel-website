@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — Writing is now essays; essay text in normal capitals
+- Nav, phone menu, footer, page heading, page title and essay back links say "essays" (URL stays /writing/).
+- Essay body text now uses normal sentence case like Eileen's; titles and subheads stay lowercase.
+- Writing, essay and 404 pages get 20px side margins on phones.
+
 ## 2026-12-20 — GitHub link
 - Added github ↗ (github.com/dkang120) under contact in every footer, in the phone menu, and in the home page's structured data.
 
