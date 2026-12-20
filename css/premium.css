@@ -275,7 +275,7 @@ a.is-copied{animation:cpIn .3s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.arr,.is-ey .ey-bio a,.is-ey .pv-quote__by a{transition:none}a.is-copied{animation:none}}
 
 /* Hero focus pull (landing photo only): pre-blurred copy with Daniel cut out fades in over the photo */
-.hero__focus{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pd);pointer-events:none;opacity:0;transition:opacity 1.6s cubic-bezier(.22,.61,.36,1)}
+.hero__focus{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pd);pointer-events:none;opacity:0;transition:opacity 2.2s cubic-bezier(.33,0,.2,1)}
 @media (max-width:1007px){.hero__focus{object-position:var(--pm)}}
 .hero__slide.is-focus .hero__focus{opacity:1}
 @media (prefers-reduced-motion:reduce){.hero__focus{display:none}}
