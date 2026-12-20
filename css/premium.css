@@ -233,8 +233,8 @@ html.cv-fc .is-ey .fc__nav{gap:20px}
 }
 /* Values: even space above and below (2026-12-20). The gap from the header to the heading matches the gap from the controls to the footer. */
 @media (min-width:1008px){
-  html.cv-f .is-ey .ey-cv .pg-head{padding-top:94px}
-  html.cv-fc .is-ey .fc{margin-bottom:92px}
+  html.cv-f .is-ey .ey-cv .pg-head{padding-top:108px}
+  html.cv-fc .is-ey .fc{margin-bottom:78px}
 }
 @media (max-width:1007px){
   html.cv-f .is-ey .ey-cv .pg-head{padding-top:54px}
