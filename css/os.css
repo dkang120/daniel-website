@@ -1,0 +1,63 @@
+/* One-screen pages (Values, About): header, content and footer fit one laptop screen with no scrolling.
+   Loaded only on pages whose <html> has class "os". Short windows (under 640px tall) fall back to normal scrolling. */
+
+/* page frame: header on top, content centered in the space left, slim footer at the bottom */
+html.os body.is-ey{min-height:100svh;display:flex;flex-direction:column}
+html.os body.is-ey>main{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box}
+
+/* slim footer: same items, each column on one line */
+html.os .is-ey .footer.ft{width:100%;box-sizing:border-box;margin:0 auto!important;padding:0 20px 16px!important}
+html.os .ft__grid{padding-top:14px!important;align-items:baseline!important}
+html.os .ft__id{display:flex;align-items:baseline;gap:16px}
+html.os .ft__id .ft__brand{font-size:22px!important}
+html.os .ft__id .ft__meta{margin:0!important}
+html.os .ft__col{display:flex;align-items:baseline;gap:20px;min-width:0}
+html.os .ft__h{margin:0!important}
+html.os .ft__col .ft__list{display:flex;flex-direction:row;gap:26px;margin:0;padding:0}
+html.os .ft__base{margin-top:12px!important;padding-top:10px!important}
+
+@media (min-width:1008px) and (min-height:640px){
+  html.os .ft__grid{column-gap:clamp(40px,4.4vw,72px)!important}
+
+  /* ---------- Values: card sized from the window height so the whole page fits ---------- */
+  html.os .is-ey .ey-cv{padding-top:clamp(12px,2.4vh,32px);padding-bottom:clamp(16px,3vh,40px)}
+  html.os .is-ey .ey-cv .pg-head{padding-top:0!important}
+  html.os.cv-fc .is-ey .fc{max-width:min(640px,calc((100svh - 450px)*5/3))!important;margin:clamp(16px,2.6vh,32px) auto 0!important}
+  html.os.cv-fc .is-ey .fc__bar{margin-top:clamp(16px,2.6vh,28px)}
+  html.os.cv-fc .is-ey .fc__ctl{margin-top:clamp(14px,2vh,22px)}
+
+  /* ---------- About: text | photo + kind words | experience + skills ---------- */
+  html.os .ey-about{--fs:clamp(13px,1.62vh,15px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.78fr) minmax(0,1.42fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,3vw,56px);row-gap:clamp(18px,2.6vh,28px);align-content:center;width:100%;max-width:1498px;padding:clamp(14px,2.6vh,36px) 20px clamp(20px,3.4vh,44px)}
+  html.os .ey-about .ab{display:contents}
+  html.os .ey-about .ab__text{grid-column:1;grid-row:1/4;align-self:center}
+  html.os .is-ey .ey-about .ab__h{font-size:clamp(28px,3.6vh,36px)}
+  html.os .ey-about .ab__body{max-width:none;margin-top:clamp(16px,2.4vh,28px);gap:clamp(9px,1.3vh,14px)}
+  html.os .is-ey .ey-about .ab__body p{font-size:var(--fs);line-height:1.34}
+
+  /* photo shrinks to the room left above the kind words */
+  html.os .ey-about .ab__pic{grid-column:2;grid-row:1/3;width:100%;margin:0!important;justify-self:stretch;align-self:start}
+  html.os .is-ey .ey-about .ab__pic img{aspect-ratio:auto;height:calc(100svh - 500px);min-height:180px;max-height:560px}
+  html.os .ey-about .ab__pic figcaption{margin-top:8px}
+  html.os .ey-about #kind-words{grid-column:2;grid-row:3;align-self:end}
+  html.os .ey-about .kw{grid-template-columns:1fr;gap:10px}
+  html.os .is-ey .ey-about .kw blockquote{padding:clamp(8px,1.2vh,12px) 0 0}
+  html.os .is-ey .ey-about .kw p{font-size:var(--fs);line-height:1.28;letter-spacing:-.2px}
+  html.os .is-ey .ey-about .kw cite{margin-top:6px}
+
+  html.os .ey-about .ab__sec{margin:0}
+  html.os .is-ey .ey-about .ab__sk{margin:0 0 8px}
+  html.os .ey-about #experience{grid-column:3;grid-row:1;align-self:start}
+  html.os .ey-about #skills{grid-column:3;grid-row:2/4;align-self:start}
+
+  /* experience: role + dates on one line, company · result under it */
+  html.os .is-ey .ey-about .xp a,html.os .is-ey .ey-about .xp__row{grid-template-columns:auto 1fr auto;column-gap:0;row-gap:2px;padding:clamp(6px,.95vh,10px) 0;font-size:calc(var(--fs) - 1px);line-height:1.3}
+  html.os .ey-about .xp__r{grid-column:1/3;grid-row:1}
+  html.os .ey-about .xp__d{grid-column:3;grid-row:1;padding-left:16px}
+  html.os .ey-about .xp__c{grid-column:1;grid-row:2}
+  html.os .ey-about .xp__c::after{content:"\00a0·\00a0"}
+  html.os .ey-about .xp__k{grid-column:2/4;grid-row:2}
+
+  /* skills: label left, list right, tight rows */
+  html.os .ey-about .sk>div{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:clamp(6px,.95vh,10px) 0}
+  html.os .ey-about .sk dt,html.os .ey-about .sk dd{font-size:calc(var(--fs) - 1px);line-height:1.3}
+}
