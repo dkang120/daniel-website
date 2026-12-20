@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — Footer credit
+- Plain grey line next to the copyright: "inspired by people with great taste" (no link). Stacks under the copyright on phones.
+
 ## 2026-12-20 — Writing is now essays; essay text in normal capitals
 - Nav, phone menu, footer, page heading, page title and essay back links say "essays" (URL stays /writing/).
 - Essay body text now uses normal sentence case like Eileen's; titles and subheads stay lowercase.
