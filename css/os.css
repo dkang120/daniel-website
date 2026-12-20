@@ -1,43 +1,22 @@
-/* One-screen pages (Values for now): header, content and footer fit one laptop screen with no scrolling.
+/* One-screen pages (Values for now): header and content fit one laptop screen; the footer follows below.
    Loaded only on pages whose <html> has class "os". Short windows (under 640px tall) fall back to normal scrolling. */
 
-/* page frame: header on top, content centered in the space left, slim footer at the bottom */
-html.os body.is-ey{min-height:100svh;display:flex;flex-direction:column}
-html.os body.is-ey>main{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box}
-
-/* slim footer: same items, tighter spacing */
-html.os .is-ey .footer.ft{width:100%;box-sizing:border-box;margin:0 auto!important;padding:0 20px 16px!important}
-html.os .ft__grid{padding-top:14px!important}
-html.os .ft__id .ft__meta{margin:0!important}
-html.os .ft__base{margin-top:12px!important;padding-top:10px!important}
-@media (min-width:1008px){
-  /* desktop: each column on one line */
-  html.os .ft__grid{align-items:baseline!important}
-  html.os .ft__id{display:flex;align-items:baseline;gap:16px}
-  html.os .ft__id .ft__brand{font-size:22px!important}
-  html.os .ft__col{display:flex;align-items:baseline;gap:20px;min-width:0}
-  html.os .ft__h{margin:0!important}
-  html.os .ft__col .ft__list{display:flex;flex-direction:row;gap:26px;margin:0;padding:0}
-}
+/* page frame: the Values landing fills one screen under the header, content centred;
+   the footer is the same as every other page and its top peeks into the first screen */
+html.os body.is-ey>main{min-height:calc(100svh - 330px);display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box}
 @media (max-width:1007px){
-  /* phone: brand on one line, three short columns under it */
-  html.os .ft__grid{row-gap:14px!important}
-  html.os .ft__id{display:flex;align-items:baseline;gap:12px}
-  html.os .ft__id .ft__brand{font-size:22px!important}
-  html.os .ft__h{margin:0 0 6px!important}
+  html.os body.is-ey>main{min-height:calc(100svh - 300px)}
   html.os .is-ey.is-inner .ey-cv .pg-head{padding-top:16px!important}
-  html.os .is-ey .ey-cv{padding-bottom:16px}
+  html.os .is-ey .ey-cv{padding-bottom:24px}
   html.os.cv-fc .is-ey .fc{margin-bottom:0!important}
 }
 
 @media (min-width:1008px) and (min-height:640px){
-  html.os .ft__grid{column-gap:clamp(40px,4.4vw,72px)!important}
-
-  /* ---------- Values: card sized from the window height so the whole page fits ---------- */
-  html.os .is-ey .ey-cv{padding-top:clamp(6px,1.4vh,32px);padding-bottom:clamp(10px,2vh,40px)}
+  /* ---------- Values: card sized from the window height so the landing fits one screen ---------- */
+  html.os .is-ey .ey-cv{padding-top:clamp(24px,4vh,48px);padding-bottom:clamp(24px,4vh,48px)}
   html.os .is-ey .ey-cv .pg-head{padding-top:0!important}
   html.os .is-ey .ey-cv .fcx{width:100%}
-  html.os.cv-fc .is-ey .fc{max-width:min(640px,calc((100svh - 440px)*5/3))!important;margin:clamp(16px,2.6vh,32px) auto 0!important}
+  html.os.cv-fc .is-ey .fc{max-width:min(600px,calc((100svh - 400px)*5/3))!important;margin:clamp(16px,2.6vh,32px) auto 0!important}
   html.os.cv-fc .is-ey .fc__bar{margin-top:clamp(16px,2.6vh,28px)}
   html.os.cv-fc .is-ey .fc__ctl{margin-top:clamp(14px,2vh,22px)}
 }

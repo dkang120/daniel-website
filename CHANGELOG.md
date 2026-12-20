@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — Values: standard footer, peeking into the first screen
+- Values landing (title, card, controls) fills the first screen; the same footer as every other page follows, with its top line and name showing at the bottom. Card slightly smaller on desktop.
+
 ## 2026-12-20 — Sales copy, essay dates, nav order
 - Sales essay adds "the tour is discovery" and "closing is part of the service"; Fitness 19 How I sell, its intro and the About line match.
 - Essay dates: Nov 12, Dec 2, Dec 18, 2026 (newest first).
