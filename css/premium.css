@@ -225,3 +225,18 @@ html.cv-fc .is-ey .fc__nav{gap:20px}
   html.cv-fc .is-ey .fc__t{font-size:20px;letter-spacing:-.4px}
 }
 
+/* Values: card stays left, an index of all 12 fills the right side (2026-12-20). Desktop 1200px+ only; the index jumps to a value. */
+html.cv-fc .is-ey .fc-ix{display:none}
+@media (min-width:1200px){
+  html.cv-fc .is-ey .ey-cv .fcx{display:grid;grid-template-columns:640px minmax(0,1fr);column-gap:clamp(72px,8vw,140px);align-items:start}
+  html.cv-fc .is-ey .ey-cv .pg-head{grid-column:1/-1}
+  html.cv-fc .is-ey .fc{grid-column:1}
+  html.cv-fc .is-ey .fc-ix{display:block;grid-column:2;margin:32px 0 0;padding:0;list-style:none;border-top:1px solid #e8e8e8}
+  html.cv-fc .is-ey .fc-ix li{border-bottom:1px solid #e8e8e8}
+  html.cv-fc .is-ey .fc-ix__b{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:baseline;width:100%;padding:11px 0 11px 18px;border:0;background:none;color:var(--muted);font:inherit;font-size:15px;line-height:1.3;text-align:left;cursor:pointer;transition:color .2s var(--q)}
+  html.cv-fc .is-ey .fc-ix__b::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--ink);opacity:0;transform:scale(.5);transition:opacity .2s var(--q),transform .2s var(--q)}
+  html.cv-fc .is-ey .fc-ix__t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.cv-fc .is-ey .fc-ix__b:hover,html.cv-fc .is-ey .fc-ix__b.is-on{color:var(--ink)}
+  html.cv-fc .is-ey .fc-ix__b.is-on::before{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){html.cv-fc .is-ey .fc-ix__b,html.cv-fc .is-ey .fc-ix__b::before{transition:none}}

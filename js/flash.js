@@ -22,6 +22,12 @@
       '<span class="lbl fc__keys">' + (touch ? 'swipe for the next one' : 'click or use ← →') + '</span>' +
     '</div>';
   ol.after(wrap); document.documentElement.classList.add('cv-fc');
+  /* index of all 12 beside the card (desktop); a click jumps to that value */
+  var ix = document.createElement('ol'); ix.className = 'fc-ix'; ix.setAttribute('aria-label', 'All values');
+  ix.innerHTML = items.map(function (x, j) {
+    return '<li><button type="button" class="fc-ix__b" data-ix="' + j + '"><span class="lbl fc-ix__n">' + x.n + '</span><span class="fc-ix__t">' + x.t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></button></li>';
+  }).join('');
+  wrap.after(ix);
   var card = wrap.querySelector('.fc__card'), stage = wrap.querySelector('.fc__stage');
   var order = items.map(function (x, j) { return j; });
   function fill() {
@@ -30,6 +36,7 @@
     card.querySelector('.fc__t').textContent = it.t;
     wrap.querySelector('.fc__count').textContent = (i + 1) + ' / ' + N;
     wrap.querySelector('.fc__fill').style.transform = 'scaleX(' + (i + 1) / N + ')';
+    [].forEach.call(ix.querySelectorAll('.fc-ix__b'), function (b) { var on = +b.getAttribute('data-ix') === order[i]; b.classList.toggle('is-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
   }
   function go(d) {
     if (busy) return; var j = i + d; if (j < 0 || j >= N) { stage.classList.remove('fc--nudge'); void stage.offsetWidth; stage.classList.add('fc--nudge'); return; }
@@ -54,6 +61,7 @@
   card.addEventListener('click', function () { if (swiped) { swiped = false; return; } go(i < N - 1 ? 1 : -(N - 1)); });
   wrap.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(+b.getAttribute('data-go')); });
   wrap.querySelector('.fc__shuf').addEventListener('click', shuffle);
+  ix.addEventListener('click', function (e) { var b = e.target.closest('[data-ix]'); if (!b) return; var j = order.indexOf(+b.getAttribute('data-ix')); if (j !== i) go(j - i); });
   addEventListener('keydown', function (e) {
     if (e.altKey || e.metaKey || e.ctrlKey || /input|textarea|select/i.test(e.target.tagName || '')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
