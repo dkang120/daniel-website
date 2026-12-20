@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — Footer marker fix
+- On a page with its own footer link (like spec work), only that link gets the square, not "work" too.
+
 ## 2026-12-20 — Removed unused files
 - Deleted 47 files nothing on the site loads: old tile art (bg-*, poster-*, feed-jc-*, tpl-jc-*, old thumbs, hero-3), fn2.png, og-v3.jpg, js/cursor.js, js/made.js, css/made.css and two unused Fieldnote loops. All are still in git history.
 

@@ -17,14 +17,16 @@
   for (var i = 1; i <= 8; i++) if (keep.indexOf(String(i)) < 0) h.classList.remove('r' + i);
 })();
 
-/* Footer: mark the page you're on (Eileen-style square) */
+/* Footer: mark the page you're on (Eileen-style square). A page with its own footer link
+   (e.g. /work/spec/) marks only that link; other /work/* pages mark "work". */
 (function () {
   var path = location.pathname.replace(/index\.html$/, '');
+  var own = [], work = [];
   [].forEach.call(document.querySelectorAll('.ft__list a[href]'), function (a) {
     if (/^(mailto:|https?:\/\/(?!hidanielkang))/.test(a.getAttribute('href')) || a.target === '_blank') return;
     var p = a.pathname.replace(/index\.html$/, '');
-    var here = p === path || (p === '/' && a.hash === '#work' && /^\/work\//.test(path)) || (p !== '/' && path.indexOf(p) === 0 && p.length > 1);
-    if (p === '/' && path !== '/' && !/^\/work\//.test(path)) here = false;
-    if (here) { a.classList.add('is-here'); a.setAttribute('aria-current', 'page'); }
+    if (p === '/') { if (a.hash === '#work' && (path === '/' || /^\/work\//.test(path))) work.push(a); }
+    else if (p.length > 1 && path.indexOf(p) === 0) own.push(a);
   });
+  (own.length ? own : work).forEach(function (a) { a.classList.add('is-here'); a.setAttribute('aria-current', 'page'); });
 })();
