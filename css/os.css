@@ -27,7 +27,7 @@ html.os .ft__base{margin-top:12px!important;padding-top:10px!important}
   html.os.cv-fc .is-ey .fc__ctl{margin-top:clamp(14px,2vh,22px)}
 
   /* ---------- About: text | photo + kind words | experience + skills ---------- */
-  html.os .ey-about{--fs:clamp(13px,1.62vh,15px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.78fr) minmax(0,1.42fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,3vw,56px);row-gap:clamp(18px,2.6vh,28px);align-content:center;width:100%;max-width:1498px;padding:clamp(14px,2.6vh,36px) 20px clamp(20px,3.4vh,44px)}
+  html.os body.is-ey>main.ey-about{--fs:clamp(13px,1.62vh,15px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.78fr) minmax(0,1.42fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,3vw,56px);row-gap:clamp(18px,2.6vh,28px);align-content:center;width:100%;max-width:1498px;padding:clamp(14px,2.6vh,36px) 20px clamp(20px,3.4vh,44px)}
   html.os .ey-about .ab{display:contents}
   html.os .ey-about .ab__text{grid-column:1;grid-row:1/4;align-self:center}
   html.os .is-ey .ey-about .ab__h{font-size:clamp(28px,3.6vh,36px)}
