@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 · More work: Bloom and AI tiles
+- Bloom tile now shows slide 11 of the spec deck (the TikTok slideshow with five drink cards), zoomed out so nothing is cut off, on light grey like ModelLab.
+- AI Video Research tile zoomed out about 4% so the whole table fits, with the extra space matching its dark background.
+
 ## 2026-12-19 — Short tab titles
 - Tab titles shortened (Daniel's pick): home is "Daniel Kang"; pages read "Values — Daniel Kang", "About — Daniel Kang", "JC in Me — Daniel Kang" and so on, with an em dash. Video research page is "Video Research — Daniel Kang". Share-preview titles (og:title) unchanged.
 
