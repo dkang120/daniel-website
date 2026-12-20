@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — Removed unused files
+- Deleted 47 files nothing on the site loads: old tile art (bg-*, poster-*, feed-jc-*, tpl-jc-*, old thumbs, hero-3), fn2.png, og-v3.jpg, js/cursor.js, js/made.js, css/made.css and two unused Fieldnote loops. All are still in git history.
+
 ## 2026-12-20 — One stylesheet for every page
 - Every page now loads a single minified `css/site.css` instead of 5 to 7 separate CSS files (home: 49 KB → 34 KB gzipped, one request).
 - `css/site.css` is built from the source files (style, mobile, desktop, ey, premium, rec, os) by `tools/build_css.py`, which `tools/bust.py` runs first. Edit the source CSS files, never site.css, then run `python3 tools/bust.py`.
