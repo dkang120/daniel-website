@@ -1,5 +1,5 @@
 /* Home intro: a contact sheet (2026-12-19). Nine photos fill a 3×3 sheet, the rest fade, the last one (Uji) moves to the
-   centre and opens into the hero photo. About 2.9s, once per session, only on a fresh landing (the head snippet adds
+   centre and opens into the hero photo. About 1.6s (was 2.9s), once per session, only on a fresh landing (the head snippet adds
    html.dk-intro; ?intro=1 forces it), skippable, off for reduced motion, bails out on slow connections. */
 (function () {
   var root = document.documentElement;
@@ -17,8 +17,9 @@
     ['river', 'han river'],
     ['uji', 'uji']
   ];
-  var n = DAY.length, BEAT = 90, FILL = 380, FULL = (n - 1) * BEAT + FILL, // 1100: sheet is full
-      FADE0 = FULL + 220, FADE = 300, MOVE0 = FADE0 + 120, MOVE = 520, STOP = MOVE0 + MOVE + 60, OPEN = 720;
+  /* 2026-12-20: about half the old length (sheet full at 580ms, site showing by ~1.6s) */
+  var n = DAY.length, BEAT = 40, FILL = 260, FULL = (n - 1) * BEAT + FILL, // 580: sheet is full
+      FADE0 = FULL + 60, FADE = 200, MOVE0 = FADE0 + 40, MOVE = 340, STOP = MOVE0 + MOVE + 30, OPEN = 480;
 
   var box = document.createElement('div');
   box.className = 'dki'; box.setAttribute('aria-hidden', 'true');
@@ -36,7 +37,7 @@
   var regions = [].slice.call(document.querySelectorAll('header, main, footer, .skip-link'));
   regions.forEach(function (r) { r.inert = true; });
 
-  var ended = false, raf = 0, t0 = 0, shown = -1;
+  var ended = false, raf = 0, t0 = 0;
   function cl(x) { return Math.min(1, Math.max(0, x)); }
   function eo(x) { x = cl(x); return 1 - Math.pow(1 - x, 3); }
   function eio(x) { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -63,8 +64,8 @@
       box.appendChild(full);
       full.animate([px(a, '50% 62%', '0px'), px(b, getComputedStyle(hero).objectPosition, '12px')], { duration: OPEN, easing: ease, fill: 'forwards' });
       sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OPEN * .3, fill: 'forwards' });
-      box.animate([{ backgroundColor: 'rgba(255,255,255,1)' }, { backgroundColor: 'rgba(255,255,255,0)' }], { duration: 420, delay: OPEN * .58, fill: 'both' });
-      setTimeout(function () { full.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = cleanup; }, OPEN + 320);
+      box.animate([{ backgroundColor: 'rgba(255,255,255,1)' }, { backgroundColor: 'rgba(255,255,255,0)' }], { duration: 300, delay: OPEN * .5, fill: 'both' });
+      setTimeout(function () { full.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).onfinish = cleanup; }, OPEN + 120);
     };
     (full.decode ? full.decode().catch(function () {}) : Promise.resolve()).then(go);
   }
@@ -73,8 +74,6 @@
     if (ended) return;
     if (!t0) t0 = now;
     var t = now - t0, f = eo((t - FADE0) / FADE), g = eio((t - MOVE0) / MOVE);
-    var k = Math.min(n - 1, Math.max(0, Math.floor(t / BEAT)));
-    if (k !== shown) { shown = k; place.textContent = DAY[k][1]; }
     for (var i = 0; i < n; i++) {
       var p = eo((t - i * BEAT) / FILL), c = cells[i];
       if (i < n - 1) {
