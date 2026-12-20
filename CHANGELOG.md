@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — Landing photo: light centred on Daniel
+- The soft light now centres on Daniel; his friend dims slightly and the sky and edges a little more. Still no blur, landing photo only.
+
 ## 2026-12-20 — Footer marker fix
 - On a page with its own footer link (like spec work), only that link gets the square, not "work" too.
 
