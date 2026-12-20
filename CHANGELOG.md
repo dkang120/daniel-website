@@ -2,7 +2,7 @@
 
 ## 2026-12-19 · Hero: #1 sales leads the results; Fitness 19 logo sits higher
 
-- Home hero results: the Fitness 19 line moves from third to first and reads "#1 in club membership sales in December" (was "188% of sales target"). It doesn't count up like the other two.
+- Home hero results: the Fitness 19 line moves from third to first and reads "#1 in club membership sales" (was "188% of sales target"). It doesn't count up like the other two.
 - More work: the Fitness 19 tile image drops the "#1 in club membership sales" line, and the logo sits 80px higher, just above center. The hover label is unchanged.
 
 ## 2026-12-19 — Tab icon: new file names so browsers drop the old matcha icon
