@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 · Audit fixes 2: lighter photos and videos
+- Hero 900px photos re-cut from the larger originals: 698 KB → 591 KB for the set, same look.
+- More-work tiles (ModelLab, Fitness 19, Bloom, AI Video Research) get 800px and 1100px versions, so phones and the 3-across grid load 12–52 KB files instead of 45–76 KB.
+- JC and TMU tile videos re-cut at 30 fps: 1.9 MB → 1.0 MB, same frame quality (?v bumped in js/rec.js).
+
 ## 2026-12-20 · Audit fixes 1: work links, lighter tiles, hero size
 - "my Fitness 19 club", the #1 stat, About's "fitness 19" and the old /work/fitness-19, /work/modellab, /work/still-water-camps links now land on the visible tiles (their ids moved onto the more-work grid).
 - Removed the hidden old work rows and "more work" dropdown (and js/more.js).
