@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 · Values page: centered, index-card size
+- Flash card is index-card shaped (5:3, 640px wide) and the heading and card sit in one centered column on desktop.
+- Space under the header matches the space above the footer on desktop and phone.
+
 ## 2026-12-20 · More work: Bloom and AI tiles
 - Bloom tile now shows slide 11 of the spec deck (the TikTok slideshow with five drink cards), zoomed out so nothing is cut off, on light grey like ModelLab.
 - AI Video Research tile zoomed out about 4% so the whole table fits, with the extra space matching its dark background.
