@@ -205,6 +205,27 @@
 
   loadSlide(slides[START], 'high');
 
+  /* Focus pull: on the landing photo only, everyone but Daniel softly blurs once the photo has landed.
+     A hand-traced, pre-blurred copy of that photo (data-focus) fades in over it. Off for reduced motion. */
+  (function () {
+    var slide = slides[START], img = slide.querySelector('img.hero__img');
+    if (!img || !img.dataset.focus || reduce.matches) return;
+    var f = new Image();
+    f.className = 'hero__focus'; f.alt = ''; f.setAttribute('aria-hidden', 'true'); f.decoding = 'async';
+    f.sizes = img.sizes || '100vw'; f.setAttribute('style', img.getAttribute('style') || '');
+    f.srcset = img.dataset.focus;
+    img.insertAdjacentElement('afterend', f);
+    var doc = document.documentElement;
+    function introDone() { return !doc.classList.contains('dk-intro') && !document.querySelector('.dki'); }
+    function whenIntroDone(cb) {
+      if (introDone()) return cb();
+      var mo = new MutationObserver(function () { if (introDone()) { mo.disconnect(); cb(); } });
+      mo.observe(doc, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+    }
+    Promise.all([img, f].map(function (im) { return (im.decode ? im.decode() : Promise.resolve()).catch(function () {}); }))
+      .then(function () { whenIntroDone(function () { setTimeout(function () { slide.classList.add('is-focus'); }, 700); }); });
+  })();
+
 
 
   async function go(dir) {

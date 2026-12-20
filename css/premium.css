@@ -273,3 +273,9 @@ a.is-copied{animation:cpIn .3s cubic-bezier(.22,1,.36,1)}
 .is-ey .ey-bio a,.is-ey .pv-quote__by a{text-decoration:none;padding-bottom:1px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat,linear-gradient(#c9c9cc,#c9c9cc) 0 100%/100% 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
 .is-ey .ey-bio a:hover,.is-ey .ey-bio a:focus-visible,.is-ey .pv-quote__by a:hover,.is-ey .pv-quote__by a:focus-visible{background-size:100% 1px,100% 1px}
 @media (prefers-reduced-motion:reduce){.arr,.is-ey .ey-bio a,.is-ey .pv-quote__by a{transition:none}a.is-copied{animation:none}}
+
+/* Hero focus pull (landing photo only): pre-blurred copy with Daniel cut out fades in over the photo */
+.hero__focus{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pd);pointer-events:none;opacity:0;transition:opacity 1.6s cubic-bezier(.22,.61,.36,1)}
+@media (max-width:1007px){.hero__focus{object-position:var(--pm)}}
+.hero__slide.is-focus .hero__focus{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero__focus{display:none}}
