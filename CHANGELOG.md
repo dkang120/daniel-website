@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 · About: first screen is the description with the photo
+
+- About page on laptops: the description and the photo fill the first screen (1440×900 and 1280×800 checked); experience, skills and kind words follow below as before. Phone unchanged. Rules in css/os.css under html.ab1.
+
 ## 2026-12-19 · Values fits one screen
 
 - Values page: header, heading, card, controls and footer fit one screen with no scrolling. The card sizes to the window height (1440×900 and 1280×800 checked) and on phone. The footer on this page is slimmer, with each column on one line on desktop. New file css/os.css, loaded only on pages with class "os" on <html>.
