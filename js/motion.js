@@ -39,6 +39,7 @@
     function onScroll() {
       ticking = false;
       var y = window.scrollY, dy = y - lastY; lastY = y;
+      header.classList.toggle('header--solid', y > 120); // soft white bar once off the top, so nav text never sits on page text
       if (!armed || y < 160 || body.classList.contains('no-scroll') || header.contains(document.activeElement)) { down = 0; set(false); return; }
       if (dy > 0) { down += dy; if (down > 40) set(true); }
       else if (dy < -4) { down = 0; set(false); }

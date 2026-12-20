@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 · Audit fixes 3: shorter intro, header bar, bowl mark, results on rows
+- Intro contact sheet now runs ~1.2s plus a 0.5s opening (was ~2.9s) and waits at most 0.9s for its photos (was 2s), so there is no long blank frame.
+- Desktop header gets a soft white bar once you scroll past 120px, so its text no longer sits on top of page text (blend look stays at the top).
+- Bowl mark before "daniel kang" in the header on every page.
+- Work rows end with the result instead of a category: 155K+ organic views, 1,000+ members, 6-channel launch plan; Fitness 19 "#1 in club sales", AI Video Research "166 videos analyzed", Still Water "$20K pitch".
+
 ## 2026-12-20 · Audit fixes 2: lighter photos and videos
 - Hero 900px photos re-cut from the larger originals: 698 KB → 591 KB for the set, same look.
 - More-work tiles (ModelLab, Fitness 19, Bloom, AI Video Research) get 800px and 1100px versions, so phones and the 3-across grid load 12–52 KB files instead of 45–76 KB.

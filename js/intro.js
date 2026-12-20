@@ -1,5 +1,5 @@
 /* Home intro: a contact sheet (2026-12-19). Nine photos fill a 3×3 sheet, the rest fade, the last one (Uji) moves to the
-   centre and opens into the hero photo. About 2.9s, once per session, only on a fresh landing (the head snippet adds
+   centre and opens into the hero photo. About 1.2s plus a 0.5s opening (was 2.9s), once per session, only on a fresh landing (the head snippet adds
    html.dk-intro; ?intro=1 forces it), skippable, off for reduced motion, bails out on slow connections. */
 (function () {
   var root = document.documentElement;
@@ -17,8 +17,8 @@
     ['river', 'han river'],
     ['uji', 'uji']
   ];
-  var n = DAY.length, BEAT = 90, FILL = 380, FULL = (n - 1) * BEAT + FILL, // 1100: sheet is full
-      FADE0 = FULL + 220, FADE = 300, MOVE0 = FADE0 + 120, MOVE = 520, STOP = MOVE0 + MOVE + 60, OPEN = 720;
+  var n = DAY.length, BEAT = 45, FILL = 260, FULL = (n - 1) * BEAT + FILL, // 620: sheet is full
+      FADE0 = FULL + 100, FADE = 220, MOVE0 = FADE0 + 60, MOVE = 360, STOP = MOVE0 + MOVE + 40, OPEN = 480; // STOP 1180
 
   var box = document.createElement('div');
   box.className = 'dki'; box.setAttribute('aria-hidden', 'true');
@@ -64,7 +64,7 @@
       full.animate([px(a, '50% 62%', '0px'), px(b, getComputedStyle(hero).objectPosition, '12px')], { duration: OPEN, easing: ease, fill: 'forwards' });
       sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OPEN * .3, fill: 'forwards' });
       box.animate([{ backgroundColor: 'rgba(255,255,255,1)' }, { backgroundColor: 'rgba(255,255,255,0)' }], { duration: 420, delay: OPEN * .58, fill: 'both' });
-      setTimeout(function () { full.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = cleanup; }, OPEN + 320);
+      setTimeout(function () { full.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).onfinish = cleanup; }, OPEN + 160);
     };
     (full.decode ? full.decode().catch(function () {}) : Promise.resolve()).then(go);
   }
@@ -101,8 +101,8 @@
   skip.addEventListener('click', skipIt);
   document.addEventListener('keydown', onKey);
 
-  // wait for the photos (max 2s); on a slow connection go straight to the site
-  var slow = setTimeout(function () { end(true); }, 2000);
+  // wait for the photos (max 0.9s); on a slow connection go straight to the site
+  var slow = setTimeout(function () { end(true); }, 900);
   Promise.all(cells.map(function (c) { return c.firstChild.decode(); })).then(function () {
     clearTimeout(slow);
     if (ended) return;

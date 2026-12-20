@@ -273,3 +273,11 @@ a.is-copied{animation:cpIn .3s cubic-bezier(.22,1,.36,1)}
 .is-ey .ey-bio a,.is-ey .pv-quote__by a{text-decoration:none;padding-bottom:1px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat,linear-gradient(#c9c9cc,#c9c9cc) 0 100%/100% 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
 .is-ey .ey-bio a:hover,.is-ey .ey-bio a:focus-visible,.is-ey .pv-quote__by a:hover,.is-ey .pv-quote__by a:focus-visible{background-size:100% 1px,100% 1px}
 @media (prefers-reduced-motion:reduce){.arr,.is-ey .ey-bio a,.is-ey .pv-quote__by a{transition:none}a.is-copied{animation:none}}
+
+/* Audit fix (2026-12-20): once the page is scrolled, the desktop header gets a soft white bar so its text never overlaps page text */
+@media (min-width:1008px){
+  html.pv2 .is-ey .header.hd{transition:transform .5s cubic-bezier(.22,1,.36,1),background-color .3s ease!important}
+  html.pv2 .is-ey .header.hd.header--solid{background:rgba(255,255,255,.92)!important;mix-blend-mode:normal!important;-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+  html.pv2 .is-ey .header.hd.header--solid .hd__logo,html.pv2 .is-ey .header.hd.header--solid .hd__nav a,html.pv2 .is-ey .header.hd.header--solid .hd__nav sup,html.pv2 .is-ey .header.hd.header--solid .hd__tag{color:var(--ink)!important}
+}
+.hd__mark{display:inline-block;width:.95em;height:.95em;margin-right:.32em;vertical-align:-.12em;overflow:visible}
