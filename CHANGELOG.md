@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-19 — Tab icon: new file names so browsers drop the old matcha icon
+- Browsers keep favicons in their own cache, which a hard refresh does not clear, so the bowl icon now lives at new paths: images/bowl-icon.svg, bowl-icon-64.png, bowl-touch-180.png (?v=5). Added root /favicon.ico (16/32/48 bowl) and /apple-touch-icon.png, which browsers request on their own. Old favicon files left in place (already the bowl).
+
 ## 2026-12-20 · Motion audit
 - Removed: flip-board photo caption, hover doodles, "good afternoon" greeting, matcha cursor bowl, away-tab title, hidden JC/TMU tile timers.
 - Photo caption is plain and sits at the photo's right edge, under the arrows box.
