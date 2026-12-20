@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 · More work: Fitness 19 tile
+- Fitness 19 tile is now the club photo with the white Fitness 19 logo and the "#1 in club membership sales · Dec 2026" line, with the sign on the glass removed.
+
 ## 2026-12-20 · Values order
 - "live boldly" moved from card 01 to card 12; the rest move up one.
 
