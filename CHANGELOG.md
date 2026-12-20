@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — Essay voice rewrite; Greg LaVecchia essay
+- Views and tour essays rewritten in a plainer, more professional voice; same facts and numbers. Views drops its headers; tour headers now name topics.
+- New essay /writing/how-greg-lavecchia-sold-bloom/ (Dec 2, 2026) replaces the Bloom spec essay; sources listed at the end. Old URL redirects to it.
+- Essays list, sitemap, tour next-link and spec page link updated.
+
 ## 2026-12-20 — Sales copy, essay dates, nav order
 - Sales essay adds "the tour is discovery" and "closing is part of the service"; Fitness 19 How I sell, its intro and the About line match.
 - Essay dates: Nov 12, Dec 2, Dec 18, 2026 (newest first).
