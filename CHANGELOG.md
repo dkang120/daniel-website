@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 · Values fits one screen
+
+- Values page: header, heading, card, controls and footer fit one screen with no scrolling. The card sizes to the window height (1440×900 and 1280×800 checked) and on phone. The footer on this page is slimmer, with each column on one line on desktop. New file css/os.css, loaded only on pages with class "os" on <html>.
+
 ## 2026-12-19 · Hero: #1 sales leads the results; Fitness 19 logo sits higher
 
 - Home hero results: the Fitness 19 line moves from third to first and reads "#1 in club membership sales" (was "188% of sales target"). It doesn't count up like the other two.
