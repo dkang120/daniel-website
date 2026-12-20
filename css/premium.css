@@ -207,3 +207,21 @@ html.cv-fc .is-ey .fc__keys{justify-self:end;color:var(--muted);text-transform:u
   html.cv-fc .is-ey .fc__keys{display:none}
 }
 @media (prefers-reduced-motion:reduce){html.cv-fc .is-ey .fc__card,html.cv-fc .is-ey .fc__stage{transition:none}}
+/* Values: flash-card size (2026-12-20). Card is index-card shaped (5:3) and the heading sits right under the header. */
+html.cv-f .is-ey .ey-cv .pg-head{padding-top:36px}
+html.cv-fc .is-ey .fc{max-width:640px;margin-top:32px}
+html.cv-fc .is-ey .fc__card{height:auto;aspect-ratio:5/3}
+html.cv-fc .is-ey .fc__face{padding:28px 44px}
+html.cv-fc .is-ey .fc__n{top:22px;left:26px}
+html.cv-fc .is-ey .fc__t{max-width:17em;font-size:30px;line-height:1.16;letter-spacing:-.8px}
+html.cv-fc .is-ey .fc__arrow{width:46px;height:46px}
+html.cv-fc .is-ey .fc__nav{gap:20px}
+@media (max-width:1007px){
+  html.cv-f .is-ey .ey-cv .pg-head{padding-top:24px}
+  html.cv-fc .is-ey .fc{max-width:none;margin-top:24px}
+  html.cv-fc .is-ey .fc__card{height:auto;aspect-ratio:5/3}
+  html.cv-fc .is-ey .fc__face{padding:20px 22px}
+  html.cv-fc .is-ey .fc__n{top:16px;left:18px}
+  html.cv-fc .is-ey .fc__t{font-size:20px;letter-spacing:-.4px}
+}
+
