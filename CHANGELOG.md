@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — Landing photo: soft light on Daniel
+- After the intro, the Uji landing photo's background slowly dims and loses a little color while Daniel stays bright (no blur). Landing photo only; off for reduced motion.
+
 ## 2026-12-20 · Audit fixes 4: new pages, case polish, footer, share images
 - New pages: /writing/ with three notes (Bloom's creator engine, what 166 videos taught about comments, the tour is the pitch), /work/fitness-19/ (case page, replaces the redirect), /work/spec/ (Bloom spec with slides), and a site-styled 404.html.
 - "writing" added to the header, menu and footer on every page. Work count [08] → [09].

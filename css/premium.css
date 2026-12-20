@@ -337,3 +337,10 @@ html.pv7 .is-case .cz__res dd{display:block;margin:0!important;font-size:14px!im
 .nf__p{margin:20px 0 0;font-size:17px;line-height:24px;color:var(--muted)}
 .nf__links{display:flex;gap:24px;margin:28px 0 0}.nf__links a{color:var(--ink)}
 @media (max-width:1007px){.wr,.post,.nf{padding:96px 0 72px}.wr__h{font-size:36px;letter-spacing:-1px}.post__h{font-size:32px;letter-spacing:-1px}.wr__a{grid-template-columns:1fr}.wr__d{grid-column:1;grid-row:auto}}
+
+
+/* Hero focus pull (landing photo only): a copy with the background slightly dimmed, Daniel cut out, fades in over the photo */
+.hero__focus{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pd);pointer-events:none;opacity:0;transition:opacity 2.2s cubic-bezier(.33,0,.2,1)}
+@media (max-width:1007px){.hero__focus{object-position:var(--pm)}}
+.hero__slide.is-focus .hero__focus{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero__focus{display:none}}
