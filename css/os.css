@@ -26,7 +26,8 @@ html.os .ft__base{margin-top:12px!important;padding-top:10px!important}
   html.os .ft__id .ft__brand{font-size:22px!important}
   html.os .ft__h{margin:0 0 6px!important}
   html.os .is-ey.is-inner .ey-cv .pg-head{padding-top:16px!important}
-  html.os .is-ey .ey-cv{padding-bottom:20px}
+  html.os .is-ey .ey-cv{padding-bottom:16px}
+  html.os.cv-fc .is-ey .fc{margin-bottom:0!important}
 }
 
 @media (min-width:1008px) and (min-height:640px){
