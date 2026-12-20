@@ -20,9 +20,9 @@ html.os .ft__base{margin-top:12px!important;padding-top:10px!important}
   html.os .ft__grid{column-gap:clamp(40px,4.4vw,72px)!important}
 
   /* ---------- Values: card sized from the window height so the whole page fits ---------- */
-  html.os .is-ey .ey-cv{padding-top:clamp(12px,2.4vh,32px);padding-bottom:clamp(16px,3vh,40px)}
+  html.os .is-ey .ey-cv{padding-top:clamp(6px,1.4vh,32px);padding-bottom:clamp(10px,2vh,40px)}
   html.os .is-ey .ey-cv .pg-head{padding-top:0!important}
-  html.os.cv-fc .is-ey .fc{max-width:min(640px,calc((100svh - 450px)*5/3))!important;margin:clamp(16px,2.6vh,32px) auto 0!important}
+  html.os.cv-fc .is-ey .fc{max-width:min(640px,calc((100svh - 440px)*5/3))!important;margin:clamp(16px,2.6vh,32px) auto 0!important}
   html.os.cv-fc .is-ey .fc__bar{margin-top:clamp(16px,2.6vh,28px)}
   html.os.cv-fc .is-ey .fc__ctl{margin-top:clamp(14px,2vh,22px)}
 
