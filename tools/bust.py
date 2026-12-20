@@ -1,10 +1,14 @@
 """Cache-bust CSS/JS: set every ?v= to a hash of that file's contents.
 
-Run after any CSS/JS edit:  python3 tools/bust.py
+Run after any CSS/JS edit:  python3 tools/bust.py  (also rebuilds css/site.css from the source stylesheets)
 A changed file always gets a new URL; an unchanged file keeps its URL,
 so browsers never mix an old stylesheet with a new page (or the reverse).
 """
-import hashlib, pathlib, re
+import hashlib, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_css
+build_css.build()  # rebuild css/site.css from the source stylesheets before hashing
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REF = re.compile(r'((?:css|js)/([\w-]+\.(?:css|js)))\?v=[\w]+')

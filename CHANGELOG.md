@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — One stylesheet for every page
+- Every page now loads a single minified `css/site.css` instead of 5 to 7 separate CSS files (home: 49 KB → 34 KB gzipped, one request).
+- `css/site.css` is built from the source files (style, mobile, desktop, ey, premium, rec, os) by `tools/build_css.py`, which `tools/bust.py` runs first. Edit the source CSS files, never site.css, then run `python3 tools/bust.py`.
+
 ## 2026-12-20 — Landing photo: soft light on Daniel
 - After the intro, the Uji landing photo's background slowly dims and loses a little color while Daniel stays bright (no blur). Landing photo only; off for reduced motion.
 
