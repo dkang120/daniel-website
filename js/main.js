@@ -235,7 +235,23 @@
     ctl.innerHTML = '<button type="button" class="gctl__b" aria-label="Previous photo">←</button><span class="gctl__n" role="status" aria-atomic="true"></span><button type="button" class="gctl__b" aria-label="Next photo">→</button>';
     hero.appendChild(ctl);
     var cn = ctl.querySelector('.gctl__n');
-    function cnt() { var i = slides.findIndex(function (s) { return s.getAttribute('aria-hidden') === 'false'; }); cn.textContent = (i + 1) + ' / ' + slides.length; }
+    /* 2026-12-20: the number rolls up to the next one (down when going back), like the letter-roll links */
+    cn.innerHTML = '<span class="gctl__d"></span> / ' + slides.length;
+    var dg = cn.firstChild, shown = -1;
+    function cnt() {
+      var i = slides.findIndex(function (s) { return s.getAttribute('aria-hidden') === 'false'; });
+      if (i === shown) return;
+      var prev = shown; shown = i;
+      cn.setAttribute('aria-label', (i + 1) + ' of ' + slides.length);
+      var nw = document.createElement('i'); nw.textContent = i + 1;
+      var old = dg.firstChild;
+      if (!old || reduce.matches || !nw.animate) { dg.textContent = ''; dg.appendChild(nw); return; }
+      var dir = (i === (prev + 1) % slides.length) ? 1 : -1;
+      dg.appendChild(nw);
+      var o = { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' };
+      old.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (-100 * dir) + '%)' }], o).onfinish = function () { old.remove(); };
+      nw.animate([{ transform: 'translateY(' + (100 * dir) + '%)' }, { transform: 'translateY(0)' }], o);
+    }
     cnt();
     ctl.addEventListener('click', function (e) { e.stopPropagation(); });
     ctl.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
@@ -313,6 +329,15 @@
   }
 })();
 
+/* 2026-12-20: arrows in plain links (closing row, back to top) sit in their own span so they can nudge on hover */
+[].forEach.call(document.querySelectorAll('.pv-close__a a, .ft__top'), function (a) {
+  if (a.children.length) return;
+  var m = a.textContent.match(/^(.*?)\s*([↗→↑])\s*$/); if (!m) return;
+  a.textContent = m[1] + ' ';
+  var s = document.createElement('span'); s.className = 'arr arr--' + ({'↗':'ne','→':'e','↑':'n'})[m[2]]; s.textContent = m[2]; s.setAttribute('aria-hidden', 'true');
+  a.appendChild(s);
+});
+
 /* iOS Safari only applies :active (the tile tap feedback) when a touch listener exists */
 document.addEventListener('touchstart', function () {}, { passive: true });
 
@@ -324,12 +349,18 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast); }
     toast.textContent = msg; toast.classList.add('on'); clearTimeout(tm); tm = setTimeout(function () { toast.classList.remove('on'); }, 1800);
   }
+  /* 2026-12-20: the link itself says "copied ✓" for 2s, right where you clicked */
+  function copied(a) {
+    if (a._copyT) { clearTimeout(a._copyT); } else { a._copyHTML = a.innerHTML; a.style.minWidth = a.getBoundingClientRect().width + 'px'; }
+    a.textContent = 'copied ✓'; a.classList.add('is-copied');
+    a._copyT = setTimeout(function () { a.innerHTML = a._copyHTML; a.classList.remove('is-copied'); a.style.minWidth = ''; a._copyT = 0; }, 2000);
+  }
   window.__dkToast = show;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (!a || a.closest('.rsm')) return;
     var addr = a.getAttribute('href').slice(7).split('?')[0];
     e.preventDefault();
-    navigator.clipboard.writeText(addr).then(function () { show('Email copied ✓  ' + addr); }, function () { location.href = a.href; });
+    navigator.clipboard.writeText(addr).then(function () { copied(a); }, function () { location.href = a.href; });
   });
 })();
 

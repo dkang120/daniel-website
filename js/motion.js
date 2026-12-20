@@ -19,7 +19,7 @@
       var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
       var roll = document.createElement('span'); roll.className = 'roll'; roll.setAttribute('aria-hidden', 'true');
       Array.from(text).forEach(function (ch, i) {
-        var c = document.createElement('span'); c.className = 'roll-c'; c.style.setProperty('--i', i);
+        var c = document.createElement('span'); c.className = 'roll-c' + (/[↗→↑]/.test(ch) ? ' arr arr--' + ({'↗':'ne','→':'e','↑':'n'})[ch] : ''); c.style.setProperty('--i', i);
         var inner = document.createElement('span'); inner.className = 'roll-i';
         var face = ch === ' ' ? ' ' : ch;
         inner.innerHTML = '<span class="roll-f"></span><span class="roll-f"></span>';
@@ -102,7 +102,7 @@
 
   /* 5. Blocks below the first screen fade up once as they arrive (itseileenyang.com's reveal: 20px, .9s, at 88% of the
      screen, 80ms apart within a batch). Case pages have their own version in reveal.js. */
-  var rise = [].slice.call(document.querySelectorAll('.proj, .rr, .ey-work .sec-h, .ab__sec, .bt, .cv > li, .cz__sec, .cz__steps > li'));
+  var rise = [].slice.call(document.querySelectorAll('.proj, .rr, .ey-work .sec-h, .ab__sec, .bt, .cv > li, .cz__sec, .cz__steps > li, .pvg, .pv-quote, .pv-close'));
   if (rise.length && !reduce && 'IntersectionObserver' in window) {
     var pio = new IntersectionObserver(function (es) {
       var n = 0;

@@ -213,3 +213,30 @@ html.cv-fc .is-ey .fc__keys{justify-self:end;color:var(--muted);text-transform:u
   .is-ey a.proj__a .proj__tile,.is-ey div[data-tip].proj__a .proj__tile,a.pvg .pvg__m{transition:transform .28s cubic-bezier(.22,1,.36,1)}
   .is-ey a.proj__a:active .proj__tile,.is-ey div[data-tip].proj__a:active .proj__tile,a.pvg:active .pvg__m{transform:scale(.98);transition-duration:.12s}
 }
+
+/* ===== Small motion pass (2026-12-20) ===== */
+/* hero caption sits at the photo's right edge, lined up with the arrows box above it */
+.is-ey .hero .hero__caption{right:16px;bottom:16px}
+@media (max-width:1007px){.is-ey .hero .hero__caption{right:10px;bottom:12px}}
+/* photo counter: the number rolls */
+.gctl__d{position:relative;display:inline-block;height:1.25em;line-height:1.25em;overflow:hidden;vertical-align:bottom;min-width:.7em;text-align:center}
+.gctl__d i{display:block;font-style:normal}
+.gctl__d i+i{position:absolute;left:0;right:0;top:0}
+/* arrows nudge toward where they point */
+.arr{display:inline-block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+a:hover .arr--ne,a:focus-visible .arr--ne{transform:translate(2px,-2px)}
+a:hover .arr--e,a:focus-visible .arr--e{transform:translateX(3px)}
+a:hover .arr--n,a:focus-visible .arr--n{transform:translateY(-2px)}
+@media (hover:hover){
+  /* "VIEW PROJECT →": the arrow is its own piece so it can slide on after the label arrives */
+  html.pv4.pv5 .is-ey a.proj__a .proj__cap::after{content:"VIEW PROJECT";right:1.5em}
+  html.pv4 .is-ey a.proj__a .proj__cap::before{content:"→";position:absolute;right:0;top:50%;font-family:var(--mono);font-size:12px;color:var(--ink);opacity:0;transform:translate(-4px,-50%);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1) .05s;pointer-events:none}
+  html.pv4 .is-ey a.proj__a:hover .proj__cap::before{opacity:1;transform:translate(0,-50%)}
+}
+/* "copied ✓" fades in where you clicked */
+a.is-copied{animation:cpIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes cpIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* link underlines draw in from the left over the grey line */
+.is-ey .ey-bio a,.is-ey .pv-quote__by a{text-decoration:none;padding-bottom:1px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat,linear-gradient(#c9c9cc,#c9c9cc) 0 100%/100% 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
+.is-ey .ey-bio a:hover,.is-ey .ey-bio a:focus-visible,.is-ey .pv-quote__by a:hover,.is-ey .pv-quote__by a:focus-visible{background-size:100% 1px,100% 1px}
+@media (prefers-reduced-motion:reduce){.arr,.is-ey .ey-bio a,.is-ey .pv-quote__by a{transition:none}a.is-copied{animation:none}}
