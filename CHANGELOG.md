@@ -2,7 +2,7 @@
 
 ## 2026-12-20 — Essay voice rewrite; Greg LaVecchia essay
 - Views and tour essays rewritten in a plainer, more professional voice; same facts and numbers. Views drops its headers and its last sentence; tour headers now name topics.
-- New essay /writing/greg-lavecchias-second-audience/ (Dec 16, 2026): how Greg LaVecchia markets himself to entrepreneurs while Bloom speaks to women. Replaces the Bloom spec essay; sources listed at the end. Old URL redirects to it.
+- New essay /writing/greg-lavecchias-second-audience/ (Dec 16, 2026): how Greg LaVecchia markets himself to entrepreneurs while Bloom speaks to women. Replaces the Bloom spec essay; sources listed at the end. Old URL redirects to it. Ends with a line pointing to the Bloom spec.
 - Essays list, sitemap, tour next-link and spec page link updated.
 
 ## 2026-12-20 · Footer name
