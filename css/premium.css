@@ -207,3 +207,9 @@ html.cv-fc .is-ey .fc__keys{justify-self:end;color:var(--muted);text-transform:u
   html.cv-fc .is-ey .fc__keys{display:none}
 }
 @media (prefers-reduced-motion:reduce){html.cv-fc .is-ey .fc__card,html.cv-fc .is-ey .fc__stage{transition:none}}
+
+/* Tap feedback (2026-12-20): on touch screens there is no hover, so a project tile presses in 2% while a finger is on it. */
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .is-ey a.proj__a .proj__tile,.is-ey div[data-tip].proj__a .proj__tile,a.pvg .pvg__m{transition:transform .28s cubic-bezier(.22,1,.36,1)}
+  .is-ey a.proj__a:active .proj__tile,.is-ey div[data-tip].proj__a:active .proj__tile,a.pvg:active .pvg__m{transform:scale(.98);transition-duration:.12s}
+}

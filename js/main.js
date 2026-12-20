@@ -313,6 +313,9 @@
   }
 })();
 
+/* iOS Safari only applies :active (the tile tap feedback) when a touch listener exists */
+document.addEventListener('touchstart', function () {}, { passive: true });
+
 /* Copy email (desktop): clicking the email copies it and shows a small toast instead of opening a mail app */
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || !navigator.clipboard) return;
