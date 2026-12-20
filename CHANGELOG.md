@@ -3,7 +3,7 @@
 ## 2026-12-19 · Hero: #1 sales leads the results; Fitness 19 logo sits higher
 
 - Home hero results: the Fitness 19 line moves from third to first and reads "#1 in club membership sales in December" (was "188% of sales target"). It doesn't count up like the other two.
-- More work: the Fitness 19 logo and its caption sit 30px higher in the tile image.
+- More work: the Fitness 19 tile image drops the "#1 in club membership sales" line, and the logo sits 80px higher, just above center. The hover label is unchanged.
 
 ## 2026-12-19 — Tab icon: new file names so browsers drop the old matcha icon
 - Browsers keep favicons in their own cache, which a hard refresh does not clear, so the bowl icon now lives at new paths: images/bowl-icon.svg, bowl-icon-64.png, bowl-touch-180.png (?v=5). Added root /favicon.ico (16/32/48 bowl) and /apple-touch-icon.png, which browsers request on their own. Old favicon files left in place (already the bowl).
