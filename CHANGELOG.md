@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-19 — Browser tab icon: black-and-white bowl
+- Tab icon is now the plain bowl silhouette with steam (option D, Daniel's pick): black on light tabs, white on dark tabs (favicon.svg media query). favicon-64.png and apple-touch-icon.png redrawn to match. Icon links bumped to ?v=4. Tab titles unchanged.
+
 ## 2026-12-19 · Home intro: contact sheet
 - Nine photos fill a 3×3 sheet with the place name ticking along under "daniel kang", the others fade, and the Uji frame moves to the centre and opens into the hero photo. About 2.9s (was 3.6s).
 - Same rules as before: once per session, fresh landings only, skip button, off for reduced motion, skipped on slow connections. `?intro=1` forces it for checking.
