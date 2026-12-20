@@ -1,6 +1,6 @@
-/* Home intro: one print, a day in photos (2026-12-16). The print stays still while the photo inside changes, morning to
-   night, then the last one (Uji) opens into the hero photo. About 3.6s, once per session, only on a fresh landing (the head
-   snippet adds html.dk-intro), skippable, off for reduced motion, bails out on slow connections. */
+/* Home intro: a contact sheet (2026-12-19). Nine photos fill a 3×3 sheet, the rest fade, the last one (Uji) moves to the
+   centre and opens into the hero photo. About 2.9s, once per session, only on a fresh landing (the head snippet adds
+   html.dk-intro; ?intro=1 forces it), skippable, off for reduced motion, bails out on slow connections. */
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('dk-intro')) return;
@@ -17,24 +17,29 @@
     ['river', 'han river'],
     ['uji', 'uji']
   ];
-  var FIRST = 320, BEAT = 300, HOLD = 450, OPEN = 720, n = DAY.length, stop = FIRST + (n - 2) * BEAT + HOLD;
+  var n = DAY.length, BEAT = 90, FILL = 380, FULL = (n - 1) * BEAT + FILL, // 1100: sheet is full
+      FADE0 = FULL + 220, FADE = 300, MOVE0 = FADE0 + 120, MOVE = 520, STOP = MOVE0 + MOVE + 60, OPEN = 720;
 
   var box = document.createElement('div');
   box.className = 'dki'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = '<div class="dki__print"><div class="dki__ph"></div><p class="dki__cap"><b>daniel kang</b><span></span></p></div>';
-  var print = box.firstChild, ph = print.firstChild, place = box.querySelector('.dki__cap span');
-  var ims = DAY.map(function (d) {
-    var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'images/intro/day-' + d[0] + '.webp?v=2'; ph.appendChild(m); return m;
+  box.innerHTML = '<div class="dki__sheet"></div><p class="dki__cap"><b>daniel kang</b><span></span></p>';
+  var sheet = box.firstChild, cap = box.lastChild, place = cap.lastChild;
+  var cells = DAY.map(function (d) {
+    var c = document.createElement('div'); c.className = 'dki__cell';
+    var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'images/intro/day-' + d[0] + '.webp?v=2';
+    c.appendChild(m); sheet.appendChild(c); return c;
   });
-  place.textContent = DAY[0][1];
+  var last = cells[n - 1];
   var skip = document.createElement('button');
   skip.type = 'button'; skip.className = 'dki__skip'; skip.textContent = 'Skip intro';
   document.body.append(box, skip);
   var regions = [].slice.call(document.querySelectorAll('header, main, footer, .skip-link'));
   regions.forEach(function (r) { r.inert = true; });
 
-  var ended = false, raf = 0, t0 = 0, shown = 0;
+  var ended = false, raf = 0, t0 = 0, shown = -1;
   function cl(x) { return Math.min(1, Math.max(0, x)); }
+  function eo(x) { x = cl(x); return 1 - Math.pow(1 - x, 3); }
+  function eio(x) { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
 
   function cleanup() { box.remove(); skip.remove(); document.removeEventListener('keydown', onKey); }
 
@@ -50,14 +55,14 @@
     if (instant || !hero) { cleanup(); return; }
     if (!hero.offsetWidth) { box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }).onfinish = cleanup; return; }
 
-    // the last photo slides out of the print and becomes the hero photo
-    var a = ph.getBoundingClientRect(), b = hero.getBoundingClientRect(), full = new Image(), ease = 'cubic-bezier(.65,0,.35,1)';
+    // the centred Uji frame opens into the hero photo
+    var a = last.getBoundingClientRect(), b = hero.getBoundingClientRect(), full = new Image(), ease = 'cubic-bezier(.65,0,.35,1)';
     full.className = 'dki__full'; full.alt = ''; full.src = hero.currentSrc || hero.src;
     var px = function (r, pos, rad) { return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', objectPosition: pos, borderRadius: rad }; };
     var go = function () {
       box.appendChild(full);
       full.animate([px(a, '50% 62%', '0px'), px(b, getComputedStyle(hero).objectPosition, '12px')], { duration: OPEN, easing: ease, fill: 'forwards' });
-      print.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OPEN * .4, fill: 'forwards' });
+      sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OPEN * .3, fill: 'forwards' });
       box.animate([{ backgroundColor: 'rgba(255,255,255,1)' }, { backgroundColor: 'rgba(255,255,255,0)' }], { duration: 420, delay: OPEN * .58, fill: 'both' });
       setTimeout(function () { full.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = cleanup; }, OPEN + 320);
     };
@@ -67,14 +72,22 @@
   function frame(now) {
     if (ended) return;
     if (!t0) t0 = now;
-    var t = now - t0, k = t < FIRST ? 0 : Math.min(n - 1, 1 + Math.floor((t - FIRST) / BEAT));
+    var t = now - t0, f = eo((t - FADE0) / FADE), g = eio((t - MOVE0) / MOVE);
+    var k = Math.min(n - 1, Math.max(0, Math.floor(t / BEAT)));
     if (k !== shown) { shown = k; place.textContent = DAY[k][1]; }
-    for (var i = Math.max(0, k - 1); i <= k; i++) {
-      var s = i ? FIRST + (i - 1) * BEAT : 0, last = i === n - 1;
-      ims[i].style.opacity = i ? cl((t - s) / 80) : 1;
-      ims[i].style.transform = 'scale(' + (last ? 1.02 - .02 * cl((t - s) / HOLD) : 1.03 - .02 * cl((t - s) / 400)) + ')';
+    for (var i = 0; i < n; i++) {
+      var p = eo((t - i * BEAT) / FILL), c = cells[i];
+      if (i < n - 1) {
+        c.style.opacity = p * (1 - f);
+        c.style.transform = 'translateY(' + (10 * (1 - p)) + 'px) scale(' + (.97 + .03 * p) + ')';
+      } else {
+        c.style.opacity = p;
+        c.style.transform = 'translate(calc(' + (-g) + ' * (100% + var(--gap))), calc(' + (-g) + ' * (100% + var(--gap)))) ' +
+          'translateY(' + (10 * (1 - p)) + 'px) scale(' + ((.97 + .03 * p) * (1 + .6 * g)) + ')';
+      }
     }
-    if (t >= stop) { end(false); return; }
+    cap.style.opacity = 1 - f;
+    if (t >= STOP) { end(false); return; }
     raf = requestAnimationFrame(frame);
   }
 
@@ -90,10 +103,10 @@
 
   // wait for the photos (max 2s); on a slow connection go straight to the site
   var slow = setTimeout(function () { end(true); }, 2000);
-  Promise.all(ims.map(function (m) { return m.decode(); })).then(function () {
+  Promise.all(cells.map(function (c) { return c.firstChild.decode(); })).then(function () {
     clearTimeout(slow);
     if (ended) return;
-    print.classList.add('is-in'); raf = requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }, function () { clearTimeout(slow); end(true); });
   // safety net: never leave the page covered
   setTimeout(function () { if (!ended) end(true); }, 7000);

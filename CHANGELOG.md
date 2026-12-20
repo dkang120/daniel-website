@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 · Home intro: contact sheet
+- Nine photos fill a 3×3 sheet with the place name ticking along under "daniel kang", the others fade, and the Uji frame moves to the centre and opens into the hero photo. About 2.9s (was 3.6s).
+- Same rules as before: once per session, fresh landings only, skip button, off for reduced motion, skipped on slow connections. `?intro=1` forces it for checking.
+
 ## 2026-12-19 — Values page: flashcards (replaces the deck)
 - core-values: one wide black card with the full value, progress bar, ← 1 / 12 → and shuffle under it. Click, arrows or swipe move between cards with a slide. No flip and no one-word front (per Daniel). html class cv-f; js/flash.js; premium.css "Values page: flashcards" block.
 - Removed the deck (js/deck.js and its CSS).
