@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-19 — Short tab titles
+- Tab titles shortened (Daniel's pick): home is "Daniel Kang"; pages read "Values — Daniel Kang", "About — Daniel Kang", "JC in Me — Daniel Kang" and so on, with an em dash. Video research page is "Video Research — Daniel Kang". Share-preview titles (og:title) unchanged.
+
 ## 2026-12-19 — Browser tab icon: black-and-white bowl
 - Tab icon is now the plain bowl silhouette with steam (option D, Daniel's pick): black on light tabs, white on dark tabs (favicon.svg media query). favicon-64.png and apple-touch-icon.png redrawn to match. Icon links bumped to ?v=4. Tab titles unchanged.
 
