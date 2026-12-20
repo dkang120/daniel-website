@@ -3,9 +3,9 @@
 
 /* page frame: the Values landing fills one screen under the header, content centred;
    the footer is the same as every other page and its top peeks into the first screen */
-html.os body.is-ey>main{min-height:calc(100svh - 190px);display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box}
+html.os body.is-ey>main{min-height:calc(100svh - 280px);display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box}
 @media (max-width:1007px){
-  html.os body.is-ey>main{min-height:calc(100svh - 170px)}
+  html.os body.is-ey>main{min-height:calc(100svh - 300px)}
   html.os .is-ey.is-inner .ey-cv .pg-head{padding-top:16px!important}
   html.os .is-ey .ey-cv{padding-bottom:24px}
   html.os.cv-fc .is-ey .fc{margin-bottom:0!important}
