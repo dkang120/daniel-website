@@ -9,7 +9,7 @@ NAV = [("About", "about"), ("Work", "work"), ("Experience", "experience"), ("Ski
 LINKS = {
     "LinkedIn": "https://www.linkedin.com/in/danielkanggg",
     "Instagram": "https://instagram.com/daniellllkang1",
-    "Résumé": "assets/Daniel-Kang-Resume.pdf?v=13",
+    "Résumé": "assets/Daniel-Kang-Resume.pdf?v=14",
 }
 EMAIL = "kangd4u@gmail.com"
 import hashlib as _h
@@ -264,7 +264,7 @@ EXP = [
         ('jcinme', 'JC in Me', 'Social Media Manager', 'Santa Clarita, CA', 'Sep 2025 – May 2026', '155,000+ views in 90 days (+400%); grew the account 51% to 1,000+ followers; AI-assisted content workflow.'),
     ]),
     ('Sales', [
-        ('fitness-19', 'Fitness 19', 'Lead Service Specialist', 'Dublin, CA', 'Sep 2026 – Now', 'Convert 60% of facility tours into memberships (industry average ~38%) with needs-based tours; sell 15 memberships a month against an 8-member target; sell personal training on commission.'),
+        ('fitness-19', 'Fitness 19', 'Lead Service Specialist', 'Dublin, CA', 'Sep 2026 – Now', 'Closed 35 memberships since September; achieved 225% of December sales quota with 18 memberships sold and ranked #1 in club sales as of December 21, 2026; sell personal training on commission.'),
         ('coaching', '@lats', 'High-Ticket Sales Closer', 'Remote', 'Aug – Oct 2026', 'Closed high-ticket coaching offers on commission from a 14K-follower audience.'),
     ]),
     ('Other', [
