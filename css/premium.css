@@ -107,7 +107,7 @@ html.r1 .is-ey .ey-work{margin-top:clamp(72px,7vw,112px)!important}
 
 /* r2: quiet tiles. Flat light grey card, the work centred, no colourful blurred backdrop. */
 html.r2 .is-ey .proj__in{background:#efefef}
-html.r2 .is-ey img.proj__bg{display:none!important}
+html.r2 .is-ey img.proj__bg:not(.proj__bg--still){display:none!important}
 html.r2 .is-ey .proj__tile{border-radius:12px}
 
 /* r3: cleaner labels. Number, name, role. Dates and "case study" move to the case page. */

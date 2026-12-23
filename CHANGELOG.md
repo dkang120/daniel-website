@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — TMU tile: framed flyer
+- Left tile is now the framed flyer scene (images/tile-tmu-poster.webp) instead of the laptop. Right tile: small post removed, photo centered.
+- To undo: `git revert` this commit. The laptop files are still in the repo.
+
 ## 2026-12-23 — TMU laptop text spacing
 - Header text on the TMU laptop screen moved down, closer to the posts.
 
