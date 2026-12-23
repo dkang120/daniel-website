@@ -9,9 +9,6 @@
   function init() {
     var vids = [].slice.call(document.querySelectorAll('video[data-loop], .rec video'));
     if (!vids.length) return;
-    /* while the home intro plays, load the first row's videos so they start at once when reached */
-    if (document.documentElement.classList.contains('dk-intro') && !save)
-      vids.slice(0, 2).forEach(function (v) { v.preload = 'auto'; try { v.load(); } catch (e) {} });
     var near = new Map(), ratio = new Map(), moving = false, t = 0;
     function want(v) {
       if (m === 'scroll' || (m === 'mix' && !v.closest('.rec'))) return (ratio.get(v) || 0) >= 0.6 && !moving;
@@ -36,5 +33,7 @@
       clearTimeout(t); t = setTimeout(function () { moving = false; vids.forEach(sync); }, 140);
     }, { passive: true });
   }
-  if (document.readyState === 'complete') init(); else addEventListener('load', init);
+  /* no tile video downloads until the visitor starts scrolling (2026-12-23): the posters are already in place, and the first screen loads ~1 MB lighter */
+  function start() { if (scrollY > 10) init(); else addEventListener('scroll', init, { once: true, passive: true }); }
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();

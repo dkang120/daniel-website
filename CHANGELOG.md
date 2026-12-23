@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-23 — Audit fixes and upgrades
+- Facts: TMU laptop clip says "LinkedIn group", not "Instagram"; TMU case page says the 1,000+ joined the LinkedIn group. JC laptop clip says "793 at start" (1,020 − 227), so it agrees with +29%.
+- Home: hero stat is 225% of December sales quota; "see the work / résumé / copy email" row is back; "In December" wording won't go stale.
+- Work is 6 projects: JC in Me, TMU, ModelLab paid social (new), Fitness 19, Mai Mai, AI Video Research. Bloom, Fieldnote and Still Water sit on /work/spec/, linked under the grid.
+- New case page /work/paid-social/ with real Meta Ads numbers (5 ads, $22.87, 88 link clicks). /work/modellab/ redirects to it.
+- Every case page has a "problem" line above the numbers. Next links follow the new order. "Let’s work together" closes every page except Values.
+- Nav: Contact replaces Values (Values stays in the footer). Menu links to the same page close the menu first.
+- Phones: white bar behind the header and case-page top row, case picture stays in the margins, footer email no longer runs into résumé, footer links are taller.
+- Case labels are darker (2.5:1 to over 4.5:1). Tile videos wait for the first scroll, so the desktop home page loads about 1.5 MB instead of 3.8 MB.
+- About: AI tools row in Skills, link to the paid social case.
+
 ## 2026-12-20 — Essay voice rewrite; Greg LaVecchia essay
 - Views and tour essays rewritten in a plainer, more professional voice; same facts and numbers. Views drops its headers and its last sentence; tour headers now name topics.
 - New essay /writing/greg-lavecchias-second-audience/ (Dec 16, 2026): how Greg LaVecchia markets himself to entrepreneurs while Bloom speaks to women. Replaces the Bloom spec essay; sources listed at the end. Old URL redirects to it. Ends with a line pointing to the Bloom spec.

@@ -24,6 +24,8 @@
   }
   b.addEventListener('click', function () { setMenu(true); });
   c.addEventListener('click', function () { setMenu(false); });
+  /* same-page links in the menu (Contact, and Work on the home page) close it first, then scroll */
+  [].forEach.call(d.querySelectorAll('a[href^="#"]'), function (l) { l.addEventListener('click', function () { setMenu(false); }); });
   d.addEventListener('keydown', function (event) {
     if (event.key !== 'Tab') return;
     var links = d.querySelectorAll('a[href]');

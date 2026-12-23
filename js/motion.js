@@ -48,6 +48,12 @@
     header.addEventListener('focusin', function () { set(false); });
   }
 
+  /* 2b. Phones, and anyone with reduced motion: the header stays put and gets the same white bar once off the top */
+  else if (header) {
+    var bar = function () { header.classList.toggle('header--solid', window.scrollY > 40); };
+    window.addEventListener('scroll', bar, { passive: true }); bar();
+  }
+
   /* 3. Lenis smooth wheel scrolling; pauses while the intro, menu, résumé preview or any dialog is open */
   var motionScript = document.currentScript;
   if (!reduce) {

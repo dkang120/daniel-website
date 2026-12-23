@@ -3,9 +3,9 @@
    Empty slots stay hidden for visitors; open the page with ?rec=preview to see where they sit. */
 (function () {
   var SLOTS = [
-    { tile: '#p-tmu .proj__tile--w', frame: 'scene', scene: 'images/tile-tmu-scene.webp?v=1', src: 'media/tile-tmu-screen.mp4?v=2', poster: 'images/tile-tmu-screen.webp?v=1' },
+    { tile: '#p-tmu .proj__tile--w', frame: 'scene', scene: 'images/tile-tmu-scene.webp?v=1', src: 'media/tile-tmu-screen.mp4?v=3', poster: 'images/tile-tmu-screen.webp?v=2' },
     { tile: '#p-tmu .proj__tile--n', frame: 'full',  src: 'media/tile-tmu-narrow.mp4?v=5', poster: 'images/tile-tmu-narrow.webp?v=4' },
-    { tile: '#p-jc .proj__tile--w',  frame: 'scene', scene: 'images/tile-jc-scene.webp?v=1',  src: 'media/tile-jc-screen.mp4?v=2',  poster: 'images/tile-jc-screen.webp?v=1' },
+    { tile: '#p-jc .proj__tile--w',  frame: 'scene', scene: 'images/tile-jc-scene.webp?v=1',  src: 'media/tile-jc-screen.mp4?v=3',  poster: 'images/tile-jc-screen.webp?v=2' },
     { tile: '#p-jc .proj__tile--n',  frame: 'full',  src: 'media/tile-jc-narrow.mp4?v=5',  poster: 'images/tile-jc-narrow.webp?v=4' }
   ];
   var preview = /[?&]rec=preview\b/.test(location.search);
@@ -45,5 +45,6 @@
       else e.target.pause();
     });
   }, { rootMargin: '100px 0px' });
-  live.forEach(function (v) { io.observe(v); });
+  function start() { live.forEach(function (v) { io.observe(v); }); }
+  if (scrollY > 10) start(); else addEventListener('scroll', start, { once: true, passive: true }); // videos wait for the first scroll
 })();
