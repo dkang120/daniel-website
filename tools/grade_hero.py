@@ -17,8 +17,11 @@ SETS = {
   'hero-6': dict(exp=1.06, warm=.03, sat=.90, trims=[(95, 50, .68), (10, 14, .78)]),
 }
 def load(rel):
-    return np.asarray(Image.open(io.BytesIO(subprocess.check_output(['git', 'show', f'{BASE}:{rel}'], cwd=ROOT))).convert('RGB'))
+    im = Image.open(io.BytesIO(subprocess.check_output(['git', 'show', f'{BASE}:{rel}'], cwd=ROOT)))
+    return np.asarray(im.convert('RGBA' if im.mode == 'RGBA' else 'RGB'))
 def grade(a, p, seed=7):
+    if a.shape[2] == 4:  # keep transparency: the focus copy is see-through over the friend, flattening it paints him black
+        return np.dstack([grade(a[..., :3], p, seed), a[..., 3]])
     x = np.clip(a.astype(np.float32) / 255 * p['exp'], 0, 1)
     x *= np.array([1 + p['warm'], 1, 1 - p['warm']], np.float32)
     L = np.clip(x @ np.array([.2126, .7152, .0722], np.float32), 0, 1)
