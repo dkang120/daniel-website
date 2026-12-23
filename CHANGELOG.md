@@ -1,7 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Case studies rewritten résumé style
+- Same layout. One line on the job, what I did, results. Problem lines, Background and What I learned are gone.
+
 ## 2026-12-23 — Featured and additional work
-- Featured: JC in Me, TMU Business Network, Fitness 19 (new big row). Additional: ModelLab, Mai Mai, AI Video Research. Each is labeled by discipline. Next links follow.
+- Featured: JC in Me, TMU Business Network, Mai Mai. Additional: ModelLab, Fitness 19, AI Video Research. Each is labeled by discipline. Next links follow.
 
 ## 2026-12-23 — Audit fixes and upgrades
 - Facts: TMU laptop clip says "LinkedIn group", not "Instagram"; TMU case page says the 1,000+ joined the LinkedIn group. JC laptop clip says "793 at start" (1,020 − 227), so it agrees with +29%.
