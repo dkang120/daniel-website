@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — TMU laptop text spacing
+- Header text on the TMU laptop screen moved down, closer to the posts.
+
 ## 2026-12-23 — Bigger laptops
 - JC in Me and TMU laptops scaled up 6.5% (css/rec.css, `.rec__stage`).
 
