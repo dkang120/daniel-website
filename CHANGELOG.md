@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Home intro reordered
+- Same nine photos. The solo bridge photo is now in the middle and the centre column all has Daniel in it (was the Jerusalem group photo, which cropped him out).
+
 ## 2026-12-23 — ModelLab chat starts on arrival, hover labels on featured tiles
 - The text buddy clip opens on the typing dots, starts when the tile is 60% on screen and rewinds once it is off screen.
 - JC in Me, TMU and ModelLab tiles show a result label on hover, same as the small tiles.

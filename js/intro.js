@@ -6,14 +6,15 @@
   if (!root.classList.contains('dk-intro')) return;
   try { sessionStorage.setItem('dk_intro', '1'); } catch (e) {}
 
+  // order (2026-12-23): the solo bridge photo sits in the middle, photos with Daniel down the centre column; Uji stays last (it opens into the hero)
   var DAY = [
     ['cafe', 'café hopping'],
     ['nara', 'nara'],
-    ['bridge', 'uji'],
     ['sf', 'san francisco'],
     ['sunset', 'jerusalem'],
-    ['dusk', 'jerusalem'],
+    ['bridge', 'uji'],
     ['mirror', 'seoul'],
+    ['dusk', 'jerusalem'],
     ['river', 'han river'],
     ['uji', 'uji']
   ];
