@@ -394,3 +394,7 @@ html.pv7 .is-case::before{content:"";position:fixed;left:0;right:0;top:0;height:
 .cz__sec:not(.cz__sec--row)>.cz__k+.cz__txt{margin-top:16px}.cz__sec>.cz__txt+.ab2{margin-top:28px!important}.is-ey .cz__sec>.spec__slides{margin-top:20px!important}
 .cz__tb caption:not(.sr){text-align:left;margin-bottom:12px;font-size:14px;color:var(--muted)}
 @media (max-width:1007px){html.r4 .pv-grid>.pvg:first-child{grid-column:1/-1}html.pv7 .is-case .pdp{padding-top:72px!important}}
+/* Featured / additional work (2026-12-23) */
+.is-ey .sec-h--add{margin-top:clamp(88px,8vw,128px)}
+html.r4 .sec-h--add+.pv-grid{margin-top:28px}
+@media (max-width:1007px){.proj__st{display:none}html.r4 .pvg .pvg__cap{flex-wrap:wrap;gap:4px 12px}html.r4 .pvg .pvg__c{display:block;flex-basis:100%;margin:0;white-space:normal;font-size:11px;line-height:15px}}

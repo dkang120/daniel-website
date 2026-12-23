@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Featured and additional work
+- Featured: JC in Me, TMU Business Network, Fitness 19 (new big row). Additional: ModelLab, Mai Mai, AI Video Research. Each is labeled by discipline. Next links follow.
+
 ## 2026-12-23 — New essay: a thousand joined, twenty showed up
 - /writing/a-thousand-joined-twenty-showed-up/ on the gap between joining and attending. Linked from the essays list, the views essay and the TMU case page.
 
