@@ -403,3 +403,25 @@ html.r4 .sec-h--add+.pv-grid{margin-top:28px}
 .proj__hov{position:absolute;left:12px;bottom:12px;z-index:3;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.92);font-family:var(--mono);font-size:11px;line-height:14px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .proj__a:hover .proj__hov,.proj__a:focus-visible .proj__hov{opacity:1;transform:none}
 @media (max-width:1007px){.proj__hov{display:none}}
+
+/* ===== Art direction pass (2026-12-23): margins 30px, shorter hero, smaller titles, spec tiles, beyond strip ===== */
+@media (min-width:1008px){
+  .is-ey .hd__in{padding-left:30px!important;padding-right:30px!important}
+  .is-ey .ey-home,.is-ey .ey-page,.is-ey .ey-about,.is-ey .pdp,.is-ey .toolbar,.is-ey .footer.ft{padding-left:30px!important;padding-right:30px!important;max-width:1518px!important}
+  .ey-home.ey-home{padding-left:30px;padding-right:30px;max-width:1518px}
+  html.r1 .is-ey .ey-hero{padding-top:62px!important}
+  html.r1 .is-ey .ey-hero__media{height:clamp(320px,28vw,416px)!important}
+  .is-ey.is-home .proj__cap .proj__t{font-size:19px!important}
+  .pvg__t{font-size:15px}
+}
+@media (max-width:1007px){.is-ey.is-home .proj__cap .proj__t{font-size:17px!important}}
+html.r4 .pv-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pv-grid--two .pvg__m{aspect-ratio:2/1}
+.pv-life{margin-top:clamp(88px,8vw,120px)}
+.pv-life .sec-h{display:flex;align-items:baseline;justify-content:space-between}
+.pv-life__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px;color:var(--ink);text-decoration:none}
+.pv-life__g figure{margin:0}
+.pv-life__g img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;border-radius:12px;transition:opacity .3s}
+.pv-life__g figcaption{margin-top:10px;color:var(--muted)}
+.pv-life__g:hover img{opacity:.9}
+@media (max-width:1007px){html.r4 .pv-grid--two>.pvg:first-child{grid-column:auto}html.r4 .pv-grid--two{grid-template-columns:1fr}.pv-life__g{grid-template-columns:1fr 1fr;gap:20px 12px}}

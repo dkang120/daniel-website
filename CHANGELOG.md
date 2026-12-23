@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Art direction pass (branch art-direction)
+- Each featured pair is now "the work" (left) and "the world" (right). JC in Me: ivory linen scene + lemons on linen. TMU: concrete kept + real mixer photo with two posts. ModelLab: sharper site, morning-table setting for the phone, no empty chat gaps.
+- Fitness 19: real club, darker. Mai Mai: cream Pilates studio close-up (stock, swap for real product photos). Spec work: Bloom and Fieldnote tiles, Still Water stays a link.
+- Backgrounds only: saturation, highlights, shadows, clarity and light grain, tuned per photo. Interfaces untouched.
+- Desktop margin 30px, hero 465px at 1440, smaller project titles, Beyond in the header and phone menu, "beyond work" photo strip on Home.
+- Unsplash photo ids: LdPzzJcrPLM (linen), HzswivUN-tI (lemons), aY5uOJ2o96g (Pilates).
+
 ## 2026-12-23 — Home intro reordered
 - Same nine photos. The solo bridge photo is now in the middle and the centre column all has Daniel in it (was the Jerusalem group photo, which cropped him out).
 
