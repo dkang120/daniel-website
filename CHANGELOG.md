@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Phone layout
+- Every project on the home page is full width, one shape (832:480), with a one-line title above the picture.
+
 ## 2026-12-23 — Additional work thumbnails
 - Fitness 19: front desk photo. AI Video Research: table on a soft cream background. Mai Mai: same animation, colors matched to Daniel's still.
 
