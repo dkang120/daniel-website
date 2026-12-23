@@ -846,3 +846,4 @@ Measured all 12 pages at 1440×900 and 390×844, plus all 6 hero slides (APCA Lc
 - 2026-12-23: Home hero photos share one film grade (`tools/grade_hero.py`, always starts from the ungraded originals in commit faa34d5); intro Uji frame matched. Page background stays white.
 - 2026-12-23: Contact taken out of the header and menu on every page (the contact section above the footer stays). Fixed the Uji focus copy: the grade had flattened its transparency, turning the friend into a black silhouette.
 - 2026-12-23: "Let’s work together" shrunk from a section to one slim row above the footer, every page.
+- 2026-12-23: Spec work page removed (old links redirect to Work) and taken out of the footer, breadcrumbs and sitemap. [solidcore] tile no longer clicks; Bloom and Fieldnote still open their pages. Still Water Camps stays as plain text. "Let’s work together" is now a line under San Ramon in the footer, same type.

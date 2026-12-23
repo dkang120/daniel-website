@@ -109,7 +109,7 @@
 
   /* 5. Blocks below the first screen fade up once as they arrive (itseileenyang.com's reveal: 20px, .9s, at 88% of the
      screen, 80ms apart within a batch). Case pages have their own version in reveal.js. */
-  var rise = [].slice.call(document.querySelectorAll('.proj, .rr, .ey-work .sec-h, .ab__sec, .bt, .cv > li, .cz__sec, .cz__steps > li, .cx__s, .pvg, .pv-quote, .pv-close'));
+  var rise = [].slice.call(document.querySelectorAll('.proj, .rr, .ey-work .sec-h, .ab__sec, .bt, .cv > li, .cz__sec, .cz__steps > li, .cx__s, .pvg, .pv-quote'));
   if (rise.length && !reduce && 'IntersectionObserver' in window) {
     var pio = new IntersectionObserver(function (es) {
       var n = 0;

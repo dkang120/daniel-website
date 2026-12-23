@@ -127,7 +127,7 @@ html.r4 .pv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:
 .pvg__m--txt span{font-size:22px;line-height:27px;letter-spacing:-.5px;color:var(--ink);max-width:16ch}
 .pvg__hov{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.92);font-family:var(--mono);font-size:11px;line-height:14px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
 .pvg:hover .pvg__hov{opacity:1;transform:none}
-.pvg:hover .pvg__m img{transform:scale(1.015)}
+.pvg:hover .pvg__m img{transform:scale(1.015)}#p-solidcore:hover .pvg__m img{transform:none}
 .pvg__m--zo{background:#0f0f0f}.pvg__m--zo img{object-fit:contain;transform:scale(.96)}.pvg:hover .pvg__m--zo img{transform:scale(.975)}
 .pvg__cap{display:flex;align-items:baseline;gap:16px;margin-top:12px}
 .pvg__no,.pvg__c{font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
@@ -142,13 +142,8 @@ html.r5 .pv-quote{display:block;max-width:640px;margin:clamp(88px,8vw,120px) aut
 .pv-quote__by{margin-top:16px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
 .pv-quote__by a{color:inherit}
 
-/* r6: a small closing line at the top of the footer (one slim row since 2026-12-23). */
-.pv-close{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:18px 0 20px;border-top:1px solid var(--line)}
-.pv-close+.ft__grid{border-top:0!important}
+/* r6: footer spacing. */
 html.r6 .is-ey .footer.ft{margin-top:clamp(72px,7vw,104px)!important}
-.pv-close__h{margin:0;font-size:16px;line-height:20px;letter-spacing:-.2px;color:var(--ink)}
-.pv-close__a{display:flex;gap:24px;margin:0!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
-.pv-close__a a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
 /* r7: a softer, slightly slower cross-fade between pages. */
 html.r7::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,.2,1) both}
@@ -363,7 +358,7 @@ html.pv3 .ey-hero .ey-links a{padding:6px 0;text-decoration:underline;text-under
 .proj__still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pvg__m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pv-spec{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin:48px 0 0!important;padding-top:16px;border-top:1px solid var(--line);color:var(--muted)}
-.pv-spec a{color:var(--ink);text-decoration:none}.pv-spec a:hover{text-decoration:underline;text-underline-offset:4px}
+.pv-spec__t{color:var(--ink)}
 /* Problem line above the numbers on every case page */
 .cz__prob{margin:28px 0 0!important;padding:16px 0 0!important;border-top:1px solid var(--line);font-size:18px;line-height:25px;letter-spacing:-.16px;color:var(--ink)}
 .cz__prob b{display:block;margin-bottom:6px;font-weight:400;font-size:14px;line-height:18px;letter-spacing:0;color:var(--muted)}
@@ -388,7 +383,6 @@ footer:focus{outline:none}
   /* footer: room for the email's copy mark, and links that are easier to tap */
   .ft__grid{grid-template-columns:auto auto auto!important;justify-content:space-between!important;column-gap:12px!important}
   .ft__col{min-width:0}.ft__col .ft__list{gap:0}.is-ey .ft__list a{padding:6px 0}
-  .is-ey .pv-close__a a{padding:6px 0 4px}
 }
 html.pv7 .is-case::before{content:"";position:fixed;left:0;right:0;top:0;height:58px;z-index:49;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none}
 .cz__sec:not(.cz__sec--row)>.cz__k+.cz__txt{margin-top:16px}.cz__sec>.cz__txt+.ab2{margin-top:28px!important}.is-ey .cz__sec>.spec__slides{margin-top:20px!important}
