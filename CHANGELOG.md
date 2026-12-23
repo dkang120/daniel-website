@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — [solidcore] poster concept added
+- Less space above "additional work" and "spec and concept work" (72px, 56px on phones).
+- Spec row on Home is now three across: [solidcore], Bloom, Fieldnote. The [solidcore] tile is a 2s loop (six frames, 1/3s each) and links to /work/spec/#solidcore, where the three posters show in full.
+- To undo: `git revert` this commit.
 ## 2026-12-23 — Case studies rebuilt, one look per project
 - New shared layout in css/case.css (`.cx`): outcome-led opening, one-line role/dates/scope, text at 720px, visuals up to 1000px, 56px between sections (was 96px), project-specific headings, metrics only where they mean something.
 - JC in Me leads with creative, five posts instead of ten. TMU has a milestone chart and an acquisition/partnerships/activation story. ModelLab opens on the two ads and says no one signed up. Fitness 19 is target vs. actual. Video research has real charts and a method section. Fieldnote uses its own palette and type.

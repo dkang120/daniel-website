@@ -439,3 +439,6 @@ html.r4 .pv-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:379px){.is-ey.is-home .proj__cap .proj__cat,html.r4 .is-home .pvg .pvg__c{font-size:10px;letter-spacing:0}}
 @media (max-width:349px){.is-ey.is-home .proj__cap .proj__cat,html.r4 .is-home .pvg .pvg__c{white-space:normal}}
+/* additional work and spec work sit closer to the row above (2026-12-23) */
+html.r4 .is-ey .ey-work .sec-h--add{margin-top:72px}
+@media (max-width:1007px){html.r4 .is-ey .ey-work .sec-h--add{margin-top:56px}}
