@@ -7,6 +7,7 @@
 ## 2026-12-23 — Spec thumbnails as one set
 - [solidcore], Bloom, Fieldnote and Still Water now share one studio setup: muted backdrop from each brand, same light and shadows, clear space around the work.
 - [solidcore] tile is a still of the three framed posters (was a 2s loop). Fieldnote is four bottles on plinths. Still Water shows the real pitch slides (was the group photo).
+- Still Water text now matches the pitch deck and credits the co-presenter.
 - To undo: `git revert` this commit.
 ## 2026-12-23 — [solidcore] poster concept added
 - Less space above "additional work" and "spec and concept work" (72px, 56px on phones).
