@@ -4,7 +4,7 @@
 - Each featured pair is now "the work" (left) and "the world" (right). JC in Me: ivory linen scene + lemons on linen. TMU: concrete kept + real mixer photo with two posts. ModelLab: sharper site, morning-table setting for the phone, no empty chat gaps.
 - Fitness 19: real club, darker. Mai Mai: cream Pilates studio close-up (stock, swap for real product photos). Spec work: Bloom and Fieldnote tiles, Still Water stays a link.
 - Backgrounds only: saturation, highlights, shadows, clarity and light grain, tuned per photo. Interfaces untouched.
-- Desktop margin 30px, hero 465px at 1440, smaller project titles, Beyond in the header and phone menu, "beyond work" photo strip on Home.
+- Desktop margin 30px, hero 465px at 1440, smaller project titles. Beyond stays a footer link only (header link and photo strip tried, then removed per Daniel).
 - Unsplash photo ids: LdPzzJcrPLM (linen), HzswivUN-tI (lemons), aY5uOJ2o96g (Pilates).
 
 ## 2026-12-23 — Home intro reordered
