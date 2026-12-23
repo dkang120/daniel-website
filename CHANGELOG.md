@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Additional work thumbnails
+- Fitness 19: front desk photo. AI Video Research: table on a soft cream background. Mai Mai: same animation, colors matched to Daniel's still.
+
 ## 2026-12-23 — TMU tile: framed flyer
 - Left tile is now the framed flyer scene (images/tile-tmu-poster.webp) instead of the laptop. Right tile: small post removed, photo centered.
 - To undo: `git revert` this commit. The laptop files are still in the repo.
