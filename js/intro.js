@@ -27,7 +27,7 @@
   var sheet = box.firstChild, cap = box.lastChild, place = cap.lastChild;
   var cells = DAY.map(function (d) {
     var c = document.createElement('div'); c.className = 'dki__cell';
-    var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'images/intro/day-' + d[0] + '.webp?v=2';
+    var m = new Image(); m.alt = ''; m.decoding = 'async'; m.src = 'images/intro/day-' + d[0] + '.webp?v=3';
     c.appendChild(m); sheet.appendChild(c); return c;
   });
   var last = cells[n - 1];
