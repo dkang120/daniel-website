@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — New essay: a thousand joined, twenty showed up
+- /writing/a-thousand-joined-twenty-showed-up/ on the gap between joining and attending. Linked from the essays list, the views essay and the TMU case page.
+
 ## 2026-12-23 — Audit fixes and upgrades
 - Facts: TMU laptop clip says "LinkedIn group", not "Instagram"; TMU case page says the 1,000+ joined the LinkedIn group. JC laptop clip says "793 at start" (1,020 − 227), so it agrees with +29%.
 - Home: hero stat stays #1 in club membership sales; "see the work / résumé / copy email" row is back; "In December" wording won't go stale.
