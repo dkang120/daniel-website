@@ -2,7 +2,7 @@
 
 ## 2026-12-23 — Audit fixes and upgrades
 - Facts: TMU laptop clip says "LinkedIn group", not "Instagram"; TMU case page says the 1,000+ joined the LinkedIn group. JC laptop clip says "793 at start" (1,020 − 227), so it agrees with +29%.
-- Home: hero stat is 225% of December sales quota; "see the work / résumé / copy email" row is back; "In December" wording won't go stale.
+- Home: hero stat stays #1 in club membership sales; "see the work / résumé / copy email" row is back; "In December" wording won't go stale.
 - Work is 6 projects: JC in Me, TMU, ModelLab paid social (new), Fitness 19, Mai Mai, AI Video Research. Bloom, Fieldnote and Still Water sit on /work/spec/, linked under the grid.
 - New case page /work/paid-social/ with real Meta Ads numbers (5 ads, $22.87, 88 link clicks). /work/modellab/ redirects to it.
 - Every case page has a "problem" line above the numbers. Next links follow the new order. "Let’s work together" closes every page except Values.
