@@ -1,6 +1,6 @@
 /* Work videos (2026-12-19). Default "mix": the work-tile clips (.rec: JC, TMU, ModelLab) load a screen ahead and start a
    quarter screen before they scroll into view, so they are already playing when you reach them, and pause once well past.
-   The bigger Mai Mai videos still play only when mostly on screen and hold still while the page moves (keeps scrolling smooth).
+   Since 2026-12-23 this covers every looping tile, Mai Mai included (it could get stuck paused before).
    Works with any clip file. ?calm=early (everything early) or ?calm=scroll (old hold-while-scrolling) for comparison. */
 (function () {
   var m = (location.search.match(/[?&]calm=(\w+)/) || [0, 'mix'])[1];
@@ -11,15 +11,15 @@
     if (!vids.length) return;
     var near = new Map(), ratio = new Map(), moving = false, t = 0;
     function want(v) {
-      if (m === 'scroll' || (m === 'mix' && !v.closest('.rec'))) return (ratio.get(v) || 0) >= 0.6 && !moving;
+      if (m === 'scroll') return (ratio.get(v) || 0) >= 0.6 && !moving;
       return !!near.get(v);
     }
     function sync(v) { if (want(v)) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else if (!v.paused) v.pause(); }
-    vids.forEach(function (v) { near.set(v, false); ratio.set(v, 0); v.addEventListener('play', function () { if (!want(v)) v.pause(); }); });
+    vids.forEach(function (v) { near.set(v, false); ratio.set(v, 0); v.addEventListener('canplay', function () { sync(v); }); /* load() cancels a play already asked for, so ask again */ v.addEventListener('play', function () { if (!want(v)) v.pause(); }); });
     /* one screen ahead: start downloading, so the first frames are ready */
     if (!save) {
       var pre = new IntersectionObserver(function (es) { es.forEach(function (e) {
-        if (e.isIntersecting && e.target.preload !== 'auto') { e.target.preload = 'auto'; try { e.target.load(); } catch (x) {} pre.unobserve(e.target); }
+        if (e.isIntersecting && e.target.preload !== 'auto') { e.target.preload = 'auto'; pre.unobserve(e.target); if (e.target.paused && !e.target.readyState) { try { e.target.load(); } catch (x) {} } sync(e.target); }
       }); }, { rootMargin: '0px 0px 100% 0px' });
       vids.forEach(function (v) { pre.observe(v); });
     }

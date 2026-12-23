@@ -6,6 +6,9 @@
 - Bloom has its own page at /work/bloom-spec/ (was a redirect to the PDF). /work/spec/ is now a short index. Home tiles for Bloom and Fieldnote link straight to their pages.
 - Corrected: the 26.1 video has the highest comment rate among videos over 100K views, not of all 166.
 - To undo: `git revert` this commit.
+## 2026-12-23 — Mai Mai animation fix
+- The clip could get stuck paused (two scripts played/reloaded it at the same moment). Looping tiles are now run by js/calm.js only.
+- The zoom is stronger and faster (17% over 8s, was 4.5% over 10s) so it reads as moving.
 
 ## 2026-12-23 — Phone layout
 - Every project on the home page is full width, one shape (832:480), with a one-line title above the picture.
