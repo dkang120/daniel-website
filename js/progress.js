@@ -41,3 +41,24 @@
   }, { rootMargin: '100px 0px' });
   [].forEach.call(vids, function (v) { v.muted = true; io.observe(v); });
 })();
+
+/* Tile clips that tell a story (ModelLab text buddy): start from the first frame once the tile is mostly on screen,
+   and rewind when it has left, so every visit sees it from the beginning (2026-12-23). Reduced motion shows a finished still. */
+(function () {
+  var vids = document.querySelectorAll('video[data-enter]');
+  if (!vids.length) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    [].forEach.call(vids, function (v) { if (v.dataset.still) v.poster = v.dataset.still; }); return;
+  }
+  var near = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && scrollY > 10) { e.target.preload = 'auto'; near.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 100% 0px', threshold: [0, .01] });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.intersectionRatio >= .6) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      else if (!e.isIntersecting) { v.pause(); if (v.currentTime) v.currentTime = 0; }
+    });
+  }, { threshold: [0, .6] });
+  [].forEach.call(vids, function (v) { v.muted = true; near.observe(v); io.observe(v); });
+})();

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — ModelLab chat starts on arrival, hover labels on featured tiles
+- The text buddy clip opens on the typing dots, starts when the tile is 60% on screen and rewinds once it is off screen.
+- JC in Me, TMU and ModelLab tiles show a result label on hover, same as the small tiles.
+
 ## 2026-12-23 — Slower home intro
 - Contact sheet runs about 3s plus a 0.8s opening (was 1.2s + 0.5s), so each photo and place name can be read. Skip button and once-per-visit rule unchanged.
 
