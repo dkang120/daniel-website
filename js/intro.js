@@ -11,7 +11,7 @@
     ['cafe', 'café hopping'],
     ['nara', 'nara'],
     ['sf', 'san francisco'],
-    ['sunset', 'jerusalem'],
+    ['ramallah', 'ramallah'],
     ['bridge', 'uji'],
     ['mirror', 'seoul'],
     ['dusk', 'jerusalem'],

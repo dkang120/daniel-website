@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Home intro: Ramallah photo in
+- Row 2, first photo: the Ramallah workshop (from Beyond) replaces the Jerusalem group selfie.
+
 ## 2026-12-23 — Art direction pass (branch art-direction)
 - Each featured pair is now "the work" (left) and "the world" (right). JC in Me: ivory linen scene + lemons on linen. TMU: concrete kept + real mixer photo with two posts. ModelLab: sharper site, morning-table setting for the phone, no empty chat gaps.
 - Fitness 19: real club, darker. Mai Mai: cream Pilates studio close-up (stock, swap for real product photos). Spec work: Bloom and Fieldnote tiles, Still Water stays a link.
