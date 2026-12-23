@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Bigger laptops
+- JC in Me and TMU laptops scaled up 6.5% (css/rec.css, `.rec__stage`).
+
 ## 2026-12-23 — TMU and ModelLab tile layouts
 - TMU: laptop content fills the screen; right tile is a framed print of three real events on the concrete, with two posts taking turns on the corner.
 - ModelLab: site window fills ~87% of the tile; right tile is just the texts, large, with typing dots.
