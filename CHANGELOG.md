@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — TMU and ModelLab tile layouts
+- TMU: laptop content fills the screen; right tile is a framed print of three real events on the concrete, with two posts taking turns on the corner.
+- ModelLab: site window fills ~87% of the tile; right tile is just the texts, large, with typing dots.
+
 ## 2026-12-23 — Home intro: Ramallah photo in
 - Row 2, first photo: the Ramallah workshop (from Beyond) replaces the Jerusalem group selfie.
 

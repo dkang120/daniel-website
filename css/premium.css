@@ -418,3 +418,6 @@ html.r4 .sec-h--add+.pv-grid{margin-top:28px}
 html.r4 .pv-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pv-grid--two .pvg__m{aspect-ratio:2/1}
 @media (max-width:1007px){html.r4 .pv-grid--two>.pvg:first-child{grid-column:auto}html.r4 .pv-grid--two{grid-template-columns:1fr}}
+
+/* ModelLab wide tile on phones: show the whole window, no side crop (2026-12-23) */
+@media (max-width:1007px){.is-ey #p-paid .proj__tile--w{aspect-ratio:832/480!important;height:auto!important}}
