@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — Values page removed
+- Footer link gone from every page, page out of the sitemap, js/flash.js deleted. /core-values/ now forwards to About.
+- To undo: `git revert` this commit.
+
 ## 2026-12-23 — [solidcore] poster concept added
 - Less space above "additional work" and "spec and concept work" (72px, 56px on phones).
 - Spec row on Home is now three across: [solidcore], Bloom, Fieldnote. The [solidcore] tile is a 2s loop (six frames, 1/3s each) and links to /work/spec/#solidcore, where the three posters show in full.
