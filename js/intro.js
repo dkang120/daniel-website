@@ -1,5 +1,5 @@
 /* Home intro: a contact sheet (2026-12-19). Nine photos fill a 3×3 sheet, the rest fade, the last one (Uji) moves to the
-   centre and opens into the hero photo. About 1.2s plus a 0.5s opening (was 2.9s), once per session, only on a fresh landing (the head snippet adds
+   centre and opens into the hero photo. About 3s plus a 0.8s opening (slowed 2026-12-23, was 1.2s + 0.5s), once per session, only on a fresh landing (the head snippet adds
    html.dk-intro; ?intro=1 forces it), skippable, off for reduced motion, bails out on slow connections. */
 (function () {
   var root = document.documentElement;
@@ -17,8 +17,8 @@
     ['river', 'han river'],
     ['uji', 'uji']
   ];
-  var n = DAY.length, BEAT = 45, FILL = 260, FULL = (n - 1) * BEAT + FILL, // 620: sheet is full
-      FADE0 = FULL + 100, FADE = 220, MOVE0 = FADE0 + 60, MOVE = 360, STOP = MOVE0 + MOVE + 40, OPEN = 480; // STOP 1180
+  var n = DAY.length, BEAT = 150, FILL = 480, FULL = (n - 1) * BEAT + FILL, // 1680: sheet is full
+      FADE0 = FULL + 380, FADE = 420, MOVE0 = FADE0 + 120, MOVE = 680, STOP = MOVE0 + MOVE + 120, OPEN = 760; // STOP 2980
 
   var box = document.createElement('div');
   box.className = 'dki'; box.setAttribute('aria-hidden', 'true');

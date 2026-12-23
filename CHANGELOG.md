@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Slower home intro
+- Contact sheet runs about 3s plus a 0.8s opening (was 1.2s + 0.5s), so each photo and place name can be read. Skip button and once-per-visit rule unchanged.
+
 ## 2026-12-23 — Case studies rewritten résumé style
 - Same layout. One line on the job, what I did, results. Problem lines, Background and What I learned are gone.
 
