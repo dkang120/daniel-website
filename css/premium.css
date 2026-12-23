@@ -142,12 +142,12 @@ html.r5 .pv-quote{display:block;max-width:640px;margin:clamp(88px,8vw,120px) aut
 .pv-quote__by{margin-top:16px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
 .pv-quote__by a{color:inherit}
 
-/* r6: a real closing at the top of the footer. */
-.pv-close{display:block;padding:clamp(40px,4vw,56px) 0 clamp(32px,3vw,44px);border-top:1px solid var(--line)}
+/* r6: a small closing line at the top of the footer (one slim row since 2026-12-23). */
+.pv-close{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:18px 0 20px;border-top:1px solid var(--line)}
 .pv-close+.ft__grid{border-top:0!important}
 html.r6 .is-ey .footer.ft{margin-top:clamp(72px,7vw,104px)!important}
-.pv-close__h{margin:0;font-size:clamp(24px,2.1vw,30px);line-height:1.15;letter-spacing:-.8px;color:var(--ink)}
-.pv-close__a{display:flex;gap:32px;margin-top:16px!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.pv-close__h{margin:0;font-size:16px;line-height:20px;letter-spacing:-.2px;color:var(--ink)}
+.pv-close__a{display:flex;gap:24px;margin:0!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
 .pv-close__a a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
 /* r7: a softer, slightly slower cross-fade between pages. */

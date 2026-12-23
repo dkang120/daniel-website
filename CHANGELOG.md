@@ -845,3 +845,4 @@ Measured all 12 pages at 1440×900 and 390×844, plus all 6 hero slides (APCA Lc
 - 2026-11-22: Résumé PDF replaced with the latest Google Doc export (Meta Ads Manager added to Software; Paid Social A/B Testing added to Skills; new ModelLab bullet on the Meta Ads A/B test). Skills page and Experience ModelLab entry updated to match. Résumé links now ?v=8.
 - 2026-12-23: Home hero photos share one film grade (`tools/grade_hero.py`, always starts from the ungraded originals in commit faa34d5); intro Uji frame matched. Page background stays white.
 - 2026-12-23: Contact taken out of the header and menu on every page (the contact section above the footer stays). Fixed the Uji focus copy: the grade had flattened its transparency, turning the friend into a black silhouette.
+- 2026-12-23: "Let’s work together" shrunk from a section to one slim row above the footer, every page.
