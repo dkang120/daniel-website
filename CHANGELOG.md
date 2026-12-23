@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Case studies rebuilt, one look per project
+- New shared layout in css/case.css (`.cx`): outcome-led opening, one-line role/dates/scope, text at 720px, visuals up to 1000px, 56px between sections (was 96px), project-specific headings, metrics only where they mean something.
+- JC in Me leads with creative, five posts instead of ten. TMU has a milestone chart and an acquisition/partnerships/activation story. ModelLab opens on the two ads and says no one signed up. Fitness 19 is target vs. actual. Video research has real charts and a method section. Fieldnote uses its own palette and type.
+- Bloom has its own page at /work/bloom-spec/ (was a redirect to the PDF). /work/spec/ is now a short index. Home tiles for Bloom and Fieldnote link straight to their pages.
+- Corrected: the 26.1 video has the highest comment rate among videos over 100K views, not of all 166.
+- To undo: `git revert` this commit.
+
 ## 2026-12-23 — Phone layout
 - Every project on the home page is full width, one shape (832:480), with a one-line title above the picture.
 

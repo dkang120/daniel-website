@@ -1,6 +1,6 @@
 """Build css/site.css: every stylesheet merged into one file, in the cascade order pages used to load them.
 
-Edit the source files (style, mobile, desktop, ey, premium, rec, os), then run  python3 tools/bust.py
+Edit the source files (style, mobile, desktop, ey, premium, rec, os, case), then run  python3 tools/bust.py
 (it calls this first). Pages load only css/site.css, so one request replaces six.
 mobile.css and desktop.css keep their old media conditions by being wrapped in @media blocks.
 """
@@ -9,7 +9,7 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = ROOT / "css"
 ORDER = [("style.css", None), ("mobile.css", "(max-width:1007px)"), ("desktop.css", "(min-width:1008px)"),
-         ("ey.css", None), ("premium.css", None), ("rec.css", None), ("os.css", None)]
+         ("ey.css", None), ("premium.css", None), ("rec.css", None), ("os.css", None), ("case.css", None)]
 
 def minify(s):
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
