@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — "hiring? say hi." on Home
+- Replaces "so, let’s close."; "copy email" button under it. Additional work sits right under Fieldnote. To undo: `git revert` this commit.
+
 ## 2026-12-23 — "so, let’s close." on Home
 - Big closing line above the Home footer, same type as the opener. To undo: `git revert -m 1` the merge "Merge so, let's close. footer".
 

@@ -110,7 +110,16 @@ html.r4 .is-ey.is-home .addw .pv-grid{margin-top:32px}
 
 /* footer on Home: answers the opener in the same type */
 html.r6 .is-ey.is-home .footer.ft.ft--end{padding-bottom:40px!important}
-.ft__end{display:flex;align-items:center;justify-content:center;min-height:min(66svh,580px);border-top:1px solid #e6e6e9;text-align:center}
+.ft__end{display:flex;align-items:center;justify-content:center;min-height:min(66svh,580px);text-align:center}
 .ft__line{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-size:clamp(28px,min(8.6vw,13vh),76px);line-height:1.12;letter-spacing:-.045em;color:#0f0f0f}
 .ft--end .ft__base{margin-top:44px!important}
 @media (max-width:1007px){.ft__end{min-height:46svh}}
+
+/* additional work sits directly under the last spec row, sharing its line */
+html.r4 .is-ey.is-home .ey-work .addw .sec-h--add{margin-top:0!important;border-top:0;padding:26px 0}
+.ft__end{flex-direction:column;gap:20px}
+.ft__say{padding:10px 14px;border:0;background:none;font:400 17px/1.3 "Heros",Helvetica,Arial,sans-serif;letter-spacing:-.025em;color:#0f0f0f;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:#b9b9b6;transition:text-decoration-color .2s}
+.ft__say:hover{text-decoration-color:#0f0f0f}
+.ft__say:focus-visible{outline:2px solid #0f0f0f;outline-offset:2px}
+@media (max-width:1007px){.ft__end{gap:12px}}
+html.r6 .is-ey.is-home .footer.ft.ft--end{margin-top:0!important}
