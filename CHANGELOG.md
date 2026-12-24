@@ -2,6 +2,7 @@
 
 ## 2026-12-24 — Seoul photo and marked quote
 - Home gallery: the Seoul mirror photo is back in place of the Han River one. Leslie's quote on Home is larger, with the old black marker wiping across "completely true to who we are."
+- Beyond on phones: the Uji bridge photo is hidden (still on desktop).
 - About photo on desktop is larger and centered beside the bio. Desktop footer is one line, sized like the header; About, Essays and Résumé are only in the header there.
 
 ## 2026-12-24 — Desktop layouts restored
