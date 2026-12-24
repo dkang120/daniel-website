@@ -107,3 +107,10 @@ html.pv7 .is-case::before{background:rgba(252,252,251,.94)}
 .addw[open]::details-content{height:auto}
 html.r4 .is-ey.is-home .addw .pv-grid{margin-top:32px}
 @media (prefers-reduced-motion:reduce){.addw__v,.addw::details-content{transition:none}}
+
+/* footer on Home: answers the opener in the same type */
+html.r6 .is-ey.is-home .footer.ft.ft--end{padding-bottom:40px!important}
+.ft__end{display:flex;align-items:center;justify-content:center;min-height:min(66svh,580px);border-top:1px solid #e6e6e9;text-align:center}
+.ft__line{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-size:clamp(28px,min(8.6vw,13vh),76px);line-height:1.12;letter-spacing:-.045em;color:#0f0f0f}
+.ft--end .ft__base{margin-top:44px!important}
+@media (max-width:1007px){.ft__end{min-height:46svh}}
