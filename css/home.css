@@ -11,7 +11,7 @@ html.pv2 .is-ey.is-home .hd__in,.is-ey.is-home .ey-home.ey-home,.is-ey.is-home .
 html.dk-cover .cv{display:block}
 html.dk-cover{overscroll-behavior:none}  /* no overflow:hidden: it would drop the scrollbar and nudge the header */
 html .is-ey.is-home .cv .cv__h{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(28px,min(8.6vw,13vh),76px);line-height:1.12;letter-spacing:-.045em!important;color:#0f0f0f}
-.cv__half{position:absolute;left:0;right:0;height:50%;display:flex;justify-content:center;background:#f8f8f6;will-change:transform}
+.cv__half{position:absolute;left:0;right:0;height:50%;display:flex;justify-content:center;background:#fcfcfb;will-change:transform}
 .cv__half:first-child{top:0;align-items:flex-end;transform:translateY(calc(var(--cv,0)*-101%))}
 .cv__half:last-child{bottom:0;align-items:flex-start;transform:translateY(calc(var(--cv,0)*101%))}
 /* the paper edge shows only once it starts to part */
@@ -66,7 +66,7 @@ html.r4 .is-ey.is-home .pvg .pvg__cap{order:0;margin:var(--cap) 0 0!important}
 @media (max-width:1007px){.is-ey.is-home .pv-inter{margin-bottom:calc(var(--pause) - var(--proj) + 41px)!important}}
 html.pv6 .is-ey.is-home main .pv-inter__t{font-size:clamp(32px,5vw,68px);line-height:1.28;letter-spacing:-.045em!important}
 .pv-inter__m{position:relative;display:inline-block;white-space:nowrap;line-height:1.14;padding:0 .16em 0 .12em}
-.pv-inter__m::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0 0 -.12em;padding:inherit;background:#0f0f0f;color:#f8f8f6;clip-path:inset(.05em 0 0 0);transition:clip-path .8s cubic-bezier(.65,0,.35,1)}
+.pv-inter__m::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0 0 -.12em;padding:inherit;background:#0f0f0f;color:#fcfcfb;clip-path:inset(.05em 0 0 0);transition:clip-path .8s cubic-bezier(.65,0,.35,1)}
 .pv-inter__m.is-wait::after{clip-path:inset(.05em 100% 0 0)}
 
 /* spec work: a list of names in big type, no pictures and nothing on hover; a click opens the work */
@@ -88,11 +88,11 @@ html.r4 .is-ey.is-home .pv-grid{row-gap:var(--proj)}
   html.pv4.pv5 .is-ey.is-home a.proj__a:hover .proj__cap::after,html.pv4 .is-ey.is-home a.proj__a:hover .proj__cap::before{transition:opacity .18s ease-out .14s,transform .3s cubic-bezier(.22,1,.36,1) .14s}
 }
 
-/* page colour and accent, every page: paper #f8f8f6, shrine red #a8321c (numbers, counts, markers, link hovers) */
-html,html .is-ey{background:#f8f8f6!important}
-html.pv4 body.is-ey{--accent:#a8321c;--bg:#f8f8f6}
-html.pv2 .is-ey .header.hd.header--solid{background:rgba(248,248,246,.94)!important}
-html.pv7 .is-case::before{background:rgba(248,248,246,.94)}
+/* page colour and accent, every page: paper #fcfcfb, shrine red #a8321c (numbers, counts, markers, link hovers) */
+html,html .is-ey{background:#fcfcfb!important}
+html.pv4 body.is-ey{--accent:#a8321c;--bg:#fcfcfb}
+html.pv2 .is-ey .header.hd.header--solid{background:rgba(252,252,251,.94)!important}
+html.pv7 .is-case::before{background:rgba(252,252,251,.94)}
 .is-ey.is-home .projs .proj__cap .proj__no,.is-ey.is-home .pvg__no,html .is-ey.is-home .sec-h .sec-h__n{color:var(--accent)!important}
 
 /* fine print: a dense block of small type between the big spec names and the footer, so the work clearly ends here */

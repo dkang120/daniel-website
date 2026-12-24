@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — [solidcore] campaign page, whiter background
+- work/solidcore is live and opens from the spec list. Every page background is #FCFCFB (was #F8F8F6). To undo: `git revert -m 1` this merge.
+
 ## 2026-12-23 — Fine print between spec work and footer
 - Dense block of small type (timeline, skills, tools, essays, certifications, site details) so the work clearly ends before the footer. To undo: `git revert` this commit.
 
