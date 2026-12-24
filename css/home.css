@@ -68,8 +68,8 @@ html.pv6 .is-ey.is-home main .pv-inter__t{font-size:clamp(32px,5vw,68px);line-he
 .pv-inter__m::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0 0 -.12em;padding:inherit;background:#0f0f0f;color:#f8f8f6;clip-path:inset(.05em 0 0 0);transition:clip-path .8s cubic-bezier(.65,0,.35,1)}
 .pv-inter__m.is-wait::after{clip-path:inset(.05em 100% 0 0)}
 
-/* spec row: the middle piece sits a little lower, same drop as ModelLab */
-@media (min-width:1008px){.is-ey.is-home .sec-h--add~.pv-grid:has(#p-solidcore){padding-bottom:var(--drop)}.is-ey.is-home #p-solidcore+.pvg{margin-top:var(--drop)!important;margin-bottom:calc(var(--drop)*-1)}}
+/* spec row: the middle piece sits lower */
+@media (min-width:1008px){.is-ey.is-home .sec-h--add~.pv-grid:has(#p-solidcore){padding-bottom:72px}.is-ey.is-home #p-solidcore+.pvg{margin-top:72px!important;margin-bottom:-72px}}
 html.r4 .is-ey.is-home .pv-grid{row-gap:var(--proj)}
 
 /* caption hover: one label leaves fully before the other arrives, both ways, so they never overlap */
