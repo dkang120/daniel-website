@@ -38,7 +38,7 @@ html .sk.is-ey{--k:#000;--b:#036BFE;--n:#071C5D;--w:#EEF0F4;--s:#A3C8FF;backgrou
 .sk-st{background:#000;color:#fff;padding:110px 28px 28px}
 .sk-how{padding:120px 28px 110px}.sk-how ul{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px!important}
 .sk-how li{border-top:3px solid #000;padding-top:16px;font-size:16px;line-height:1.5}.sk-how b{display:block;font-size:18px;margin-bottom:6px}
-.sk-next{display:block;overflow:hidden;background:#ff0088;color:#fff!important;text-decoration:none!important;padding:26px 28px 20px}
+.sk-next{display:block;overflow:hidden;background:#9a4f31;color:#fff!important;text-decoration:none!important;padding:26px 28px 20px}
 .sk-next span{display:block;font-size:15px}.sk-next b{display:block;margin-top:10px;font:400 min(17.6vw,260px)/.9 "SK Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.012em;white-space:nowrap}
 .sk .footer.ft{margin-top:0!important;padding-top:32px}
 @media (max-width:760px){
