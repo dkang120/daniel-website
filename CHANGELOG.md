@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Bloom landing page
+- Bloom in the spec list opens work/bloom-spec (was the PDF deck). The deck is linked at the bottom of that page. To undo: `git revert` this commit.
+
 ## 2026-12-23 — Fieldnote page rebuilt with new art
 - work/fieldnote is a full brand page with live type and seven new photos (images/fn2-*). Old fn-* images stay in the repo. To undo: `git revert` this commit.
 
