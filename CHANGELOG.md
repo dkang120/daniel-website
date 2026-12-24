@@ -4,7 +4,7 @@
 - work/solidcore is live and opens from the spec list. Every page background is #FCFCFB (was #F8F8F6). To undo: `git revert -m 1` this merge.
 
 ## 2026-12-23 — Fine print between spec work and footer
-- Dense block of small type (timeline, skills, tools, essays, certifications, site details) so the work clearly ends before the footer. To undo: `git revert` this commit.
+- Dense block of small type (timeline, skills, tools, essays, certifications, site details) so the work clearly ends before the footer. Desktop only, hidden under 1008px. To undo: `git revert` this commit.
 
 ## 2026-12-23 — Spec work as a type list
 - Spec row is three big names, no pictures, nothing on hover. Cover peek waits 3.5s; more space under the statement. To undo: `git revert` this commit.
