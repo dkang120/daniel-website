@@ -96,7 +96,7 @@
   if (!calm) peek = setTimeout(function () {
     if (touched || busy) return;
     tween(.045, 620, ease, function () { if (!touched && !busy) tween(0, 720, ease); });
-  }, 1500);
+  }, 3500);
 })();
 
 /* the marker on "pay attention." */
