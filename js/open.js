@@ -30,7 +30,7 @@
     if (C) {
       var q = calm ? .45 : clamp((y - cl.offsetTop) / (cl.offsetHeight - C.H) * 1.12), mid = C.h + (C.H - C.h - 88) / 2, open = C.H - C.h - C.la - C.lb - 104, g = open * (1 - q), t = mid - (C.la + C.lb + g) / 2;
       C.a.style.top = t + 'px'; C.b.style.top = t + C.la + g + 'px'; C.s.style.top = t + C.la + 'px'; C.s.style.height = Math.max(0, g) + 'px';
-      C.i.style.height = open + 'px'; C.i.style.marginTop = -open / 2 + 'px';
+      C.i.style.height = open + 'px'; C.i.style.top = '28%'; C.i.style.marginTop = -open * .28 + 'px';
     }
   }
   var due = 0; function tick() { if (!due) due = requestAnimationFrame(function () { due = 0; draw(); }); }

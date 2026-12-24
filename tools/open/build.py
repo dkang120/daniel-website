@@ -113,7 +113,7 @@ home = f'''<main id="main" tabindex="-1">
 <div class="ls__g"><h2 class="ls__k s">additional work</h2><ul>
 <li><a href="{{}}work/video-research/"><span class="h">AI Video Research</span><span class="s">what makes people comment</span></a></li>
 <li id="p-maimai"><div class="off"><span class="h">Mai Mai</span><span class="s">growth strategy, in progress</span></div></li></ul></div></section>
-<section class="cl" id="contact" aria-label="Contact"><div class="cl__st"><p class="cl__a d">hiring?</p><div class="cl__s">{img("images/hero-portrait.webp", "Daniel taking a photo of you from across a café table")}</div><p class="cl__b d">say hi.</p><p class="cl__m t"><button class="u" type="button" data-mail>copy email</button><a class="u" href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></p></div></section>
+<section class="cl" id="contact" aria-label="Contact"><div class="cl__st"><p class="cl__a d">hiring?</p><div class="cl__s">{img("images/hiring-bridge.webp", "Daniel smiling with two thumbs up on a bridge in Uji, Japan")}</div><p class="cl__b d">say hi.</p><p class="cl__m t"><button class="u" type="button" data-mail>copy email</button><a class="u" href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></p></div></section>
 </main>'''
 page("index.html", "Daniel Kang", "Daniel Kang: 155K+ organic views in 90 days, 0 to 1,000+ members in 9 months, 225% of December sales quota. Social media marketing and sales in San Ramon, CA.", home, here="work",
      head='<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}</script>\n' + (HERE / "person.html").read_text())
