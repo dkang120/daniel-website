@@ -1,0 +1,44 @@
+/* Home recomposition (2026-12-23). Layout only: warm hero container, alternating image pairs, captions under the work,
+   quote and one interlude between projects, staggered spec row, 1200px column. Everything is scoped to .is-home. */
+.is-home{--in:48px;--pair:24px;--cap:16px;--proj:72px;--sec:104px;--pause:96px;--drop:40px}
+@media (max-width:1007px){.is-home{--in:20px;--pair:12px;--cap:12px;--proj:48px;--sec:64px;--pause:64px;--drop:0px}}
+
+/* one column: nav, hero, work and footer share the same edges */
+html.pv2 .is-ey.is-home .hd__in,.is-ey.is-home .ey-home.ey-home,.is-ey.is-home .footer.ft{max-width:calc(1200px + var(--in)*2)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--in)!important;padding-right:var(--in)!important;box-sizing:border-box}
+
+/* hero: opening spread on warm off-white */
+html.r1 .is-ey.is-home .ey-hero{--muted:#63636c;--line:#e0ddd4;margin-top:32px;padding:48px!important;min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:48px;align-items:center!important;background:#f2f0ea;border-radius:12px}
+html.r1 .is-ey.is-home .ey-hero__text{padding:0}
+html.r1 .is-ey.is-home .ey-hero__media{height:auto!important;aspect-ratio:3/2!important}
+@media (min-width:1008px) and (max-width:1199px){html.r1 .is-ey.is-home .ey-hero{padding:32px!important;gap:32px}}
+@media (max-width:1007px){
+  html.r1 .is-ey.is-home .ey-hero{margin-top:12px;padding:28px 20px 20px!important;grid-template-columns:minmax(0,1fr);gap:28px}
+  html.r1 .is-ey.is-home .ey-hero__media{aspect-ratio:5/4!important}
+}
+
+/* section rhythm */
+html.r1 .is-ey.is-home .ey-work,html.r4 .is-ey.is-home .ey-work .sec-h--add,html.r6 .is-ey.is-home .footer.ft{margin-top:var(--sec)!important}
+
+/* featured: 60/40, 40/60, 60/40 (the tiles' own 832:543 split, so no picture is re-cropped) */
+.is-ey.is-home .ey-home .projs.projs{display:flex!important;flex-direction:column;gap:var(--proj)!important}
+.is-ey.is-home .projs .proj__a.proj__a{display:block!important}
+.is-ey.is-home .projs .proj__media{gap:var(--pair)}
+.is-ey.is-home .projs .proj__a>.proj__cap{margin:var(--cap) 0 0!important}
+@media (min-width:1008px){
+  .is-ey.is-home .proj--flip .proj__media{grid-template-columns:543fr 832fr!important}
+  /* ModelLab: the second picture drops; its caption stays under the first picture, beside the drop */
+  .is-ey.is-home .proj--drop .proj__tile--n{margin-top:var(--drop);margin-bottom:calc(var(--drop)*-1)}
+  .is-ey.is-home .proj--drop .proj__cap{width:calc((100% - var(--pair))*832/1375)}
+}
+@media (max-width:1007px){.is-ey.is-home .projs .proj__tile--n{display:block!important;aspect-ratio:543/480!important;height:auto!important}}
+
+/* pauses between projects */
+html.r5 .is-home .projs .pv-quote,.pv-inter{max-width:600px;margin:calc(var(--pause) - var(--proj)) auto;text-align:center}
+.is-ey.is-home .pv-inter{max-width:760px}
+.pv-inter .lbl{margin:0;color:var(--muted)}
+html.pv6 .is-ey.is-home main .pv-inter__t{margin:16px 0 0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
+
+/* smaller work */
+html.r4 .is-ey.is-home .pvg .pvg__cap{order:0;margin:var(--cap) 0 0!important}
+html.r4 .is-ey.is-home .pv-grid{row-gap:var(--proj)}
+@media (min-width:1008px){.is-home .pv-grid--stagger>.pvg:nth-child(2){margin-top:32px}}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Home recomposed (css/home.css)
+- Hero sits in a warm off-white container (#F2F0EA). Home column is 1200px, nav and footer on the same edges.
+- Pairs alternate 60/40, 40/60, 60/40; ModelLab's second picture drops 40px. Titles moved under the pictures. Phones now show both pictures.
+- Leslie's quote moved after JC in Me; one interlude line before ModelLab. Middle spec card sits 32px lower.
+- To undo: `git revert` this commit.
+
 ## 2026-12-23 — Values page removed
 - Footer link gone from every page, page out of the sitemap, js/flash.js deleted. /core-values/ now forwards to About.
 - To undo: `git revert` this commit.
