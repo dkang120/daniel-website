@@ -12,7 +12,7 @@
     if (O) {
       O.H = O.st.offsetHeight; O.h = O.hd.offsetHeight; O.la = O.a.offsetHeight + (O.a.offsetTop - O.h); O.lb = O.b.offsetHeight;
       O.s.style.top = O.h + 'px'; O.s.style.bottom = 0; O.over = Math.max(0, O.r.scrollWidth - R.clientWidth);
-      O.first = O.H * .5; O.s.style.bottom = 0; O.run = O.over * .7; op.style.height = calm ? '' : O.H + O.first + O.run + 'px';
+      O.first = O.H * .5; var big = Math.min(O.H - O.h - 24, 640); O.s.style.top = O.H - big + 'px'; O.s.style.bottom = 0; O.over = Math.max(0, O.r.scrollWidth - R.clientWidth); O.run = O.over * .7; op.style.height = calm ? '' : O.H + O.first + O.run + 'px';
     }
     if (C) { C.H = C.st.offsetHeight; C.h = O ? O.hd.offsetHeight : 64; C.la = C.a.offsetHeight; C.lb = C.b.offsetHeight; }
     draw();
@@ -22,15 +22,15 @@
   function draw() {
     var y = scrollY;
     if (O) {
-      var p = calm ? 0 : clamp(y / O.first), e = p, top = O.h + O.la * (1 - e), bot = O.lb * (1 - e), gap = O.H - O.h - O.la - O.lb, half = shut * gap / 2;
-      O.a.style.transform = 'translate3d(0,' + (half - O.la * e) + 'px,0)'; O.b.style.transform = 'translate3d(0,' + (O.lb * e - half) + 'px,0)';
+      var p = calm ? 0 : clamp(y / O.first), e = p, end = Math.min(O.H - O.h - 24, 640), pad = (O.H - O.h - end) / 2, top = O.h + O.la + (pad - O.la) * e, bot = O.lb + (pad - O.lb) * e, gap = O.H - O.h - O.la - O.lb, half = shut * gap / 2;
+      O.a.style.transform = 'translate3d(0,' + (half - (O.la + 20) * e) + 'px,0)'; O.b.style.transform = 'translate3d(0,' + (O.lb * e - half) + 'px,0)';
       O.s.style.top = top + 'px'; O.s.style.bottom = bot + 'px'; O.s.style.clipPath = shut ? 'inset(' + half + 'px 0)' : '';
       O.r.style.transform = calm ? '' : 'translate3d(' + -clamp((y - O.first * .35) / (O.run + O.first * .65)) * Math.max(0, O.r.scrollWidth - R.clientWidth) + 'px,0,0)';
     }
     if (C) {
-      var q = calm ? .45 : clamp((y - cl.offsetTop) / (cl.offsetHeight - C.H) * 1.12), mid = C.h + (C.H - C.h - 88) / 2, open = C.H - C.h - C.la - C.lb - 104, g = open * (1 - q), t = mid - (C.la + C.lb + g) / 2;
+      var q = calm ? .45 : clamp((y - cl.offsetTop) / (cl.offsetHeight - C.H) * 1.12), mid = C.h + (C.H - C.h - 88) / 2, open = Math.min(420, C.H - C.h - C.la - C.lb - 104), g = open * (1 - q), t = mid - (C.la + C.lb + g) / 2;
       C.a.style.top = t + 'px'; C.b.style.top = t + C.la + g + 'px'; C.s.style.top = t + C.la + 'px'; C.s.style.height = Math.max(0, g) + 'px';
-      C.i.style.height = open + 'px'; C.i.style.top = '28%'; C.i.style.marginTop = -open * .28 + 'px';
+      C.i.style.height = open + 'px'; C.i.style.top = '36%'; C.i.style.marginTop = -open * .36 + 'px';
     }
   }
   var due = 0; function tick() { if (!due) due = requestAnimationFrame(function () { due = 0; draw(); }); }
