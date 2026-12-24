@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — "so, let’s close." on Home
+- Big closing line above the Home footer, same type as the opener. To undo: `git revert -m 1` the merge "Merge so, let's close. footer".
+
 ## 2026-12-23 — Spec pages stand alone
 - No site footer and no Next link on [solidcore], Fieldnote and Bloom. "← Work" at the top goes back. To undo: `git revert` this commit.
 
