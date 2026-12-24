@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Fieldnote page rebuilt with new art
+- work/fieldnote is a full brand page with live type and seven new photos (images/fn2-*). Old fn-* images stay in the repo. To undo: `git revert` this commit.
+
 ## 2026-12-23 — [solidcore] campaign page, whiter background
 - work/solidcore is live and opens from the spec list. Every page background is #FCFCFB (was #F8F8F6). To undo: `git revert -m 1` this merge.
 
