@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — Home refinements
+- Interlude label removed, ModelLab caption runs below both pictures, spec row level again, caption hover no longer overlaps "view project".
+- To undo: `git revert` this commit.
+
 ## 2026-12-23 — Home recomposed (css/home.css)
 - Hero sits in a warm off-white container (#FAF9F7). Home column is 1200px, nav and footer on the same edges.
 - Pairs alternate 60/40, 40/60, 60/40; ModelLab's second picture drops 40px. Titles moved under the pictures. Phones now show both pictures.
