@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Site redesign: opens and closes
+- Home, About, Essays, Beyond, 404 and the five case pages rebuilt on one stylesheet (css/open.css) and one script (js/open.js). Pages are generated: edit tools/open/build.py, then run `python3 tools/open/build.py`.
+- [solidcore], Fieldnote and Bloom are unchanged and still use css/site.css.
+- To undo: `git revert -m 1` the merge "Merge site redesign". The previous site is also saved on branch `before-redesign`.
+
 ## 2026-12-23 — "hiring? say hi." on Home
 - Replaces "so, let’s close."; "copy email" button under it. Additional work sits right under Fieldnote. To undo: `git revert` this commit.
 
