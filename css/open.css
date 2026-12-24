@@ -130,3 +130,4 @@ html.wait .op__st{visibility:hidden}
 .qu .ar__b{font-size:16.5px;line-height:1.6;letter-spacing:-.01em;max-width:36em}.qu .ar__b h2{font-size:18px;margin:1.8em 0 .5em}
 .qu .by{gap:40px}.qu .nx{padding-top:12px}.qu .nx .pg__h{font-size:clamp(21px,1.75vw,26px);margin-top:4px;padding-bottom:0}
 @media(max-width:800px){.qu .abt figure img{width:62vw}.qu .row--s>*{width:calc(56vw*var(--r))}.qu .xp li>*{padding:12px 0}.qu .sc>h2{font-size:15px}}
+@media(min-width:801px){.qu--c>*{margin-left:auto;margin-right:auto}.qu--c>.t{width:100%;max-width:940px!important;padding-right:calc(940px - 30em)}}
