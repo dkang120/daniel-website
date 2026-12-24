@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Spec work as a type list
+- Spec row is three big names, no pictures, nothing on hover. Cover peek waits 3.5s; more space under the statement. To undo: `git revert` this commit.
+
 ## 2026-12-23 — Home opens on a cover
 - First screen is the header and "social media marketer who can close." only; click, swipe, scroll or a key parts it onto About (js/cover.js). Header name closes it again. Shown on fresh landings only.
 - About replaces the charcoal hero: new bio, same stats, links and photos. Statement marked in black, spec row uneven (0/72/32).
