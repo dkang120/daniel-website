@@ -120,3 +120,13 @@ img,video,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 html.wait .op__st{visibility:hidden}
 @media(max-width:800px){.op__s{top:calc(var(--hd) + var(--d)*2.2);bottom:calc(var(--d)*2.1 + 100px)}}
+/* about, essays, beyond: a quieter scale, same left edge as the header */
+.qu{--h:clamp(21px,1.75vw,26px);--t:clamp(16px,1.15vw,17px);--b:15px;--s:13px;--gap:clamp(56px,5.4vw,84px);font-size:15px;padding-top:clamp(28px,3.4vw,52px)}
+.qu>*{max-width:940px}.qu .h{line-height:1.2;letter-spacing:-.032em}.qu .t{line-height:1.45;letter-spacing:-.016em}
+.qu .pg__h{font-size:clamp(28px,2.5vw,36px);line-height:1.12;letter-spacing:-.04em}
+.qu .abt{margin-top:28px}.qu .abt__x{max-width:33em}
+.qu .xp li>*{grid-template-columns:4fr 3fr 130px;padding:11px 0}.qu .xp em{font-size:14px}.qu .xp i{font-size:13px}.qu .sk div{padding:10px 0}.qu .kw{gap:32px}.qu .kw cite{margin-top:8px}
+.qu .es,.qu .ar,.qu .by{margin-top:clamp(28px,2.8vw,40px)}.qu .es a{padding:14px 0 16px}.qu .es a>.s,.qu .ar__m{font-size:14px}
+.qu .ar__b{font-size:16.5px;line-height:1.6;letter-spacing:-.01em;max-width:36em}.qu .ar__b h2{font-size:18px;margin:1.8em 0 .5em}
+.qu .by{gap:40px}.qu .nx{padding-top:12px}.qu .nx .pg__h{font-size:clamp(21px,1.75vw,26px);margin-top:4px;padding-bottom:0}
+@media(max-width:800px){.qu .abt figure img{width:62vw}.qu .row--s>*{width:calc(56vw*var(--r))}.qu .xp li>*{padding:12px 0}.qu .sc>h2{font-size:15px}}

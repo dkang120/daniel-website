@@ -192,7 +192,7 @@ def job(r, c, k, d, h):
     t, e = (f'a href="{h}"', "a") if h else ("div", "div")
     return f"<li><{t}><b>{c}<em>{r}</em></b><span>{k}</span><i>{d}</i></{e}></li>"
 skills = [("Marketing", "Growth marketing, social media marketing, paid social, email marketing, go-to-market strategy, influencer marketing, community building, A/B testing"), ("Sales", "Cold calling, lead qualification, objection handling, outbound sales, consultative selling"), ("Tools", "Meta Ads Manager, Klaviyo, HubSpot, Figma, Canva, Framer, Excel"), ("AI", "Claude, ChatGPT, Gemini video analysis, Gamma"), ("Certifications", "Google Ads Search, HubSpot Inbound Marketing, HubSpot Social Media Marketing, NASM CPT"), ("Languages", "English, Korean")]
-page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can close: #1 in club membership sales, 155K+ organic views in 90 days, and a campus network grown from 0 to 1,000+ members.", f'''<main class="w pg" id="main" tabindex="-1"><h1 class="pg__h">i’m daniel!</h1>
+page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can close: #1 in club membership sales, 155K+ organic views in 90 days, and a campus network grown from 0 to 1,000+ members.", f'''<main class="w pg qu" id="main" tabindex="-1"><h1 class="pg__h">i’m daniel!</h1>
 <div class="abt"><div class="abt__x t">
 <p>I’m a marketer, closer, and matcha regular living in San Ramon, California. Most of what I do comes back to two questions: what makes people show up, and what makes them say yes once they’re there.</p>
 <p>Right now I’m the Growth Marketing Intern at Mai Mai, a Pilates grip sock startup. I work with the owner on the launch: which channels come first, and when ads are worth paying for.</p>
@@ -208,17 +208,17 @@ page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer
 
 # ---------- essays
 li = "".join(f'<li><a href="{k}/"><span class="h">{e["h"]}</span><span class="s">{e["sub"][0].upper() + e["sub"][1:]}<br>{e["meta"][0]}</span></a></li>' for k, e in ES.items())
-page("writing/index.html", "Essays — Daniel Kang", "Short notes by Daniel Kang on social media marketing, creators and sales.", f'<main class="w pg" id="main" tabindex="-1"><h1 class="pg__h">essays</h1><ul class="es">{li}</ul></main>', here="essays")
+page("writing/index.html", "Essays — Daniel Kang", "Short notes by Daniel Kang on social media marketing, creators and sales.", f'<main class="w pg qu" id="main" tabindex="-1"><h1 class="pg__h">essays</h1><ul class="es">{li}</ul></main>', here="essays")
 ks = list(ES)
 for i, k in enumerate(ks):
     e, n = ES[k], ks[(i + 1) % len(ks)]
     body = re.sub(r"</div>\s*<p class=\"lbl post__next\">.*", "", e["body"], flags=re.S)
-    page(f"writing/{k}/index.html", e["title"], e["desc"], f'''<main class="w pg" id="main" tabindex="-1"><article><h1 class="pg__h">{e["h"]}</h1><div class="ar"><p class="ar__m">{e["sub"][0].upper() + e["sub"][1:]}<br>{e["meta"][0]}, {e["meta"][1]}</p><div class="ar__b">{body}</div></div></article>
+    page(f"writing/{k}/index.html", e["title"], e["desc"], f'''<main class="w pg qu" id="main" tabindex="-1"><article><h1 class="pg__h">{e["h"]}</h1><div class="ar"><p class="ar__m">{e["sub"][0].upper() + e["sub"][1:]}<br>{e["meta"][0]}, {e["meta"][1]}</p><div class="ar__b">{body}</div></div></article>
 <a class="nx" href="../{n}/"><span class="s">next</span><span class="pg__h">{ES[n]["h"]}</span></a></main>''', here="essays")
 
 # ---------- beyond
 life = [("ramallah", "Two people talking in the shade of a workshop on a Ramallah side street", "Neighborhood work, Ramallah", "Serving alongside local families and shop owners on a community service trip."), ("olives", "Walking in Jerusalem at sunset", "Mount of Olives, Jerusalem", "Walking through the old city at sunset on a service trip."), ("uji-bridge", "Daniel on a bridge in Uji", "Uji Bridge, Japan", "The river town that made Japan’s matcha famous."), ("cafe-hopping", "Matcha from Wabicha café", "Wabicha, Osaka", "Following matcha from its source to a modern Osaka tea bar."), ("yummy-matcha", "Daniel and friends with matcha and soft serve", "Soft serve, Palo Alto", "Field research on the matcha craze."), ("nara-deer", "Feeding deer in Nara", "Feeding the deer, Nara", "Over a thousand deer roam Nara Park, protected as a national natural monument.")]
 L = [cell(f"images/life-{n}.webp", a, f"<b>{t}</b>{x}", eager=i < 3) for i, (n, a, t, x) in enumerate(life)]
-page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><h1 class="pg__h">outside</h1><p class="t" style="margin-top:28px;max-width:30em">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p><div class="by">{row(*L[:3], label="Ramallah, Jerusalem and Uji")}{row(*L[3:], label="Osaka, Palo Alto and Nara")}</div></main>')
+page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg qu" id="main" tabindex="-1"><h1 class="pg__h">outside</h1><p class="t" style="margin-top:28px;max-width:30em">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p><div class="by">{row(*L[:3], label="Ramallah, Jerusalem and Uji")}{row(*L[3:], label="Osaka, Palo Alto and Nara")}</div></main>')
 page("404.html", "Page not found — Daniel Kang", "This page moved or never existed.", f'<main class="w pg nf" id="main" tabindex="-1"><h1 class="pg__h">this page moved or never existed.</h1><p class="me__l"><a class="u" href="/#work">see the work</a><a class="u" href="/{CV}" target="_blank" rel="noopener">résumé</a><a class="u" href="/">home</a></p></main>')
 print("built")
