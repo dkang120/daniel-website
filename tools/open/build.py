@@ -82,7 +82,7 @@ strip = "".join([
 photos = [("images/hero-2-2000.webp", "Daniel and a friend at Byodo-in temple in Uji, Japan", "Uji, Japan", "58% 50%"),
           ("images/hero-1-2000.webp", "Daniel and a friend with the deer in Nara, Japan", "Nara, Japan", "30% 50%"),
           ("images/life-ramallah.webp", "Two people talking in the shade of a workshop on a Ramallah side street", "Ramallah, Palestine", "50% 60%"),
-          ("images/life-han-river.webp", "Daniel and a friend by the Han River in Seoul at night", "Seoul, South Korea", "50% 60%")]
+          ("images/hero-6-2000.webp", "A Seoul street reflected in a convex mirror", "Seoul, South Korea", "50% 50%")]
 gal = "".join(f'<img {"class=on " if i == 0 else "aria-hidden=true data-"}src="{{}}{p}?v={v(p)}" alt="{a}" data-place="{c}" style="object-position:{o}" loading="lazy" decoding="async">' for i, (p, a, c, o) in enumerate(photos))
 
 swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-position:{o}" ', 1) for p, a, c, o in photos], label="Travel photos", cls="sw ph")
