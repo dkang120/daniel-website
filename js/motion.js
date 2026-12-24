@@ -86,7 +86,7 @@
       lenis.scrollTo(Math.max(0, y), { immediate: o.behavior !== 'smooth' });   /* same lerp glide as her anchor scrolls */
     };
     function syncScrollLock() {
-      var lock = doc.classList.contains('dk-intro') || body.classList.contains('no-scroll') || !!document.querySelector('dialog[open]');
+      var lock = /dk-(intro|cover)/.test(doc.className) || body.classList.contains('no-scroll') || !!document.querySelector('dialog[open]');
       if (lock && !stopped) { lenis.stop(); stopped = true; }
       else if (!lock && stopped) { lenis.start(); stopped = false; }
     }

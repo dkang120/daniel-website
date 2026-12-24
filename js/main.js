@@ -218,7 +218,7 @@
     f.srcset = img.dataset.focus;
     img.insertAdjacentElement('afterend', f);
     var doc = document.documentElement;
-    function introDone() { return !doc.classList.contains('dk-intro') && !document.querySelector('.dki'); }
+    function introDone() { return !/dk-(intro|cover)/.test(doc.className) && !document.querySelector('.dki'); }
     function whenIntroDone(cb) {
       if (introDone()) return cb();
       var mo = new MutationObserver(function () { if (introDone()) { mo.disconnect(); cb(); } });
@@ -344,7 +344,7 @@
     els.forEach(function (b) { if (b.offsetParent !== null) io.observe(b); else b.textContent = b._final; });
   }
   /* wait until the photocard intro has fully opened into the hero and its layer (.dki) is gone */
-  function introDone() { return !doc.classList.contains('dk-intro') && !document.querySelector('.dki'); }
+  function introDone() { return !/dk-(intro|cover)/.test(doc.className) && !document.querySelector('.dki'); }
   if (introDone()) start();
   else {
     var mo = new MutationObserver(function () { if (introDone()) { mo.disconnect(); start(); } });
