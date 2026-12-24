@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — Photo intro off Home
+- Home opens straight on the hero. js/intro.js and images/intro/ stay in the repo, not loaded.
+- To bring it back: `git revert` this commit.
+
 ## 2026-12-23 — Charcoal hero, paper page, shrine red accent
 - Hero container is #181818. Every page sits on #F8F8F6 (was white). Accent #A8321C on numbers, counts, footer marker and link hovers.
 - Uji photo: temple red brought back up, people untouched (tools/pop_uji.py). Statement has 112px above and below; ModelLab caption sits under each picture.
