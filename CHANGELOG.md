@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — New Bloom deck
+- assets/Bloom-Spec-Daniel-Kang.pdf is now the 17-slide deck in the Pour Decisions design (built by tools/spec/deck.py). The old 24-slide deck is in git history. To undo: `git revert` this commit.
+
 ## 2026-12-23 — Bloom opens the PDF deck again
 - Spec list links to the deck; work/bloom-spec stays up but only the Bloom essay links to it. To undo: `git revert` this commit.
 
