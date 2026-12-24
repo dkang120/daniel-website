@@ -94,3 +94,16 @@ html.pv4 body.is-ey{--accent:#a8321c;--bg:#fcfcfb}
 html.pv2 .is-ey .header.hd.header--solid{background:rgba(252,252,251,.94)!important}
 html.pv7 .is-case::before{background:rgba(252,252,251,.94)}
 .is-ey.is-home .projs .proj__cap .proj__no,.is-ey.is-home .pvg__no,html .is-ey.is-home .sec-h .sec-h__n{color:var(--accent)!important}
+
+/* additional work: closed until clicked (native details, so it works without script) */
+.addw{interpolate-size:allow-keywords}
+.addw summary{cursor:pointer;list-style:none;padding:18px 0;border-bottom:1px solid #dededb;align-items:center}
+.addw summary::-webkit-details-marker{display:none}
+.addw summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.addw summary .sec-h__n{margin-left:auto}.addw__i{flex:none;margin-left:16px;color:var(--ink)}.addw .pvg{scroll-margin-top:88px}
+.addw__v{transform-origin:50% 50%;transform-box:view-box;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.addw[open] .addw__v{transform:scaleY(0)}
+.addw::details-content{height:0;overflow:clip;transition:height .55s cubic-bezier(.65,0,.35,1),content-visibility .55s allow-discrete}
+.addw[open]::details-content{height:auto}
+html.r4 .is-ey.is-home .addw .pv-grid{margin-top:32px}
+@media (prefers-reduced-motion:reduce){.addw__v,.addw::details-content{transition:none}}

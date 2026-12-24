@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Spec work under ModelLab, additional work is a dropdown
+- Spec list sits right after ModelLab. Additional work is closed until clicked, and stays open when you come back from one of its pages. To undo: `git revert` this commit.
+
 ## 2026-12-23 — Bloom landing page
 - Bloom in the spec list opens work/bloom-spec (was the PDF deck). The deck is linked at the bottom of that page. To undo: `git revert` this commit.
 
