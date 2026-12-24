@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Separate desktop and phone layouts
+- Desktop: 1280px grid; projects two across; case pages put words beside pictures and numbers beside the proof; About fits about two screens; essays in three columns.
+- Phone: one left edge, a menu button, swipe-with-dots picture sets, compact number rows, trimmed ads table. No picture is cut by the screen edge.
+- Home shows all four travel photos; the closing is a still layout. To undo: `git revert -m 1` the merge "Merge desktop and phone layouts".
+
 ## 2026-12-24 — Quieter About, Essays, Beyond
 - Smaller type and photos, content capped at 940px (`.qu` in css/open.css). To undo: `git revert -m 1` the merge "Merge quieter inner pages".
 
