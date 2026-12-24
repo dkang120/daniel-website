@@ -132,6 +132,8 @@ html.wait .op__st{visibility:hidden}
 
 .me__x .t{font-size:clamp(18px,1.4vw,21px);line-height:1.42}
 @media(min-width:801px){#p-fitness19{padding-top:calc(var(--gap)*.7)}}
+/* short pages: the footer still sits at the bottom of the screen */
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;min-width:0}.hd,.ft{flex:none}
 /* desktop footer: one line on the header's edges, a step smaller; links the header already has are left out */
 @media(min-width:801px){.ft{height:60px;padding-top:0;padding-bottom:0;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:24px;font-size:14px;letter-spacing:-.02em;color:var(--soft)}.ft p{margin-right:auto;white-space:nowrap}.ft ul{flex-wrap:nowrap;gap:24px}.ft .in-hd{display:none}.ft a{transition:color .2s}.ft a:hover{color:var(--ink);text-decoration:none}
 .qu .abt__x{max-width:30em}.qu .abt figure{grid-column:8/13;position:static;align-self:center}}
