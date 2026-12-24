@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Desktop layouts restored
+- Desktop Home, case pages and About go back to their earlier layouts at the current smaller sizing. Phone layouts, Essays and Beyond stay.
+- About is centered as a whole page. Beyond on phones: the Uji and Nara photos are shifted so his head sits at the same height in both. To undo: `git revert -m 1` the merge "Merge restored desktop layouts".
+
 ## 2026-12-24 — Separate desktop and phone layouts
 - Desktop: 1280px grid; projects two across; case pages put words beside pictures and numbers beside the proof; About fits about two screens; essays in three columns.
 - Phone: one left edge, a menu button, swipe-with-dots picture sets, compact number rows, trimmed ads table. No picture is cut by the screen edge.

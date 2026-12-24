@@ -1,4 +1,4 @@
-/* Opening, swipe dots, phone menu, email copy, video play. No layout depends on this file: without it the opening sits still and open. */
+/* Opening, closing, gallery, swipe dots, phone menu, email copy, video play. No layout depends on this file: without it the opening sits still and open. */
 (function () {
   var D = document, R = D.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, p) { return (p || D).querySelector(s); }, clamp = function (v) { return Math.max(0, Math.min(1, v)); };
@@ -41,6 +41,26 @@
       if (a.matches(':focus-visible')) { scrollTo(0, O.first * .35 + clamp(x - .03) * (O.run + O.first * .65)); O.s.scrollLeft = 0; }
     });
   } else sb();
+
+  /* closing, desktop: two lines meet as the photo between them shuts. Phone: still. */
+  var cl = $('.cl'), C = cl && { st: $('.cl__st'), a: $('.cl__a'), b: $('.cl__b'), s: $('.cl__s'), i: $('.cl__s img') };
+  function csize() { if (phone.matches) { [C.a, C.b, C.s, C.i].forEach(function (x) { x.style.cssText = ''; }); return; } C.H = C.st.offsetHeight; C.h = $('.hd').offsetHeight; C.la = C.a.offsetHeight; C.lb = C.b.offsetHeight; cdraw(); }
+  function cdraw() {
+    if (phone.matches) return;
+    var q = calm ? .45 : clamp((scrollY - cl.offsetTop) / (cl.offsetHeight - C.H) * 1.12), mid = C.h + (C.H - C.h - 88) / 2, open = Math.min(420, C.H - C.h - C.la - C.lb - 104), g = open * (1 - q), t = mid - (C.la + C.lb + g) / 2;
+    C.a.style.top = t + 'px'; C.b.style.top = t + C.la + g + 'px'; C.s.style.top = t + C.la + 'px'; C.s.style.height = Math.max(0, g) + 'px';
+    C.i.style.height = open + 'px'; C.i.style.top = '36%'; C.i.style.marginTop = -open * .36 + 'px';
+  }
+  if (C) { var cd = 0; addEventListener('scroll', function () { if (!cd) cd = requestAnimationFrame(function () { cd = 0; cdraw(); }); }, { passive: true }); addEventListener('resize', csize); csize(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(csize); addEventListener('load', csize); }
+
+  /* photos of daniel: click through */
+  var gal = $('.gal');
+  if (gal) gal.addEventListener('click', function () {
+    var im = [].slice.call(gal.children), i = im.findIndex(function (x) { return x.classList.contains('on'); }), n = im[(i + 1) % im.length], after = im[(i + 2) % im.length];
+    [n, after].forEach(function (x) { if (x.dataset.src) { x.src = x.dataset.src; x.removeAttribute('data-src'); } });
+    im[i].classList.remove('on'); n.classList.add('on'); im[i].setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden');
+    $('#gal-p').textContent = n.dataset.place; $('#gal-n').textContent = (i + 1) % im.length + 1 + ' / ' + im.length;
+  });
 
   /* phone: dots under every swipe */
   D.querySelectorAll('.sw').forEach(function (r) {
