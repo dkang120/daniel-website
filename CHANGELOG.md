@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 — Calmer scale, new photos
+- Content sits in a 1200px column, all type and spacing smaller. Opening uses the JC in Me lemon post and the ModelLab texts; gallery is Uji, Nara, Ramallah, Seoul; "hiring?" uses the Acne fitting-room photo. To undo: `git revert -m 1` the merge "Merge calmer scale".
+
 ## 2026-12-24 — Site redesign: opens and closes
 - Home, About, Essays, Beyond, 404 and the five case pages rebuilt on one stylesheet (css/open.css) and one script (js/open.js). Pages are generated: edit tools/open/build.py, then run `python3 tools/open/build.py`.
 - [solidcore], Fieldnote and Bloom are unchanged and still use css/site.css.
