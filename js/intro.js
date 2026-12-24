@@ -64,7 +64,7 @@
       box.appendChild(full);
       full.animate([px(a, '50% 62%', '0px'), px(b, getComputedStyle(hero).objectPosition, '12px')], { duration: OPEN, easing: ease, fill: 'forwards' });
       sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OPEN * .3, fill: 'forwards' });
-      box.animate([{ backgroundColor: 'rgba(255,255,255,1)' }, { backgroundColor: 'rgba(255,255,255,0)' }], { duration: 420, delay: OPEN * .58, fill: 'both' });
+      box.animate([{ backgroundColor: 'rgba(248,248,246,1)' }, { backgroundColor: 'rgba(248,248,246,0)' }], { duration: 420, delay: OPEN * .58, fill: 'both' });
       setTimeout(function () { full.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).onfinish = cleanup; }, OPEN + 160);
     };
     (full.decode ? full.decode().catch(function () {}) : Promise.resolve()).then(go);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Charcoal hero, paper page, shrine red accent
+- Hero container is #181818. Every page sits on #F8F8F6 (was white). Accent #A8321C on numbers, counts, footer marker and link hovers.
+- Uji photo: temple red brought back up, people untouched (tools/pop_uji.py). Statement has 112px above and below; ModelLab caption sits under each picture.
+- To undo: `git revert` this commit.
+
 ## 2026-12-23 — Home refinements
 - Interlude label removed, ModelLab caption runs below both pictures, spec row level again, caption hover no longer overlaps "view project".
 - To undo: `git revert` this commit.

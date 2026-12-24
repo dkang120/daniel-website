@@ -1,13 +1,13 @@
-/* Home recomposition (2026-12-23). Layout only: warm hero container, alternating image pairs, captions under the work,
-   quote and one interlude between projects, 1200px column. Everything is scoped to .is-home. */
+/* Home recomposition (2026-12-23). Layout only: charcoal hero container, alternating image pairs, captions under the work,
+   quote and one interlude between projects, 1200px column. Scoped to .is-home, except the page colour and accent at the end. */
 .is-home{--in:48px;--pair:24px;--cap:16px;--proj:72px;--sec:104px;--pause:96px;--drop:40px}
 @media (max-width:1007px){.is-home{--in:20px;--pair:12px;--cap:12px;--proj:48px;--sec:64px;--pause:64px;--drop:0px}}
 
 /* one column: nav, hero, work and footer share the same edges */
 html.pv2 .is-ey.is-home .hd__in,.is-ey.is-home .ey-home.ey-home,.is-ey.is-home .footer.ft{max-width:calc(1200px + var(--in)*2)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--in)!important;padding-right:var(--in)!important;box-sizing:border-box}
 
-/* hero: opening spread on warm off-white */
-html.r1 .is-ey.is-home .ey-hero{--muted:#63636c;--line:#e0ddd4;margin-top:32px;padding:48px!important;min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:48px;align-items:center!important;background:#faf9f7;border-radius:12px}
+/* hero: opening spread on charcoal */
+html.r1 .is-ey.is-home .ey-hero{--ink:#f0f0ee;--ink-2:#f0f0ee;--soft:#c8c8c5;--muted:#a8a8a8;--line:#333;--accent:#a8a8a8;color:#f0f0ee;margin-top:32px;padding:48px!important;min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:48px;align-items:center!important;background:#181818;border-radius:12px}
 html.r1 .is-ey.is-home .ey-hero__text{padding:0}
 html.r1 .is-ey.is-home .ey-hero__media{height:auto!important;aspect-ratio:3/2!important}
 @media (min-width:1008px) and (max-width:1199px){html.r1 .is-ey.is-home .ey-hero{padding:32px!important;gap:32px}}
@@ -52,3 +52,16 @@ html.r4 .is-ey.is-home .pv-grid{row-gap:var(--proj)}
   html.pv4 .is-ey.is-home a.proj__a:hover .proj__cat{transition:opacity .12s ease-out,transform .12s ease-out}
   html.pv4.pv5 .is-ey.is-home a.proj__a:hover .proj__cap::after,html.pv4 .is-ey.is-home a.proj__a:hover .proj__cap::before{transition:opacity .18s ease-out .14s,transform .3s cubic-bezier(.22,1,.36,1) .14s}
 }
+
+/* hero text on charcoal; the photo's own controls keep their dark-on-white colours */
+html.r1 .is-ey.is-home .ey-hero .ey-bio a{color:var(--ink)}
+.is-ey.is-home .ey-hero .ey-proof a:hover .lbl{color:var(--ink)}
+html.r1 .is-ey.is-home .ey-hero__media{--ink:#0f0f0f;--ink-2:#171717;--soft:#4c4c4c;--muted:#6f6f7a;color:#0f0f0f}
+
+/* page colour and accent, every page: paper #f8f8f6, shrine red #a8321c (numbers, counts, markers, link hovers) */
+html,html .is-ey{background:#f8f8f6!important}
+html.pv4 body.is-ey{--accent:#a8321c;--bg:#f8f8f6}
+.dki{background:#f8f8f6}
+html.pv2 .is-ey .header.hd.header--solid{background:rgba(248,248,246,.94)!important}
+html.pv7 .is-case::before{background:rgba(248,248,246,.94)}
+.is-ey.is-home .projs .proj__cap .proj__no,.is-ey.is-home .pvg__no,html .is-ey.is-home .sec-h .sec-h__n{color:var(--accent)!important}
