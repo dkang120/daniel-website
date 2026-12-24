@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Megaphone logo
+- Lucide megaphone (1.5px line, no box) replaces the dk square in the header and footer. To undo: `git revert` this commit.
+
 ## 2026-12-23 — Header and footer in the opener font
 - Header, footer and "click to open" use Heros, lowercase (were monospace). Hero and About say "i’m daniel!". To undo: `git revert` this commit.
 
