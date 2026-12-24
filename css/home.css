@@ -7,11 +7,10 @@
 html.pv2 .is-ey.is-home .hd__in,.is-ey.is-home .ey-home.ey-home,.is-ey.is-home .footer.ft{max-width:calc(1200px + var(--in)*2)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--in)!important;padding-right:var(--in)!important;box-sizing:border-box}
 
 /* cover: the headline alone, parted along the gap between its two lines (js/cover.js; --cv is 0 closed, 1 open) */
-@font-face{font-family:"DK Cover";src:url(../fonts/newsreader-cover.woff2?v=1) format("woff2");font-weight:200 800;font-display:swap;ascent-override:81.5%;descent-override:18.5%}
 .cv{display:none;position:fixed;inset:0;z-index:39;overflow:hidden;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 html.dk-cover .cv{display:block}
 html.dk-cover{overscroll-behavior:none}  /* no overflow:hidden: it would drop the scrollbar and nudge the header */
-html .is-ey.is-home .cv .cv__h{margin:0;font-family:"DK Cover",Georgia,serif;font-weight:400;font-size:clamp(25px,min(7.1vw,12.5vh),76px);line-height:1.04;letter-spacing:-.03em!important;text-transform:uppercase;color:#0f0f0f}
+html .is-ey.is-home .cv .cv__h{margin:0;font-family:"Heros",Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(28px,min(8.6vw,13vh),76px);line-height:1.12;letter-spacing:-.045em!important;color:#0f0f0f}
 .cv__half{position:absolute;left:0;right:0;height:50%;display:flex;justify-content:center;background:#f8f8f6;will-change:transform}
 .cv__half:first-child{top:0;align-items:flex-end;transform:translateY(calc(var(--cv,0)*-101%))}
 .cv__half:last-child{bottom:0;align-items:flex-start;transform:translateY(calc(var(--cv,0)*101%))}
