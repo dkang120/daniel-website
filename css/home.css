@@ -7,7 +7,7 @@
 html.pv2 .is-ey.is-home .hd__in,.is-ey.is-home .ey-home.ey-home,.is-ey.is-home .footer.ft{max-width:calc(1200px + var(--in)*2)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--in)!important;padding-right:var(--in)!important;box-sizing:border-box}
 
 /* hero: opening spread on warm off-white */
-html.r1 .is-ey.is-home .ey-hero{--muted:#63636c;--line:#e0ddd4;margin-top:32px;padding:48px!important;min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:48px;align-items:center!important;background:#f2f0ea;border-radius:12px}
+html.r1 .is-ey.is-home .ey-hero{--muted:#63636c;--line:#e0ddd4;margin-top:32px;padding:48px!important;min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:48px;align-items:center!important;background:#faf9f7;border-radius:12px}
 html.r1 .is-ey.is-home .ey-hero__text{padding:0}
 html.r1 .is-ey.is-home .ey-hero__media{height:auto!important;aspect-ratio:3/2!important}
 @media (min-width:1008px) and (max-width:1199px){html.r1 .is-ey.is-home .ey-hero{padding:32px!important;gap:32px}}
