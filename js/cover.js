@@ -109,3 +109,16 @@
   }, { rootMargin: '0px 0px -22% 0px' });
   io.observe(m);
 })();
+
+/* fine print: the light trails the cursor slightly (css/home.css) */
+(function(){
+  var f=document.querySelector('.fp');if(!f)return;
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,x=0,y=0,tx=0,ty=0,raf=0;
+  f.classList.add('is-lit');
+  function put(){f.style.setProperty('--fx',x.toFixed(1)+'px');f.style.setProperty('--fy',y.toFixed(1)+'px')}
+  function step(){x+=(tx-x)*.2;y+=(ty-y)*.2;put();raf=Math.abs(tx-x)+Math.abs(ty-y)>.3?requestAnimationFrame(step):0}
+  function aim(e){var b=f.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top}
+  f.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;aim(e);x=tx;y=ty;put();f.classList.add('is-on')});
+  f.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;aim(e);if(calm){x=tx;y=ty;put()}else if(!raf)raf=requestAnimationFrame(step)});
+  f.addEventListener('pointerleave',function(){f.classList.remove('is-on')});
+})();

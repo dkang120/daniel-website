@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Fine print hides until you hover
+- Text is a faint ghost in the paper; a soft light follows the cursor and inks it in. Touch screens and keyboard focus see it normally. To undo: `git revert` this commit.
+
 ## 2026-12-23 — Fine print between spec work and footer
 - Dense block of small type (timeline, skills, tools, essays, certifications, site details) so the work clearly ends before the footer. Desktop only, hidden under 1008px. To undo: `git revert` this commit.
 

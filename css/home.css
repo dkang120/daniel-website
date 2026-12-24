@@ -109,3 +109,14 @@ html.pv7 .is-case::before{background:rgba(248,248,246,.94)}
 .fp a:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 @media (min-width:1008px){.fp__g{grid-template-columns:2.35fr repeat(4,minmax(0,1fr))}.fp__c--w{grid-column:auto}}
 @media (max-width:1007px){.fp{display:none}}
+
+/* fine print hides in the paper: a faint ghost of the text, and a soft light follows the cursor and inks in what is under it (js/cover.js).
+   Only with a real mouse; touch screens, high contrast and keyboard focus get the plain readable text */
+@property --fr{syntax:"<length>";inherits:false;initial-value:0px}
+@media (min-width:1008px) and (hover:hover) and (pointer:fine) and (prefers-contrast:no-preference){
+  .fp.is-lit{margin:16px -40px -40px;padding:40px}
+  .fp.is-lit li{color:#2a2a2a}
+  .fp.is-lit{--fr:0px;-webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 0,#000 calc(var(--fr)*.35),rgba(0,0,0,.1) calc(var(--fr) + 1px));mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#000 0,#000 calc(var(--fr)*.35),rgba(0,0,0,.1) calc(var(--fr) + 1px));transition:--fr .6s cubic-bezier(.22,1,.36,1)}
+  .fp.is-lit.is-on{--fr:210px}
+  .fp.is-lit:has(a:focus-visible){-webkit-mask-image:none;mask-image:none}
+}
