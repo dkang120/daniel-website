@@ -85,6 +85,7 @@
   });
 
   if (window.IntersectionObserver) {
+    var mk = $('.mk'); if (mk && !calm) { mk.classList.add('wt'); var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { mo.disconnect(); setTimeout(function () { mk.classList.remove('wt'); }, 450); } }, { rootMargin: '0px 0px -22% 0px' }); mo.observe(mk); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { var v = x.target; if (x.isIntersecting && !calm) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }, { rootMargin: '10%' });
     D.querySelectorAll('video').forEach(function (v) { io.observe(v); });
   }
