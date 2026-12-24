@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 — Quieter About, Essays, Beyond
+- Smaller type and photos, content capped at 940px (`.qu` in css/open.css). To undo: `git revert -m 1` the merge "Merge quieter inner pages".
+
 ## 2026-12-24 — Calmer scale, new photos
 - Content sits in a 1200px column, all type and spacing smaller. Opening uses the JC in Me lemon post and the ModelLab texts; gallery is Uji, Nara, Ramallah, Seoul; "hiring?" uses the Acne fitting-room photo. To undo: `git revert -m 1` the merge "Merge calmer scale".
 
