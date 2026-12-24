@@ -131,7 +131,7 @@ html.wait .op__st{visibility:hidden}
 .nf .me__l{margin-top:28px}
 
 .me__x .t{font-size:clamp(18px,1.4vw,21px);line-height:1.42}
-@media(min-width:801px){#p-fitness19{padding-top:calc(var(--gap)*.7)}}
+#p-fitness19{padding-top:calc(var(--gap)*.7)}
 /* short pages: the footer still sits at the bottom of the screen */
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;min-width:0}.hd,.ft{flex:none}
 /* desktop footer: one line on the header's edges, a step smaller; links the header already has are left out */
@@ -144,7 +144,7 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 .dots{display:flex;justify-content:center;gap:7px;padding-top:16px}.dots i{width:6px;height:6px;border-radius:50%;background:#cfcfcc;transition:background .2s}.dots i.on{background:var(--ink)}
 .row--k{flex-direction:column;gap:24px}.row--k>*{flex:none}
 .me{display:block}.me__x{padding:0}.me__x .t{margin:14px 0 18px}.me .row{margin-top:32px}
-.pj{padding-top:44px}.pj__a{display:flex;flex-direction:column}.pj__c{order:2;display:block;margin:14px 0 0}.pj__c p{text-align:left;padding:4px 0 0;font-size:15px;line-height:1.42}.pj__c .go{display:none}.pj__c .h::after{content:"→";margin-left:.35em;font-size:.8em}
+.pj{padding-top:44px}#p-fitness19{padding-top:32px}.pj__a{display:flex;flex-direction:column}.pj__c{order:2;display:block;margin:14px 0 0}.pj__c p{text-align:left;padding:4px 0 0;font-size:15px;line-height:1.42}.pj__c .go{display:none}.pj__c .h::after{content:"→";margin-left:.35em;font-size:.8em}
 .pj__m{aspect-ratio:1.6;display:flex;gap:4px;overflow:hidden}.pj__m>*{flex:1 1 0;min-width:0}.pj__m img{width:100%;height:100%;object-fit:cover}
 .tw{height:auto;aspect-ratio:1.6;gap:4px}.tw b{font-size:25vw}.tw p{font-size:16px}
 .qt{display:block;margin-top:32px}.qt blockquote{font-size:clamp(20px,6vw,25px);line-height:1.26}.qt .s{text-align:left;margin-top:12px}
