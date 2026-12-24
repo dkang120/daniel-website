@@ -28,7 +28,7 @@ html .is-ey.is-home .cv .cv__h{margin:0;font-family:"Heros",Helvetica,Arial,sans
 html.r1 .is-ey.is-home .ey-hero{padding:32px 0!important;min-height:min(calc(100svh - 132px),760px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:64px;align-items:center!important}
 html.r1 .is-ey.is-home .ey-hero__text{padding:0}
 html.r1 .is-ey.is-home .ey-hero__media{height:auto!important;aspect-ratio:3/2!important}
-html.pv3 .is-ey.is-home .ey-hero .ey-bio{margin-top:16px!important;max-width:460px}
+html.pv3 .is-ey.is-home .ey-hero .ey-bio{margin-top:16px!important;max-width:460px;color:#171717}
 @media (max-width:1007px){
   html.r1 .is-ey.is-home .ey-hero{padding:20px 0 0!important;min-height:0!important;grid-template-columns:minmax(0,1fr);gap:28px}
   html.r1 .is-ey.is-home .ey-hero__media{aspect-ratio:5/4!important}

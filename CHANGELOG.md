@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Home opens on a cover
+- First screen is the header and "social media marketer who can close." only; click, swipe, scroll or a key parts it onto About (js/cover.js). Header name closes it again. Shown on fresh landings only.
+- About replaces the charcoal hero: new bio, same stats, links and photos. Statement marked in black, spec row uneven (0/72/32).
+- To undo: `git revert -m 1` the merge, or revert this commit and the draft commits before it.
+
 ## 2026-12-23 — Photo intro off Home
 - Home opens straight on the hero. js/intro.js and images/intro/ stay in the repo, not loaded.
 - To bring it back: `git revert` this commit.
