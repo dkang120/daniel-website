@@ -36,8 +36,9 @@ html.r1 .is-ey.is-home .ey-work,html.r4 .is-ey.is-home .ey-work .sec-h--add,html
 /* pauses between projects */
 html.r5 .is-home .projs .pv-quote,.pv-inter{max-width:600px;margin:calc(var(--pause) - var(--proj)) auto;text-align:center}
 /* optical: trims the text's own line spacing so the gap above and below the visible letters matches */
-.is-ey.is-home .pv-inter{max-width:760px;margin-top:calc(var(--pause) - var(--proj) - 12px)!important}
-@media (min-width:1200px){.is-ey.is-home .pv-inter{margin-top:calc(var(--pause) - var(--proj) - 16px)!important;margin-bottom:calc(var(--pause) - var(--proj) + 2px)!important}}
+.is-ey.is-home .pv-inter{max-width:760px;margin-top:calc(var(--pause) - var(--proj))!important;margin-bottom:calc(var(--pause) - var(--proj) + 13px)!important}
+@media (min-width:1008px){.is-ey.is-home .pv-inter{margin-top:calc(var(--pause) - var(--proj) + 5px)!important;margin-bottom:calc(var(--pause) - var(--proj) + 16px)!important}}
+@media (min-width:1200px){.is-ey.is-home .pv-inter{margin-top:calc(var(--pause) - var(--proj))!important;margin-bottom:calc(var(--pause) - var(--proj) + 18px)!important}}
 html.pv6 .is-ey.is-home main .pv-inter__t{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
 
 /* smaller work */
