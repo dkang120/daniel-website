@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Megaphone tab icon
+- Browser tab and phone home-screen icon are the megaphone (was the matcha bowl). To undo: `git revert` this commit.
+
 ## 2026-12-23 — Megaphone logo
 - Lucide megaphone (1.5px line, no box) replaces the dk square in the header and footer. To undo: `git revert` this commit.
 
