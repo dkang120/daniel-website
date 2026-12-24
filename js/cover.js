@@ -98,3 +98,14 @@
     tween(.045, 620, ease, function () { if (!touched && !busy) tween(0, 720, ease); });
   }, 1500);
 })();
+
+/* the marker on "pay attention." */
+(function () {
+  var m = document.querySelector('.pv-inter__m');
+  if (!m || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  m.classList.add('is-wait');
+  var io = new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { m.classList.remove('is-wait'); }, 450); }
+  }, { rootMargin: '0px 0px -22% 0px' });
+  io.observe(m);
+})();
