@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Spec pages stand alone
+- No site footer and no Next link on [solidcore], Fieldnote and Bloom. "← Work" at the top goes back. To undo: `git revert` this commit.
+
 ## 2026-12-23 — Megaphone tab icon
 - Browser tab and phone home-screen icon are the megaphone (was the matcha bowl). To undo: `git revert` this commit.
 
