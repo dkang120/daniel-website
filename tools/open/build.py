@@ -36,7 +36,7 @@ def page(path, title, desc, main, og="images/og-v4.jpg", here="", foot=True, hea
     nav = [("work", up + "#work" if path != "index.html" else "#work"), ("about", up + "about/"), ("essays", up + "writing/")]
     li = "".join(f'<li><a href="{h}"{" aria-current=page" if n == here else ""}>{n}</a></li>' for n, h in nav)
     home = up or "./"
-    f = f'''<footer class="ft"><p>© 2026 daniel kang</p><ul><li><a href="{up}about/">about</a></li><li><a href="{up}writing/">essays</a></li><li><a href="{up}beyond/">beyond</a></li><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><ul><li><a href="mailto:kangd4u@gmail.com">kangd4u@gmail.com</a></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><a href="https://github.com/dkang120" target="_blank" rel="noopener">github</a></li></ul></footer>'''
+    f = f'''<footer class="ft"><p>© 2026 daniel kang</p><ul><li class="in-hd"><a href="{up}about/">about</a></li><li class="in-hd"><a href="{up}writing/">essays</a></li><li><a href="{up}beyond/">beyond</a></li><li class="in-hd"><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><ul><li><a href="mailto:kangd4u@gmail.com">kangd4u@gmail.com</a></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><a href="https://github.com/dkang120" target="_blank" rel="noopener">github</a></li></ul></footer>'''
     robots = '<meta name="robots" content="noindex">' if path == "404.html" else f'<link rel="canonical" href="{url}">'
     s = f'''<!doctype html>
 <html lang="en">
