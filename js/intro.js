@@ -1,4 +1,5 @@
-/* Home intro: a contact sheet (2026-12-19). Nine photos fill a 3×3 sheet, the rest fade, the last one (Uji) moves to the
+/* PARKED 2026-12-23: not loaded anywhere. To bring it back, revert the commit "Take the photo intro off Home".
+   Home intro: a contact sheet (2026-12-19). Nine photos fill a 3×3 sheet, the rest fade, the last one (Uji) moves to the
    centre and opens into the hero photo. About 3s plus a 0.8s opening (slowed 2026-12-23, was 1.2s + 0.5s), once per session, only on a fresh landing (the head snippet adds
    html.dk-intro; ?intro=1 forces it), skippable, off for reduced motion, bails out on slow connections. */
 (function () {
