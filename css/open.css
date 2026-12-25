@@ -48,6 +48,13 @@ img,video,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 @media(max-width:800px){.op{margin:0;padding:8px var(--m) 0;overflow:hidden}.op__a .l{display:block}.op__a{padding-bottom:16px}.op__b{padding-top:14px}.op__b .d{white-space:nowrap}.op__n{display:none}
 .op__r{display:flex}.op__r img{width:100%;height:auto;aspect-ratio:1/1.02;max-height:52svh}.op__r .s{display:flex;justify-content:space-between;gap:16px;padding-top:10px}.op .dots{padding-top:12px}}
 html.wait .op__st{visibility:hidden}
+/* opening film (tools/open/film.html): desktop shows the whole picture standing on paper, phone fills the screen */
+.fm{display:none}html.film{overflow:hidden}html.film .fm,html.film-out .fm{display:block;position:fixed;inset:0;z-index:100;background:var(--paper)}
+html.film-out .fm{opacity:0;pointer-events:none;transition:opacity .7s ease}
+.fm__v{position:absolute;inset:0;margin:auto;height:calc(100% - 48px);width:auto;max-width:none;aspect-ratio:9/16;object-fit:cover}
+.fm button{position:absolute;bottom:12px;padding:12px 0;font-size:15px;letter-spacing:-.02em}.fm__s{left:var(--m)}.fm__k{right:var(--m)}
+@media(hover:hover){.fm button:hover{text-decoration:underline;text-underline-offset:.2em}}
+@media(max-width:800px){.fm__v{width:100%;height:100%;aspect-ratio:auto;object-position:62% 50%}.fm button{bottom:calc(16px + env(safe-area-inset-bottom));padding:12px 18px;min-height:44px;background:var(--paper)}}
 
 /* daniel */
 .me{padding-top:var(--gap);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);align-items:end}

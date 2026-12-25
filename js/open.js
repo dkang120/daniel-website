@@ -34,7 +34,8 @@
     try { inside = D.referrer && new URL(D.referrer).origin === location.origin; } catch (e) {}
     if (!calm && !location.hash && nav !== 'back_forward' && !inside && scrollY < 5) {
       shut = 1; draw(); R.classList.remove('wait');
-      var t0 = 0; setTimeout(function () { requestAnimationFrame(function go(n) { t0 = t0 || n; var k = clamp((n - t0) / 1150); shut = 1 - ease(k); draw(); if (k < 1) requestAnimationFrame(go); }); }, 650);
+      var t0 = 0, part = function () { sb(); setTimeout(function () { requestAnimationFrame(function go(n) { t0 = t0 || n; var k = clamp((n - t0) / 1150); shut = 1 - ease(k); draw(); if (k < 1) requestAnimationFrame(go); }); }, 650); };
+      if (R.classList.contains('film')) addEventListener('filmend', function () { size(); part(); }, { once: true }); else part();   /* the film plays first */
     } else R.classList.remove('wait');
     O.r.addEventListener('focusin', function (e) {          /* keyboard: bring the focused piece on screen */
       if (calm || phone.matches) return; var a = e.target.closest('a'), x = a.offsetLeft / Math.max(1, O.r.scrollWidth - R.clientWidth);

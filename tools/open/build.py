@@ -30,7 +30,7 @@ def row(*cells, cls="row--s sw", tag="div", label=""):
     if tag == "ul" and label: t = f' tabindex="0" aria-label="{label}"'
     return f'<{tag} class="row {cls}"{t}>{"".join(cells)}</{tag}>'
 
-def page(path, title, desc, main, og="images/og-v4.jpg", here="", foot=True, head=""):
+def page(path, title, desc, main, og="images/og-v4.jpg", here="", foot=True, head="", first=""):
     up = "../" * (path.count("/")) if path != "404.html" else "/"
     url = "https://hidanielkang.com/" + path.replace("index.html", "")
     nav = [("work", up + "#work" if path != "index.html" else "#work"), ("about", up + "about/"), ("essays", up + "writing/")]
@@ -57,7 +57,7 @@ def page(path, title, desc, main, og="images/og-v4.jpg", here="", foot=True, hea
 <script src="{up}js/open.js?v={v("js/open.js")}" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+{first}<a class="skip" href="#main">Skip to content</a>
 <header class="hd"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><nav aria-label="Primary"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><details class="mn"><summary aria-label="Menu"></summary><ul>{li}<li><a href="{up}beyond/">beyond</a></li><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="sm"><button type="button" data-mail>copy email</button></li><li class="sm"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul></details></nav></header>
 {main.replace("{}", up)}
 {f if foot else ""}
@@ -117,7 +117,12 @@ home = f'''<main id="main" tabindex="-1">
 <section class="cl" id="contact" aria-label="Contact"><div class="cl__st"><p class="cl__a d">hiring?</p><div class="cl__s">{img("images/about-portrait-seoul.webp", "Daniel from behind in a white Acne Studios jacket, taking a mirror photo in a fitting room")}</div><p class="cl__b d">say hi.</p><p class="cl__m t"><button class="u" type="button" data-mail>copy email</button><a class="u" href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></p></div></section>
 </main>'''
 page("index.html", "Daniel Kang", "Daniel Kang: 155K+ organic views in 90 days, 0 to 1,000+ members in 9 months, 225% of December sales quota. Social media marketing and sales in San Ramon, CA.", home, here="work",
-     head='<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}</script>\n' + (HERE / "person.html").read_text())
+     head='<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}\n'
+          # opening film: only on a fresh landing, once per browser session, never with reduced motion
+          'try{var n=(performance.getEntriesByType("navigation")[0]||{}).type,i=document.referrer&&new URL(document.referrer).origin===location.origin;'
+          'if(!location.hash&&n!=="back_forward"&&!i&&!sessionStorage.getItem("film")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("film")}catch(e){}</script>\n'
+          + (HERE / "person.html").read_text(),
+     first=(HERE / "film.html").read_text().replace("VID", v("media/last-train.mp4")).replace("IMG", v("images/last-train-first.webp")))
 
 # ---------- cases
 def case(slug, name, lead, meta, body, nxt, desc, og, title=None):

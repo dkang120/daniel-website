@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Opening film on Home
+- "Last Train" (15s) plays before Home on the first fresh visit of a browser session, with skip (or Esc) and a sound button; it starts muted because browsers block sound on autoplay. Then the opening line parts as before.
+- Not shown for reduced motion, links to a section, or when coming back from another page here. If the video stalls or can't play, the site opens by itself. To undo: `git revert` this commit.
+
 ## 2026-12-24 — Seoul photo and marked quote
 - Home gallery: the Seoul mirror photo is back in place of the Han River one. Leslie's quote on Home is larger, with the old black marker wiping across "completely true to who we are."
 - Beyond on phones: the Uji bridge photo is hidden (still on desktop).

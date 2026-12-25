@@ -12,8 +12,9 @@
 <meta name="theme-color" content="#fcfcfb">
 <link rel="icon" href="images/mega-icon.svg?v=1" type="image/svg+xml"><link rel="icon" href="images/mega-icon-64.png?v=1" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="images/mega-touch-180.png?v=1">
 <link rel="preload" href="fonts/heros-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/open.css?v=6e0545f1">
-<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}</script>
+<link rel="stylesheet" href="css/open.css?v=9bb49b23">
+<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}
+try{var n=(performance.getEntriesByType("navigation")[0]||{}).type,i=document.referrer&&new URL(document.referrer).origin===location.origin;if(!location.hash&&n!=="back_forward"&&!i&&!sessionStorage.getItem("film")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("film")}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Daniel Kang","url":"https://hidanielkang.com/","image":"https://hidanielkang.com/images/og-v4.jpg","jobTitle":"Social media marketer","description":"Social media marketer who can close: growth, content and sales.","address":{"@type":"PostalAddress","addressLocality":"San Ramon","addressRegion":"CA","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"The Master’s University"},"knowsLanguage":["English","Korean"],"knowsAbout":["Social media marketing","Paid social","Creator marketing","Sales"],"sameAs":["https://www.linkedin.com/in/danielkanggg","https://github.com/dkang120","https://modellab.hidanielkang.com/"]}}
 </script>
@@ -21,9 +22,27 @@
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",r=t.getElementsByTagName("script")[0],addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(function(){r.parentNode.insertBefore(p,r)},{timeout:2500})});var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag identify alias set_config people.set".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 (function(go){document.prerendering?document.addEventListener('prerenderingchange',go,{once:true}):go()})(function(){posthog.init('phc_B7iPzXphZGLqzDWSSx6HmA47qos9CYnXTJRYgaCnssFc',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',disable_surveys:true})});
 </script>
-<script src="js/open.js?v=84f6ccec" defer></script>
+<script src="js/open.js?v=b0b5ecc0" defer></script>
 </head>
 <body>
+<div class="fm" role="region" aria-label="Opening film, 15 seconds"><video class="fm__v" data-src="media/last-train.mp4?v=13ca2b45" data-poster="images/last-train-first.webp?v=c7c0c5fe" width="1080" height="1920" muted playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video>
+<button class="fm__s" type="button">sound on</button><button class="fm__k" type="button">skip</button></div>
+<script>
+/* opening film: first fresh visit of a browser session. Leaves by itself when it ends, stalls or can't autoplay. */
+(function(){var R=document.documentElement;if(!R.classList.contains("film"))return;
+var f=document.querySelector(".fm"),v=f.querySelector("video"),s=f.querySelector(".fm__s"),over=0,last=Date.now(),others=function(on){[].forEach.call(document.body.children,function(x){if(x!==f)x.inert=on})};
+function end(){if(over)return;over=1;clearInterval(w);removeEventListener("keydown",key);others(false);R.classList.remove("film");R.classList.add("film-out");dispatchEvent(new Event("filmend"));
+var a=v.volume,i=setInterval(function(){a-=.1;if(a<=0){clearInterval(i);v.pause()}else v.volume=a},50);setTimeout(function(){f.remove();R.classList.remove("film-out")},750)}
+function key(e){if(e.key==="Escape")end()}
+function go(){last=Date.now();try{sessionStorage.setItem("film","1")}catch(e){}var p=v.play();if(p)p.catch(function(){if(!document.hidden)end()})}
+var w=setInterval(function(){if(document.hidden||document.prerendering)last=Date.now();else if(Date.now()-last>5000)end()},500);
+v.poster=v.dataset.poster;v.src=v.dataset.src;v.muted=true;
+v.addEventListener("timeupdate",function(){last=Date.now()});v.addEventListener("ended",end);v.addEventListener("error",end);
+s.onclick=function(){v.muted=!v.muted;s.textContent=v.muted?"sound on":"sound off"};f.querySelector(".fm__k").onclick=end;addEventListener("keydown",key);
+document.addEventListener("DOMContentLoaded",function(){if(!over)others(true)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!over)go()});
+if(document.prerendering)document.addEventListener("prerenderingchange",go,{once:true});else go()})();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><a class="hd__l" href="./" aria-label="Daniel Kang, home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg><span>daniel kang</span></a><nav aria-label="Primary"><ul><li><a href="#work" aria-current=page>work</a></li><li><a href="about/">about</a></li><li><a href="writing/">essays</a></li><li><a href="assets/Daniel-Kang-Resume.pdf?v=14" target="_blank" rel="noopener">résumé</a></li></ul><details class="mn"><summary aria-label="Menu"></summary><ul><li><a href="#work" aria-current=page>work</a></li><li><a href="about/">about</a></li><li><a href="writing/">essays</a></li><li><a href="beyond/">beyond</a></li><li><a href="assets/Daniel-Kang-Resume.pdf?v=14" target="_blank" rel="noopener">résumé</a></li><li class="sm"><button type="button" data-mail>copy email</button></li><li class="sm"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul></details></nav></header>
 <main id="main" tabindex="-1">
