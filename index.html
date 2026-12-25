@@ -25,20 +25,23 @@ try{var n=(performance.getEntriesByType("navigation")[0]||{}).type,i=document.re
 <script src="js/open.js?v=b0b5ecc0" defer></script>
 </head>
 <body>
-<div class="fm" role="region" aria-label="Opening film, 15 seconds"><video class="fm__v" data-src="media/last-train.mp4?v=13ca2b45" data-poster="images/last-train-first.webp?v=c7c0c5fe" width="1080" height="1920" muted playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video>
-<button class="fm__s" type="button">sound on</button><button class="fm__k" type="button">skip</button></div>
+<div class="fm" role="region" aria-label="Opening film, 15 seconds"><video class="fm__v" data-src="media/last-train.mp4?v=13ca2b45" data-poster="images/last-train-first.webp?v=c7c0c5fe" width="1080" height="1920" playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video>
+<button class="fm__s" type="button">sound off</button><button class="fm__k" type="button">skip</button></div>
 <script>
-/* opening film: first fresh visit of a browser session. Leaves by itself when it ends, stalls or can't autoplay. */
+/* opening film: first fresh visit of a browser session. Leaves by itself when it ends, stalls or can't autoplay.
+   Sound is on by default; where the browser blocks that, it starts muted and the first click, tap or key turns sound on. */
 (function(){var R=document.documentElement;if(!R.classList.contains("film"))return;
 var f=document.querySelector(".fm"),v=f.querySelector("video"),s=f.querySelector(".fm__s"),over=0,last=Date.now(),others=function(on){[].forEach.call(document.body.children,function(x){if(x!==f)x.inert=on})};
 function end(){if(over)return;over=1;clearInterval(w);removeEventListener("keydown",key);others(false);R.classList.remove("film");R.classList.add("film-out");dispatchEvent(new Event("filmend"));
 var a=v.volume,i=setInterval(function(){a-=.1;if(a<=0){clearInterval(i);v.pause()}else v.volume=a},50);setTimeout(function(){f.remove();R.classList.remove("film-out")},750)}
-function key(e){if(e.key==="Escape")end()}
-function go(){last=Date.now();try{sessionStorage.setItem("film","1")}catch(e){}var p=v.play();if(p)p.catch(function(){if(!document.hidden)end()})}
+function mute(m){v.muted=m;s.textContent=m?"sound on":"sound off"}
+function key(e){if(e.key==="Escape")end();else if(blocked&&!e.target.closest("button"))wake()}
+var blocked=0;function wake(){if(!blocked||over)return;blocked=0;mute(false)}
+function go(){last=Date.now();try{sessionStorage.setItem("film","1")}catch(e){}var p=v.play();if(p)p.catch(function(e){if(over||document.hidden)return;if(!v.muted&&e.name==="NotAllowedError"){blocked=1;mute(true);go()}else end()})}
 var w=setInterval(function(){if(document.hidden||document.prerendering)last=Date.now();else if(Date.now()-last>5000)end()},500);
-v.poster=v.dataset.poster;v.src=v.dataset.src;v.muted=true;
+v.poster=v.dataset.poster;v.src=v.dataset.src;
 v.addEventListener("timeupdate",function(){last=Date.now()});v.addEventListener("ended",end);v.addEventListener("error",end);
-s.onclick=function(){v.muted=!v.muted;s.textContent=v.muted?"sound on":"sound off"};f.querySelector(".fm__k").onclick=end;addEventListener("keydown",key);
+s.onclick=function(){blocked=0;mute(!v.muted)};f.addEventListener("click",function(e){if(!e.target.closest("button"))wake()});f.querySelector(".fm__k").onclick=end;addEventListener("keydown",key);
 document.addEventListener("DOMContentLoaded",function(){if(!over)others(true)});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!over)go()});
 if(document.prerendering)document.addEventListener("prerenderingchange",go,{once:true});else go()})();
