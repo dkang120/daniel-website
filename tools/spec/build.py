@@ -25,7 +25,7 @@ def page(slug, cls, title, desc, og, body, fonts, js=''):
 <script src="../../js/return.js?v=0" defer></script>
 '''+js+'</body>\n</html>\n'
     d = R/'work'/slug; d.mkdir(exist_ok=True); (d/'index.html').write_text(s)
-top = '<nav class="ld-top" aria-label="Page"><a href="../../#work">← Work</a><a href="../../assets/Daniel-Kang-Resume.pdf?v=14" target="_blank" rel="noopener">résumé ↗</a></nav>'
+top = '<nav class="ld-top" aria-label="Page"><a href="../../#work">← Work</a><a href="../../assets/Daniel-Kang-Resume.pdf?v=15" target="_blank" rel="noopener">résumé ↗</a></nav>'
 
 # ---------------- Bloom ----------------
 dr = D()
