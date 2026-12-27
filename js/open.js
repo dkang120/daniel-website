@@ -76,6 +76,7 @@
     mn.addEventListener('click', function (e) { if (e.target.closest('a')) mn.open = false; });
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mn.open) { mn.open = false; $('summary', mn).focus(); } });
     phone.addEventListener('change', function () { mn.open = false; });
+    addEventListener('pagehide', function () { mn.open = false; R.style.overflow = ''; });   /* leaving by the logo: Back must not bring the menu back open */
   }
 
   D.addEventListener('click', function (e) {
