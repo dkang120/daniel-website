@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — Job dates match LinkedIn
+- TMU Business Network Sep 2025 – May 2026, JC in Me Sep 2025 – Jun 2026, Student Recruitment Jan – Apr 2026. About lists current roles first. The TMU growth chart is labeled "start" instead of a month. To undo: `git revert` this commit.
+
 ## 2026-12-26 — Phone menu stays closed after Back
 - Opening the phone menu, tapping the logo, then going Back left the menu stuck open and the page unable to scroll. The menu now closes whenever a page is left (js/open.js). To undo: `git revert` this commit.
 
