@@ -1,7 +1,7 @@
 # Changelog
 
-## 2026-12-29 — "Next" on case pages shows the whole picture
-- Desktop: the thin cropped strip under the next project's name is gone. The name stays on the left; the project's picture sits on the right, uncropped. Phone stays text only.
+## 2026-12-29 — "Next" on case pages is text only
+- Desktop: the cropped picture strip under the next project is gone. "next" on the left, the project name and an arrow on the right, same as phone.
 - On phones, "next" under an essay no longer touches a long title.
 - To undo: `git revert` this commit.
 
