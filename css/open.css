@@ -115,8 +115,9 @@ html.film-out .fm{opacity:0;pointer-events:none;transition:opacity .7s ease}
 .vb{margin-top:0}.vb li{padding:16px 0 18px;border-top:1px solid var(--line)}.vb div{display:flex;justify-content:space-between;align-items:baseline;gap:20px}.vb b{font-weight:400;font-size:var(--h);line-height:1;letter-spacing:-.055em}.vb i{display:block;height:14px;background:#1f49d6;margin-top:14px;width:var(--w)}.vb li:last-child i{background:#a9a9ab}.vb .t+.s{margin-top:2px}
 .big{font-size:clamp(64px,8.4vw,132px);line-height:.9;letter-spacing:-.07em;margin-left:-.05em}
 .qq{padding-top:var(--gap)}.qq blockquote{max-width:19em;text-wrap:pretty}.qq figcaption{margin-top:28px}
-.nx{display:block;margin-top:var(--gap);border-top:1px solid var(--line);padding-top:16px}.nx .pg__h{display:block;margin-top:8px;padding-bottom:.32em}.nx__s{display:block;height:clamp(96px,9vw,140px);overflow:hidden;background:var(--c);position:relative;transition:height .8s var(--e)}.nx__s svg{position:absolute;inset:14% 0 0;width:100%;height:100%}.nx__s svg path{fill:none;stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}.nx__s i{position:absolute;left:0;height:12%;background:#fff}.nx__s img{width:100%;height:auto;transform:translateY(calc(var(--y)*-100%))}
-@media(hover:hover){.nx:hover .nx__s{height:clamp(160px,17vw,260px)}}
+/* next project: text on the left, the picture whole on the right (phone: text only) */
+.nx{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;column-gap:var(--g);margin-top:var(--gap);border-top:1px solid var(--line);padding-top:16px}.nx .pg__h{margin-top:8px}.nx__s{grid-area:1/2/3/3;display:flex;gap:var(--g);height:clamp(200px,20vw,300px);padding-top:4px;transform-origin:100% 0;transition:transform .8s var(--e)}.nx__s img{height:100%;width:auto}.nx__s img:not(:only-child){outline:1px solid var(--line);outline-offset:-1px}.nx__b{display:flex;flex-direction:column;justify-content:space-between;height:100%;aspect-ratio:3/2}.nx__b i{height:14%;background:#1f49d6}
+@media(hover:hover){.nx:hover .nx__s{transform:scale(1.02)}}
 
 .go::after{content:"→";display:inline-block;margin-left:.35em;font-size:.8em;transition:transform .4s var(--e)}a:hover .go::after{transform:translateX(5px)}.pj__c .go::after{font-size:1em}.pj__c .h::after{content:none}
 /* the film on Beyond */
