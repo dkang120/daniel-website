@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — Recruiter upgrades
+- Application links: add `?for=company` (lowercase, dashes) to any page. Skips the opening film and tags the visitor in PostHog as `applied_to`.
+- Opening film on Home is a 4-second cut; the full 15 seconds is on Beyond. PostHog event `film_closed` records watched, skipped or stalled.
+- New case page: ModelLab email. Mai Mai stays "in progress" with no page. Paid social leads with the test and what to fix; Home no longer headlines 4.3%.
+- Résumé PDF: Meta ads line now matches the case page (3.2%, three ads, $15).
+- To undo: `git revert` this commit.
+
 ## 2026-12-26 — Résumé PDF updated
 - From the Google Doc "Daniel Kang Resume - Updated Dec 2026": dates match LinkedIn, four bullets reworded. To undo: `git revert` this commit.
 

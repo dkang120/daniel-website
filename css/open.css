@@ -119,6 +119,8 @@ html.film-out .fm{opacity:0;pointer-events:none;transition:opacity .7s ease}
 @media(hover:hover){.nx:hover .nx__s{height:clamp(160px,17vw,260px)}}
 
 .go::after{content:"→";display:inline-block;margin-left:.35em;font-size:.8em;transition:transform .4s var(--e)}a:hover .go::after{transform:translateX(5px)}.pj__c .go::after{font-size:1em}.pj__c .h::after{content:none}
+/* the film on Beyond */
+.by__f{margin:56px auto 0;width:min(100%,340px)}.by__f video{width:100%;height:auto}.by__f figcaption{margin-top:10px}
 /* about: one column, held to 940px */
 .abt{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);margin-top:56px}.abt__x{grid-column:1/8;max-width:35em}.abt__x p+p{margin-top:.85em}.abt figure{grid-column:9/13;align-self:start;position:sticky;top:calc(var(--hd) + 16px)}.abt figure img{width:100%;height:auto}.abt figcaption{margin-top:10px}
 
