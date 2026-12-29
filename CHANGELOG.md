@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Résumé links and clean tracking
+- Résumé PDF: five results link to their case pages (navy, like the other links there). Same words. PostHog shows those visits as `utm_source=resume`. After a new Google Doc export, run tools/resume_links.py.
+- Open `hidanielkang.com/?me=1` once in each of your browsers to stop counting it; the tab title confirms. `?me=0` turns it back on. Private windows forget it. Automated test browsers are never counted.
+- To undo: `git revert` this commit.
+
 ## 2026-12-28 — Recruiter upgrades
 - Application links: add `?for=company` (lowercase, dashes) to any page. Skips the opening film and tags the visitor in PostHog as `applied_to`.
 - Opening film on Home is a 4-second cut; the full 15 seconds is on Beyond. PostHog event `film_closed` records watched, skipped or stalled.
