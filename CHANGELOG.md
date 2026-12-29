@@ -1,8 +1,9 @@
 # Changelog
 
-## 2026-12-29 — Bloom: the campaign only
-- Deck (11 slides, was 17) and work/bloom-spec: background, reasoning, sources and disclaimers are out. Presented after Eileen Yang's client work: quiet off-white ground, one-word labels, large rounded tiles, a small name and number under each. Art, type and copy are Daniel's own.
-- tools/spec/bloom.py holds the sections; it builds the page, and tools/spec/deck.py prints the same sections as the PDF. Styles in css/bloom.css. To undo: `git revert` this commit and the one before it.
+## 2026-12-29 — Bloom: rebuilt around the product
+- Deck (10 slides, was 17) and work/bloom-spec: background, sources and disclaimers are out. The work is finished pieces built on Bloom's own can photos (bloomnu.com): key visual, two TikTok slideshows, Instagram carousel, paid ads, Walmart endcap. Then the four weeks, creators and brief, targets.
+- Flavor names match the cans (Raspberry Lemonade, Classic Orange). The after-work hook says 3 mocktails, because the slideshow shows 3.
+- Run order is at the top of tools/spec/bloom.py. To undo: `git revert` the three Bloom commits.
 
 ## 2026-12-29 — Home on desktop: work first, one column
 - Desktop Home is one centered 940px column: headline, three facts, then JC in Me, Fitness 19, TMU and ModelLab, each as name, result, one large picture. Bio and travel photos come after the work. No sideways scroll, and no photo beside "hiring? say hi."
