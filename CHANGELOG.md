@@ -1,7 +1,9 @@
 # Changelog
 
-## 2026-12-29 — [solidcore]: "What I kept from them" removed
-- The page now ends on the stair wrap. To undo: `git revert` this commit.
+## 2026-12-29 — [solidcore] is now visual art
+- New pieces, no explanations: a live HOLD cut into 50 slices, fifty lines, the plank, nested brackets, the 50 tiles, vibrating brackets, "Stronger for it." The old copy, "Stronger for ___" posts, email and stair wrap are off the page; "What I kept from them" is gone. The old sc2 images stay in images/.
+- Art comes from tools/spec/solidcore/ (render.js). Motion is js/solidcore.js and stays still with reduced motion.
+- To undo: `git revert` the commits in this pull request.
 
 ## 2026-12-29 — Home on desktop: work first, one column
 - Desktop Home is one centered 940px column: headline, three facts, then JC in Me, Fitness 19, TMU and ModelLab, each as name, result, one large picture. Bio and travel photos come after the work. No sideways scroll, and no photo beside "hiring? say hi."

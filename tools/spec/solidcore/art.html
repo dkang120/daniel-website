@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:SK;src:url(../../../fonts/bebas-neue-sc.woff2)}body{margin:0}canvas{display:block}</style><canvas id="c"></canvas>
+<script>
+const K='#000',B='#036BFE',N='#071C5D',W='#EEF0F4',S='#A3C8FF';let seed=7;
+const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},J=a=>(R()*2-1)*a;
+const A={
+// fifty lines, one a minute: flat to 25, then not
+lines(g,w,h){g.fillStyle=S;g.fillRect(0,0,w,h);const n=50,p=h/n;g.fillStyle=N;
+ for(let i=0;i<n+5;i++){const q=Math.max(0,(i-22)/27),a=Math.pow(q,1.7)*p*2.7,y0=(i+.25)*p,t=p*.52;
+  const f=x=>{const u=x/w,env=.35+.65*Math.pow(Math.sin(Math.PI*(u*.92+.04)),2);const k=w/h>1?1:.6;
+   return a*env*(Math.sin(u*46*k+i*.42)*.62+Math.sin(u*97*k-i*.77)*.38+Math.sin(u*19*k+i*.2)*.5)};
+  g.beginPath();for(let x=0;x<=w+4;x+=4)g.lineTo(x,y0+f(x));for(let x=w+4;x>=0;x-=4)g.lineTo(x,y0+t+f(x));g.fill()}},
+// the plank, held four times
+plank(g,w,h){g.fillStyle=K;g.fillRect(0,0,w,h);const rows=4,p=h/(rows+.12);
+ const fig=(x,y,s,c,j)=>{g.save();g.translate(x+J(j*s*.5),y+J(j*s*.34));g.rotate(J(j*.06));g.fillStyle=g.strokeStyle=c;g.lineCap='butt';g.lineJoin='miter';g.lineWidth=s*.36;
+  const m=J(j*.3)*s;
+  g.beginPath();g.moveTo(-2.8*s,.62*s);g.lineTo(-2.8*s,.18*s);g.lineTo(-.4*s,-.1*s+m);g.lineTo(1.75*s,-.36*s);g.lineTo(1.75*s,.62*s);g.lineTo(2.75*s,.62*s);g.stroke();
+  g.beginPath();g.arc(2.4*s,-.42*s,.36*s,0,7);g.fill();g.restore()};
+ for(let r=0;r<rows;r++){const y=p*(r+.58),s=w*.146,q=Math.pow(r/(rows-1),1.3),n=Math.round(q*10);
+  for(let i=0;i<n;i++)fig(w/2,y,s,[B,S,N,B][i%4],q*(1.2-i/n*.6));fig(w/2,y,s,W,q*.1)}},
+// brackets inside brackets, steady at the edge, gone in the middle
+tunnel(g,w,h){g.fillStyle=B;g.fillRect(0,0,w,h);const C=[K,W,N,S];let s=1.0;
+ for(let i=0;i<19;i++){const q=Math.pow(i/18,1.5),W2=w*.45*s,H2=h*.455*s,t=w*.062*s,l=W2*.62;g.save();g.translate(w/2+J(q*w*.028),h/2+J(q*h*.028));g.rotate((i%2?1:-1)*q*.34+J(q*.12));g.fillStyle=C[i%4];
+  for(const d of[-1,1]){g.save();g.scale(d,1);g.fillRect(W2-t,-H2,t,2*H2);g.fillRect(W2-l,-H2,l,t);g.fillRect(W2-l,H2-t,l,t);g.restore()}g.restore();s*=.862}},
+// two brackets, long exposure
+swing(g,w,h){g.fillStyle=W;g.fillRect(0,0,w,h);const n=46,b=w*.25,H=h*.7,t=w*.085;
+ for(const d of[-1,1])for(let i=0;i<n;i++){const u=i/(n-1),a=(u-.5)*2;g.save();g.translate(w/2,h/2);g.scale(d,1);g.translate(w*.255+Math.sin(a*5)*w*.012,0);g.rotate(a*.17);g.strokeStyle=i%9==0?K:B;g.lineWidth=w*(i%9==0?.0034:.0022);
+  g.beginPath();g.moveTo(b/2,-H/2);g.lineTo(b/2,H/2);g.lineTo(-b/2,H/2);g.lineTo(-b/2,H/2-t);g.lineTo(b/2-t,H/2-t);g.lineTo(b/2-t,-H/2+t);g.lineTo(-b/2,-H/2+t);g.lineTo(-b/2,-H/2);g.closePath();g.stroke();g.restore()}},
+// after: nothing moves
+still(g,w,h){g.fillStyle=K;g.fillRect(0,0,w,h);g.fillStyle=W;const X=w*.41,H=h*.4,t=w*.085,l=w*.2;
+ for(const d of[-1,1]){g.save();g.translate(w/2,h/2);g.scale(d,1);g.fillRect(X-t,-H,t,2*H);g.fillRect(X-l,-H,l,t);g.fillRect(X-l,H-t,l,t);g.restore()}
+ g.textAlign='center';g.textBaseline='alphabetic';g.font=w*.19+'px SK';['STRONGER','FOR IT.'].forEach((x,i)=>g.fillText(x,w/2,h/2+(i?1:0)*w*.165-w*.012))},
+hold(g,w,h){g.fillStyle=B;g.fillRect(0,0,w,h);const o=word('HOLD',w*.92,h*.94);strips(g,o,w*.04,h*.03,w,W)},
+};
+function word(s,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.font='1000px SK';const m=g.measureText(s),H=m.actualBoundingBoxAscent,L=m.actualBoundingBoxLeft,X=m.actualBoundingBoxRight+L;const D=m.actualBoundingBoxDescent;g.scale(w/X,h/(H+D));g.fillStyle=W;g.fillText(s,L,H);return c}
+function strips(g,o,x,y,w){const n=50,p=o.height/n;for(let i=0;i<n;i++){const q=Math.max(0,(i-24)/25);g.drawImage(o,0,i*p,o.width,p,x+J(Math.pow(q,1.5)*w*.085),y+i*p,o.width,p+.6)}}
+function grain(g,w,h,a){const d=g.getImageData(0,0,w,h),b=d.data;for(let i=0;i<b.length;i+=4){const n=J(a);b[i]+=n;b[i+1]+=n;b[i+2]+=n}g.putImageData(d,0,0)}
+window.draw=async(k,w,h,s)=>{await document.fonts.load('100px SK');seed=s||7;const c=document.getElementById('c');c.width=w;c.height=h;const g=c.getContext('2d');A[k](g,w,h);grain(g,w,h,5);return c.toDataURL('image/png')};
+</script>
