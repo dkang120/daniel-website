@@ -6,17 +6,17 @@
   function sb() { R.style.setProperty('--sb', innerWidth - R.clientWidth + 'px'); }
 
   /* opening. Desktop: two lines part, the strip between them grows, then runs sideways as you scroll. Phone: the lines part once around a swipe. */
-  var op = $('.op'), O = op && { st: $('.op__st'), a: $('.op__a'), b: $('.op__b'), s: $('.op__s'), r: $('.op__r'), hd: $('.hd') }, shut = 0, phone = matchMedia('(max-width:800px)');
+  var op = $('.op'), O = op && { st: $('.op__st'), a: $('.op__a'), b: $('.op__b'), s: $('.op__s'), r: $('.op__r'), hd: $('.hd') }, shut = 0, phone = matchMedia('(max-width:800px)'), still = true;
   function size() {
     sb(); if (!O) return;
-    if (phone.matches) { op.style.height = ''; [O.a, O.b, O.s, O.r].forEach(function (x) { x.style.cssText = ''; }); return draw(); }
+    if (still) { op.style.height = ''; [O.a, O.b, O.s, O.r].forEach(function (x) { x.style.cssText = ''; }); return draw(); }
     O.H = O.st.offsetHeight; O.h = O.hd.offsetHeight; O.la = O.a.offsetHeight + (O.a.offsetTop - O.h); O.lb = O.b.offsetHeight;
     O.end = Math.min(O.H - O.h - 24, 640); O.first = O.H * .5; O.s.style.top = O.H - O.end + 'px'; O.s.style.bottom = 0;
     O.over = Math.max(0, O.r.scrollWidth - R.clientWidth); O.run = O.over * .7; op.style.height = calm ? '' : O.H + O.first + O.run + 'px'; draw();
   }
   function draw() {
     if (!O) return;
-    if (phone.matches) {
+    if (still) {
       var k = shut * O.s.offsetHeight / 2; O.a.style.transform = k ? 'translate3d(0,' + k + 'px,0)' : ''; O.b.style.transform = k ? 'translate3d(0,' + -k + 'px,0)' : ''; O.s.style.clipPath = k ? 'inset(' + k + 'px 0)' : ''; return;
     }
     var y = scrollY, e = calm ? 0 : clamp(y / O.first), pad = (O.H - O.h - O.end) / 2, top = O.h + O.la + (pad - O.la) * e, bot = O.lb + (pad - O.lb) * e, half = shut * (O.H - O.h - O.la - O.lb) / 2;
@@ -24,11 +24,11 @@
     O.s.style.top = top + 'px'; O.s.style.bottom = bot + 'px'; O.s.style.clipPath = shut ? 'inset(' + half + 'px 0)' : '';
     O.r.style.transform = calm ? '' : 'translate3d(' + -clamp((y - O.first * .35) / (O.run + O.first * .65)) * Math.max(0, O.r.scrollWidth - R.clientWidth) + 'px,0,0)';
   }
-  var due = 0; function tick() { if (!due && !phone.matches) due = requestAnimationFrame(function () { due = 0; draw(); }); }
+  var due = 0; function tick() { if (!due && !still) due = requestAnimationFrame(function () { due = 0; draw(); }); }
   if (O) {
     addEventListener('scroll', tick, { passive: true }); addEventListener('resize', size); size();
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(size); addEventListener('load', size);
-    if (calm && !phone.matches) O.s.style.overflowX = 'auto';
+    if (calm && !still) O.s.style.overflowX = 'auto';
     /* fresh landing: the line starts closed and parts by itself */
     var nav = (performance.getEntriesByType('navigation')[0] || {}).type, inside = false;
     try { inside = D.referrer && new URL(D.referrer).origin === location.origin; } catch (e) {}
@@ -38,16 +38,16 @@
       if (R.classList.contains('film')) addEventListener('filmend', function () { size(); part(); }, { once: true }); else part();   /* the film plays first */
     } else R.classList.remove('wait');
     O.r.addEventListener('focusin', function (e) {          /* keyboard: bring the focused piece on screen */
-      if (calm || phone.matches) return; var a = e.target.closest('a'), x = a.offsetLeft / Math.max(1, O.r.scrollWidth - R.clientWidth);
+      if (calm || still) return; var a = e.target.closest('a'), x = a.offsetLeft / Math.max(1, O.r.scrollWidth - R.clientWidth);
       if (a.matches(':focus-visible')) { scrollTo(0, O.first * .35 + clamp(x - .03) * (O.run + O.first * .65)); O.s.scrollLeft = 0; }
     });
   } else sb();
 
   /* closing, desktop: two lines meet as the photo between them shuts. Phone: still. */
   var cl = $('.cl'), C = cl && { st: $('.cl__st'), a: $('.cl__a'), b: $('.cl__b'), s: $('.cl__s'), i: $('.cl__s img') };
-  function csize() { if (phone.matches) { [C.a, C.b, C.s, C.i].forEach(function (x) { x.style.cssText = ''; }); return; } C.H = C.st.offsetHeight; C.h = $('.hd').offsetHeight; C.la = C.a.offsetHeight; C.lb = C.b.offsetHeight; cdraw(); }
+  function csize() { if (still) { [C.a, C.b, C.s, C.i].forEach(function (x) { x.style.cssText = ''; }); return; } C.H = C.st.offsetHeight; C.h = $('.hd').offsetHeight; C.la = C.a.offsetHeight; C.lb = C.b.offsetHeight; cdraw(); }
   function cdraw() {
-    if (phone.matches) return;
+    if (still) return;
     var q = calm ? .45 : clamp((scrollY - cl.offsetTop) / (cl.offsetHeight - C.H) * 1.12), mid = C.h + (C.H - C.h - 88) / 2, open = Math.min(420, C.H - C.h - C.la - C.lb - 104), g = open * (1 - q), t = mid - (C.la + C.lb + g) / 2;
     C.a.style.top = t + 'px'; C.b.style.top = t + C.la + g + 'px'; C.s.style.top = t + C.la + 'px'; C.s.style.height = Math.max(0, g) + 'px';
     C.i.style.height = open + 'px'; C.i.style.top = '36%'; C.i.style.marginTop = -open * .36 + 'px';

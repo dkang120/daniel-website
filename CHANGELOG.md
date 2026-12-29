@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Home on desktop: work first, one column
+- Desktop Home is one centered 940px column: headline, three facts, then JC in Me, Fitness 19, TMU and ModelLab, each as name, result, one large picture. Bio and travel photos come after the work. No sideways scroll, and no photo beside "hiring? say hi."
+- Phone keeps its layout. On both, the opening film is gone from Home (the full film is still on Beyond) and "making things that inspire them to grow!" is out of the bio.
+- To undo: `git revert` this commit.
+
 ## 2026-12-29 — Résumé links and clean tracking
 - Résumé PDF: five results link to their case pages (navy, like the other links there). Same words. PostHog shows those visits as `utm_source=resume`. After a new Google Doc export, run tools/resume_links.py.
 - Open `hidanielkang.com/?me=1` once in each of your browsers to stop counting it; the tab title confirms. `?me=0` turns it back on. Private windows forget it. Automated test browsers are never counted.

@@ -89,7 +89,7 @@ swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-positi
 tile = lambda *im: f'<div class="pj__m ph">{"".join(img(p, a) for p, a in im)}</div>'
 def proj(id, name, line, href, r, after="", ph=""):
     return f'<article class="pj" id="{id}"><a class="pj__a" href="{href}"><div class="pj__c"><h3 class="h">{name}</h3><p>{line}<span class="go">case study</span></p></div>{f"<div class=dt>{r}</div>{ph}" if ph else r}</a>{after}</article>'
-home = f'''<main id="main" tabindex="-1">
+home = f'''<main class="hm" id="main" tabindex="-1">
 <section class="op" aria-label="Social media marketer who can close"><div class="op__st">
 <h1 class="vh">Daniel Kang, social media marketer who can close.</h1>
 <p class="op__a d" aria-hidden="true"><span class="l">social media </span><span class="l">marketer</span></p>
@@ -97,15 +97,15 @@ home = f'''<main id="main" tabindex="-1">
 <div class="op__b"><p class="op__n"><span>Growth Marketing Intern at Mai Mai.</span><span>Graduating May 2027.</span><span>Based in the Bay Area.</span></p><p class="d" aria-hidden="true"><span class="l">who can </span><span class="l">close.</span></p></div>
 </div></section>
 <section class="w me" aria-labelledby="me-h"><div class="me__x"><h2 class="h" id="me-h">i’m daniel!</h2>
-<p class="t">I’m a social media marketer with a sales background, based in the Bay Area. I love seeing the world through other people’s eyes and making things that inspire them to grow! Right now I’m the Growth Marketing Intern at Mai Mai and building <a class="u" href="https://modellab.hidanielkang.com/" target="_blank" rel="noopener">ModelLab</a>. I graduate from The Master’s University in May 2027.</p>
+<p class="t">I’m a social media marketer with a sales background, based in the Bay Area. I love seeing the world through other people’s eyes. Right now I’m the Growth Marketing Intern at Mai Mai and building <a class="u" href="https://modellab.hidanielkang.com/" target="_blank" rel="noopener">ModelLab</a>. I graduate from The Master’s University in May 2027.</p>
 <p class="me__l"><a class="u" href="{{}}{CV}" target="_blank" rel="noopener">résumé</a><button class="u" type="button" data-mail>copy email</button><a class="u" href="{{}}about/">more about me</a></p></div>
 {swipe}<div class="me__p dt"><button class="gal" type="button" aria-label="Next photo of Daniel">{gal}</button><p class="s" aria-live="polite"><span id="gal-p">Uji, Japan</span><span id="gal-n">1 / 4</span></p></div></section>
 <section class="w wk" id="work" aria-labelledby="wk-h"><h2 class="vh" id="wk-h">Work</h2>
-{proj("p-jc", "JC in Me", "A local gift shop’s Instagram, grown to 155K+ organic views in 90 days.", "{}work/jc-in-me/", row(cell("images/case-jc-2.webp", "Meet Leslie post, introducing the owner outside the shop"), cell("images/case-jc-3.webp", "More than lip balm post"), cell("images/case-jc-4.webp", "This is what a gathering at JC in Me looks like post"), cell("images/case-jc-6.webp", "This is what a morning at JC in Me looks like post")),
+{proj("p-jc", "JC in Me", "A local gift shop’s Instagram, grown to 155K+ organic views in 90 days.", "{}work/jc-in-me/", row(cell("images/case-jc-hero.webp", "More than lip balm post for JC in Me, printed and laid on linen with lemons")),
  '<figure class="qt"><blockquote>“He understood our brand voice and target audience rapidly, and every piece of content he created felt <span class="mk" data-t="completely true to who we are.">completely true to who we are.</span>”</blockquote><figcaption class="s">Leslie Bess, owner</figcaption></figure>', tile(("images/case-jc-3.webp", "More than lip balm post"), ("images/case-jc-2.webp", "Meet Leslie post, introducing the owner outside the shop")))}
 {proj("p-fitness19", "Fitness 19", "225% of my December membership target, and #1 in the club.", "{}work/fitness-19/", sold)}
-{proj("p-tmu", "TMU Business Network", "A student-professional network, from zero to 1,000+ members in nine months.", "{}work/tmu-business-network/", row(cell("images/case-tmu-4.webp", "Students in the library on a video call with a speaker"), cell("images/tmu-post-job.webp", "Need a job? flyer"), cell("images/tmu-post-linkedin.webp", "Why you need LinkedIn post")), ph=tile(("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")))}
-{proj("p-paid", "ModelLab", "Five Meta ads for my own product, on $23, to learn which worry gets the click and what happens after it.", "{}work/paid-social/", row(cell("images/tile-ml-hero.webp", "The ModelLab homepage: your own investing buddy, just text it"), cell("images/case-paid-blackfriday.webp", "Black Friday ad on a lock screen"), cell("images/case-paid-redday.webp", "Market dip ad on a lock screen")), ph=tile(("images/tile-ml-hero.webp", "The ModelLab homepage: your own investing buddy, just text it")))}
+{proj("p-tmu", "TMU Business Network", "A student-professional network, from zero to 1,000+ members in nine months.", "{}work/tmu-business-network/", row(cell("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")), ph=tile(("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")))}
+{proj("p-paid", "ModelLab", "Five Meta ads for my own product, on $23, to learn which worry gets the click and what happens after it.", "{}work/paid-social/", row(cell("images/tile-ml-hero.webp", "The ModelLab homepage: your own investing buddy, just text it")), ph=tile(("images/tile-ml-hero.webp", "The ModelLab homepage: your own investing buddy, just text it")))}
 </section>
 <section class="w ls" aria-label="More work"><div class="ls__g"><h2 class="ls__k s">spec and concept work</h2><ul>
 <li><a href="{{}}work/solidcore/"><span class="h">[solidcore]</span><span class="s">campaign concept</span></a></li>
@@ -119,11 +119,8 @@ home = f'''<main id="main" tabindex="-1">
 </main>'''
 page("index.html", "Daniel Kang", "Daniel Kang: 155K+ organic views in 90 days, 0 to 1,000+ members in 9 months, 225% of December sales quota. Social media marketing and sales in San Ramon, CA.", home, here="work",
      head='<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}\n'
-          # opening film: only on a fresh landing, once per browser session, never with reduced motion or on an application link (?for=company)
-          'try{var n=(performance.getEntriesByType("navigation")[0]||{}).type,i=document.referrer&&new URL(document.referrer).origin===location.origin;'
-          'if(!location.hash&&n!=="back_forward"&&!i&&!sessionStorage.getItem("film")&&!/[?&]for=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("film")}catch(e){}</script>\n'
-          + (HERE / "person.html").read_text(),
-     first=(HERE / "film.html").read_text().replace("VID", v("media/last-train-short.mp4")).replace("IMG", v("images/last-train-short-first.webp")))
+          '</script>\n'
+          + (HERE / "person.html").read_text())
 
 # ---------- cases
 def case(slug, name, lead, meta, body, nxt, desc, og, title=None):

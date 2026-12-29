@@ -177,3 +177,13 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+
+/* Home on desktop: work first, one centered column (About uses the same width). Phone keeps its own layout and order. */
+@media(min-width:801px){.hm{display:flex;flex-direction:column;--c:940px}.hm>section{width:100%;max-width:calc(var(--c) + var(--m)*2);margin-left:auto;margin-right:auto}
+.hm .op{margin-top:0;padding:clamp(28px,3.4vw,52px) var(--m) 0}.hm .op__st,.hm .op__a,.hm .op__b{position:static;height:auto;min-height:0;overflow:visible;display:block;padding:0}.hm .op__s{display:none}
+.hm .op__b{display:flex;flex-direction:column;align-items:flex-start;gap:26px}.hm .op__b .d{order:-1}.hm .op__n{padding:0;color:var(--soft);font-size:var(--t)}.hm .op__n span{display:inline;margin-right:.35em}
+.hm .wk{order:1;padding-top:64px}.hm .ls{order:2}.hm .me{order:3}.hm .cl{order:4}
+.hm .pj__c{display:block;margin-bottom:20px}.hm .pj__c .h{font-size:32px;line-height:1.15}.hm .pj__c p{text-align:left;margin-top:6px;padding:0;font-size:var(--t);max-width:none}.hm .pj__c .go{display:inline;margin-left:.6em;white-space:nowrap}
+.hm #p-fitness19{padding-top:var(--gap)}.hm .tw{height:300px}.hm .qt{display:block;margin-top:32px}.hm .qt blockquote{font-size:28px}
+.hm .me{display:block}.hm .me__x{padding:0}.hm .me__x .t{margin:18px 0 24px;max-width:36em}.hm .me__p{display:none}.hm .me .ph{display:flex!important;margin-top:40px}
+.hm .cl{height:auto;padding:0 var(--m) var(--gap)}.hm .cl__st{position:static;height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}.hm :is(.cl__a,.cl__b,.cl__s,.cl__m){position:static}.hm .cl__b{text-align:left;pointer-events:auto}.hm .cl__m{justify-content:flex-start;gap:26px;margin-top:22px}.hm .cl__s{display:none}}
