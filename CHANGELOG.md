@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — "Next" on case pages is text only
+- Desktop: the cropped picture strip under the next project is gone. "next" on the left, the project name and an arrow on the right, same as phone.
+- On phones, "next" under an essay no longer touches a long title.
+- To undo: `git revert` this commit.
+
 ## 2026-12-29 — Home on desktop: work first, one column
 - Desktop Home is one centered 940px column: headline, three facts, then JC in Me, Fitness 19, TMU and ModelLab, each as name, result, one large picture. Bio and travel photos come after the work. No sideways scroll, and no photo beside "hiring? say hi."
 - Phone keeps its layout. On both, the opening film is gone from Home (the full film is still on Beyond) and "making things that inspire them to grow!" is out of the bio.
