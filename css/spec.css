@@ -1,5 +1,5 @@
 /* Landing pages for spec work: Bloom, [solidcore], Fieldnote (2026-12-23). Loaded only on those three pages, after site.css.
-   Bloom is built by tools/spec/build.py. */
+   Bloom is built by tools/spec/bloom.py. */
 @font-face{font-family:"BL Display";src:url(../fonts/fraunces-black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"BL Text";src:url(../fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 .land h1,.land h2,.land h3,.land p,.land ul,.land ol,.land dl,.land dd,.land figure{margin:0;padding:0;list-style:none}
