@@ -1,6 +1,6 @@
 /* [solidcore] page only. HOLD, cut into 50 slices: the first 25 never move, the rest shake on load and while you scroll. */
 (function(){
-var c=document.querySelector('.sk-hold canvas'),t=document.querySelector('.sk-tiles');if(!c)return;
+var c=document.querySelector('.sk-hold canvas');if(!c)return;
 var g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=50,o,w,h,amp=still?1:0,until=0,raf=0,seen=true,off=[];
 function roll(){for(var i=0;i<N;i++)off[i]=i<25?0:(Math.random()*2-1)*Math.pow((i-24)/25,1.5)}
 function word(){
@@ -19,8 +19,5 @@ document.fonts.load('100px "SK Display"').then(function(){
   addEventListener('scroll',function(){if(amp)shake(260)},{passive:true});
   c.addEventListener('pointerdown',function(){shake(1200)});
 });
-if('IntersectionObserver'in window){
-  new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(c);
-  if(t)new IntersectionObserver(function(e,s){if(e[0].isIntersecting){t.classList.add('go');s.disconnect()}},{threshold:.45}).observe(t);
-}else if(t)t.classList.add('go');
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(c);
 })();

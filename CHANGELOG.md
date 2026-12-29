@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-29 — [solidcore] is now visual art
-- New pieces, no explanations: a live HOLD cut into 50 slices, fifty lines, the plank, nested brackets, the 50 tiles, vibrating brackets, "Stronger for it." The old copy, "Stronger for ___" posts, email and stair wrap are off the page; "What I kept from them" is gone. The old sc2 images stay in images/.
+- A live HOLD cut into 50 slices, six posters (Here it comes, 4-3-2-1, Stay in it, Fifty, Hold, Stronger for it), one bracket drawing, and all six up on a street wall. No explanations. The old copy, "Stronger for ___" posts, email and stair wrap are off the page; "What I kept from them" is gone. The old sc2 images stay in images/.
 - Art comes from tools/spec/solidcore/ (render.js). Motion is js/solidcore.js and stays still with reduced motion.
 - To undo: `git revert` the commits in this pull request.
 
