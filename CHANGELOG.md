@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-29 — [solidcore] is now visual art
-- A live HOLD cut into 50 slices, six posters (Here it comes, 4-3-2-1, Stay in it, Fifty, Hold, Stronger for it), one bracket drawing, and all six up on a street wall. No explanations. The old copy, "Stronger for ___" posts, email and stair wrap are off the page; "What I kept from them" is gone. The old sc2 images stay in images/.
-- Art comes from tools/spec/solidcore/ (render.js). Motion is js/solidcore.js and stays still with reduced motion.
+## 2026-12-29 — [solidcore]: You go here
+- New campaign for the spec page. The brackets are empty until a body fills them: an opening where a body pushes the brackets apart, four posters, a billboard and a studio door. No explanations. The old copy, "Stronger for ___" posts, email, stair wrap and "What I kept from them" are off the page. The old sc2 images stay in images/.
+- The people are AI-generated photos cut out in black and white. Art comes from tools/spec/solidcore/ (art.html, render.js; cut.py made the cutouts). The opening is CSS only and stays still with reduced motion.
 - To undo: `git revert` the commits in this pull request.
 
 ## 2026-12-29 — "Next" on case pages is text only

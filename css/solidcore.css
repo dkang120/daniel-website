@@ -1,16 +1,32 @@
-/* [solidcore] spec landing page (work/solidcore). Loaded only there, after site.css. */
-@font-face{font-family:"SK Display";src:url(../fonts/bebas-neue-sc.woff2) format("woff2");font-display:swap}
-html .sk.is-ey{--k:#000;--b:#036BFE;--n:#071C5D;--w:#EEF0F4;--s:#A3C8FF;background:var(--w)!important}
-.sk main{display:block;padding:0!important;margin:0!important;max-width:none!important;overflow:clip;color:#000;font-family:"Heros",Helvetica,Arial,sans-serif}
-.sk main h1,.sk main h2,.sk main p,.sk main ol,.sk main ul,.sk main figure{margin:0;padding:0;list-style:none}
+/* [solidcore] spec page (work/solidcore). Loaded only there, after site.css. */
+@font-face{font-family:"SK Cond";src:url(../fonts/heros-cn-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"SK Mark";src:url(../fonts/heros-bold.woff2) format("woff2");font-display:swap}
+html .sk.is-ey{--b:#036CFF;background:#000!important}
+.sk main{display:block;padding:0!important;margin:0!important;max-width:none!important;overflow:clip;color:#fff;background:#000;font-family:"Heros",Helvetica,Arial,sans-serif}
+.sk main h1,.sk main p{margin:0;padding:0}
 .sk main img{border-radius:0;display:block;width:100%;height:auto}
 .sk main a:focus-visible{outline:3px solid var(--b);outline-offset:4px}
-.sk-top{display:flex;justify-content:space-between;gap:24px;padding:16px 28px;font-size:14px;line-height:20px;background:var(--w);white-space:nowrap}
-.sk-top a{color:inherit;padding:8px 0;margin:-8px 0}.sk-top a:hover{color:var(--b)}
+.sk-top{display:flex;justify-content:space-between;gap:24px;padding:16px 28px;font-size:14px;line-height:20px;background:#000;white-space:nowrap}
+.sk-top a{color:inherit;padding:8px 0;margin:-8px 0}.sk-top a:hover{color:#6aa8ff}
 .sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.sk-hold{height:calc(100svh - 52px);min-height:520px;background:var(--b)}.sk-hold canvas{display:block;width:100%;height:100%}
-.sk-two{display:grid;grid-template-columns:1fr 1fr;background:#000}.sk-two img:only-child{grid-column:1/-1;width:50%;margin:auto}
+/* The opening: shut brackets, pushed apart by the body between them. --g is the gap. */
+.sk-open{--g:min(56vw,54svh);position:relative;display:grid;place-items:center;height:calc(100svh - 52px);min-height:520px;padding-bottom:9svh;box-sizing:border-box;overflow:hidden}
+.sk-br{position:relative;width:var(--g);height:calc(var(--g)*1.42);display:grid;align-items:center}
+.sk .sk-br img{clip-path:inset(0);animation:sk-body 2.6s cubic-bezier(.6,0,.2,1) .5s backwards}
+.sk-br i{position:absolute;top:0;bottom:0;width:calc(var(--g)*.36);border:calc(var(--g)*.135) solid var(--b);box-sizing:border-box;z-index:1;animation:sk-push 2.6s cubic-bezier(.6,0,.2,1) .5s backwards}
+.sk-br i:first-child{--d:1;right:calc(100% - var(--g)*.225);border-right:0}
+.sk-br i:last-child{--d:-1;left:calc(100% - var(--g)*.225);border-left:0}
+@keyframes sk-push{from{transform:translateX(calc(var(--g)*.275*var(--d)))}}
+@keyframes sk-body{from{clip-path:inset(0 27.5%)}}
+.sk .sk-ft{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;align-items:baseline}
+.sk-ft b{font:700 clamp(38px,4.6vw,76px)/1 "SK Mark",Helvetica,Arial,sans-serif;letter-spacing:-.055em}
+.sk-ft span{font:700 clamp(17px,2vw,32px)/1 "SK Cond","Arial Narrow",sans-serif;letter-spacing:-.02em}
+.sk-two{display:grid;grid-template-columns:1fr 1fr}.sk-two img:only-child{grid-column:1/-1;width:50%;margin:auto}
 @media (max-width:760px){
 .sk-top{padding:16px 18px;font-size:12px}
+.sk-open{--g:min(66vw,50svh)}
+.sk-br{height:calc(var(--g)*1.75)}
+.sk .sk-ft{left:18px;right:18px;bottom:20px}
 .sk-two{grid-template-columns:1fr}.sk-two img:only-child{width:100%}
 }
+@media (prefers-reduced-motion:reduce){.sk-br i,.sk .sk-br img{animation:none}}
