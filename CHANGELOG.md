@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Bloom: the campaign only
+- Deck (12 slides, was 17) and work/bloom-spec: background, reasoning, sources and disclaimers are out. The campaign art, creators, brief, calendar, paid split and targets stay. Paid is now shown as the three ads.
+- The page is built by tools/spec/bloom.py (styles in css/bloom.css), the PDF by tools/spec/deck.py. To undo: `git revert` this commit.
+
 ## 2026-12-29 — Home on desktop: work first, one column
 - Desktop Home is one centered 940px column: headline, three facts, then JC in Me, Fitness 19, TMU and ModelLab, each as name, result, one large picture. Bio and travel photos come after the work. No sideways scroll, and no photo beside "hiring? say hi."
 - Phone keeps its layout. On both, the opening film is gone from Home (the full film is still on Beyond) and "making things that inspire them to grow!" is out of the bio.
