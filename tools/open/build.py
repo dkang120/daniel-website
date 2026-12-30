@@ -116,7 +116,7 @@ home = f'''<main class="hm" id="main" tabindex="-1">
 <li><a href="{{}}work/video-research/"><span class="h">AI Video Research</span><span class="s">what makes people comment</span></a></li>
 <li id="p-maimai"><div class="off"><span class="h">Mai Mai</span><span class="s">growth strategy, in progress</span></div></li>
 <li><a href="{{}}work/email/"><span class="h">ModelLab email</span><span class="s">welcome series in Klaviyo</span></a></li></ul></div></section>
-<section class="bb" id="contact" aria-label="Contact"><div class="bb__in"><picture><source media="(max-width:600px)" srcset="{{}}images/board-day-m.webp?v={v("images/board-day-m.webp")}">{img("images/board-day.webp", "")}</picture><div class="bb__f"><p class="bb__h"><span>hiring?</span><br>say hi.</p><p class="bb__s">daniel kang</p><p class="bb__s">social media marketer</p></div></div></section>
+<section class="bb w" id="contact" aria-label="Contact"><div class="bb__b"><div class="bb__in">{img("images/board-day.webp", "")}<div class="bb__f"><p class="bb__h"><span>hiring?</span><br>say hi.</p></div></div></div></section>
 </main>'''
 page("index.html", "Daniel Kang", "Daniel Kang: 155K+ organic views in 90 days, 0 to 1,000+ members in 9 months, 225% of December sales quota. Social media marketing and sales in San Ramon, CA.", home, here="work",
      head='<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}\n'

@@ -47,10 +47,9 @@
   var bb = $('.bb'); if (bb) {
     var bi = $('.bb__in'), bh = $('.bb__h span'), who = /[?&]for=([a-z0-9-]{2,24})(&|$)/i.exec(location.search);
     try { if (who) sessionStorage.setItem('for', who[1]); who = who ? who[1] : sessionStorage.getItem('for'); } catch (e) { who = who && who[1]; }
-    var fit = function () {
-      var w = bb.clientWidth, h = bb.clientHeight, small = innerWidth <= 600, k = small ? w / 1738 : Math.max(w / 2400, h / 1400);
-      bi.style.setProperty('--k', k); bi.style.setProperty('--y', small ? '0px' : (h - 1400 * k) * .4 + 'px');
-      bh.parentNode.style.fontSize = ''; if (bh.offsetWidth > 1516) bh.parentNode.style.fontSize = Math.floor(270 * 1516 / bh.offsetWidth) + 'px';
+    var box = $('.bb__b'), fit = function () {
+      bi.style.setProperty('--k', box.clientWidth / (innerWidth <= 600 ? 1750 : 3300));
+      bh.parentNode.style.fontSize = ''; if (bh.offsetWidth > 1500) bh.parentNode.style.fontSize = Math.floor(350 * 1500 / bh.offsetWidth) + 'px';
     };
     if (who) bh.textContent = 'hiring, ' + who.toLowerCase().replace(/-+/g, ' ').trim() + '?';
     fit(); addEventListener('resize', fit); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit);
