@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:900,height:900}});await p.goto('file:///tmp/w/s/note.html');await p.waitForTimeout(400);await p.locator('#a').screenshot({path:'/tmp/w/tex/note.png'});await b.close()})()

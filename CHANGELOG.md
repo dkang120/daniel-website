@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — Bloom: new campaign, deck and page
+- work/bloom-spec and assets/Bloom-Spec-Daniel-Kang.pdf (8 slides) now show "Shirley You Jest", "Plus One" and "Three's Company": billboards, bus stop, Instagram posts, paid Stories and a one-screen plan. Built by tools/spec/bloom-olipop/ (3D product shots from Bloom's own can photos; street photos are CC BY 2.0, credited at the bottom of the page and the last slide).
+- Home still opens the PDF. The page has its own stylesheet, css/bloom.css. The Pour Decisions deck and tools/spec/deck.py are in git history.
+- To undo: `git revert` this commit.
+
 ## 2026-12-29 — "Next" on case pages is text only
 - Desktop: the cropped picture strip under the next project is gone. "next" on the left, the project name and an arrow on the right, same as phone.
 - On phones, "next" under an essay no longer touches a long title.
