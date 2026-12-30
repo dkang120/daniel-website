@@ -10,7 +10,7 @@ html .sk.is-ey{--b:#036CFF;background:#000!important}
 .sk-top a{color:inherit;padding:8px 0;margin:-8px 0}.sk-top a:hover{color:#6aa8ff}
 .sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The opening: brackets painted on the wall slide apart behind the body. The blue wall is a full-size picture that only shows through two bracket-shaped clips. */
-.sk-open{--a:24%;--s:9%;--t:6%;--v:9%;--y0:7%;--y1:81%;--c:52%;position:relative;height:calc(100svh - 52px);min-height:520px;overflow:hidden}
+.sk-open{--a:24%;--s:11%;--t:4.8%;--v:7.2%;--y0:7%;--y1:81%;--c:52%;position:relative;height:calc(100svh - 52px);min-height:520px;overflow:hidden}
 .sk-wall{position:absolute;left:50%;top:0;width:max(100vw,calc((100svh - 52px)*1.5));aspect-ratio:2000/1334;transform:translateX(-50%)}
 .sk .sk-wall img{position:absolute;inset:0;width:100%;height:100%}
 .sk-wall i{position:absolute;inset:0;background:url(../images/sc5-open-blue.webp) 0 0/100% 100%;--k:1;animation:sk-push 2.2s cubic-bezier(.6,0,.2,1) .4s backwards}
@@ -24,7 +24,7 @@ html .sk.is-ey{--b:#036CFF;background:#000!important}
 .sk-two{display:grid;grid-template-columns:1fr 1fr}.sk-two img:only-child{grid-column:1/-1;width:50%;margin:auto}
 @media (max-width:760px){
 .sk-top{padding:16px 18px;font-size:12px}
-.sk-open{--y0:9%;--y1:90%;--a:21.5%;--s:11%;--t:7%;height:auto;min-height:0;padding-bottom:88px}
+.sk-open{--y0:9%;--y1:90%;--a:21.5%;--s:12%;--t:5.4%;--v:8.1%;height:auto;min-height:0;padding-bottom:88px}
 .sk-wall{position:relative;width:216vw;transform:translateX(-52%)}
 .sk .sk-ft{left:18px;right:18px;bottom:20px}
 .sk-two{grid-template-columns:1fr}.sk-two img:only-child{width:100%}

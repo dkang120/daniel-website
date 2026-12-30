@@ -38,3 +38,15 @@ cv2.imwrite(O+'bend.png',np.dstack([b.clip(0,255).astype(np.uint8),m]))
 # arms
 t=rd('arms');cv2.imwrite(O+'arms.jpg',t,[1,95]);cv2.imwrite(O+'arms.png',np.dstack([t,cv2.imread(H+'arms-mask.png',0)]))
 cv2.imwrite(O+'back.jpg',rd('back'),[1,95]);cv2.imwrite(O+'back2.jpg',rd('back2'),[1,95])
+# leg: rebuild the mask around the strap and toes, drop the studio, blue shorts, cooler skin
+t=rd('leg');a=cv2.imread(H+'leg-mask.png',0)
+strap=np.array([[812,527],[876,459],[890,464],[1000,550],[1100,625],[1350,797],[1348,808],[1455,890],[1478,902],[1450,915],[1440,945],[1415,975],[1405,978],[1230,885],[1120,808],[1000,722],[928,672],[945,627],[870,575],[815,531]])
+toe=np.array([[878,458],[905,428],[960,370],[980,335],[1005,323],[1030,328],[1037,340],[1037,370],[1040,410],[1020,440],[1010,480],[995,548],[925,500]])
+a[:, 1080:]=0;a[:2140,960:]=0;a[:620,:]*=(np.indices((620,2000))[1]<880).astype(np.uint8)
+hard=np.zeros_like(a);cv2.fillPoly(hard,[np.array([[815,531],[870,575],[945,627],[928,672],[870,690],[840,600]])],255);cv2.fillPoly(hard,[strap],255);cv2.fillPoly(hard,[toe],255)
+a=np.maximum(a,cv2.GaussianBlur(hard,(0,0),1.3));a=(np.clip((a/255.-.2)/.7,0,1)*255).astype(np.uint8)
+h=cv2.cvtColor(cv2.GaussianBlur(t,(0,0),2),cv2.COLOR_BGR2HSV)
+sh=((h[...,1]<105)&(a>90)).astype(np.uint8);sh[:2080,:780]=0;sh[:2010]=0
+sh=cv2.morphologyEx(sh,cv2.MORPH_OPEN,np.ones((9,9)));sh=cv2.morphologyEx(sh,cv2.MORPH_CLOSE,np.ones((25,25)))
+t=np.clip(t*np.array([1.22,1.08,.98]),0,255).astype(np.uint8)
+cv2.imwrite(O+'leg.png',np.dstack([blue(t,soft(sh,1.5),1.05).clip(0,255).astype(np.uint8),a]))

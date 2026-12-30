@@ -1,10 +1,10 @@
 <!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:C;src:url(../../../fonts/heros-cn-bold.woff2)}@font-face{font-family:H;src:url(../../../fonts/heros-bold.woff2)}
 *{margin:0;box-sizing:border-box}body{background:#444}.p{position:relative;width:1280px;height:1920px;overflow:hidden;margin-bottom:40px;font-family:C;color:#fff}
-.l{position:absolute;left:0;right:0;display:flex;align-items:center;gap:34px;padding:0 44px;font:88px/1 C}
-.l i{flex:1;height:14px;background:currentColor}.l b{font-weight:400;transform:rotate(-90deg);width:88px;text-align:center}.l b:last-child{transform:rotate(90deg)}
+.l{position:absolute;left:0;right:0;display:flex;align-items:center;gap:34px;padding:0 55px;font:88px/1 C}
+.l i{flex:1;height:14px;background:currentColor}.l b{font-weight:400;width:88px;text-align:center}
 .w{position:absolute;left:0;right:0;text-align:center;font-size:392px;line-height:1;letter-spacing:-.015em}
-.f{position:absolute;left:60px;right:60px;bottom:56px;display:flex;justify-content:space-between;align-items:baseline;font:78px/1 H;letter-spacing:-.055em}.f span{font:46px/1 C;letter-spacing:0}
+.f{position:absolute;left:61px;right:61px;bottom:58px;display:flex;justify-content:space-between;align-items:baseline;font:90px/1 H;letter-spacing:-.055em}.f span{font:56px/1 C;letter-spacing:0}
 #mat-floor .l{padding:0 36px;gap:26px}#mat-floor .l b{transform:scaleY(2.1);width:112px}
 </style>
 <div class="p" id="mat-blue" style="background:#036CFF"></div><div class="p" id="mat-floor" style="background:#036CFF;height:2900px"></div>
@@ -18,5 +18,5 @@ p.innerHTML=h+'<div class="f">[solidcore]<span>STRONGER FOR IT</span></div>';
 p=document.getElementById('mat-floor');h='';
 [110,1010,1810,2500].forEach((y,i)=>h+=`<div class="l" style="top:${y-44}px"><b>[${4-i}]</b><i style="height:${26-i*3}px"></i><b>[${4-i}]</b></div>`);
 W.forEach((w,i)=>{const y=[110,1010,1810][i],H=[900,800,690][i];h+=`<div class="w" style="top:${y+H/2-196}px;transform:scaleY(${H*.74/283})">${w}</div>`});
-p.innerHTML=h+'<div class="f" style="bottom:90px;justify-content:center;font-size:190px">[solidcore]</div>';
+p.innerHTML=h+'<div class="f" style="bottom:120px;transform:scaleY(1.7);transform-origin:bottom">[solidcore]<span>STRONGER FOR IT</span></div>';
 </script>
