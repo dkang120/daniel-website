@@ -43,7 +43,7 @@
     });
   } else sb();
 
-  /* closing billboard: fit the photo, name the company from ?for=, switch the lamps on when it comes into view */
+  /* closing billboard: fit the photo, name the company from ?for= */
   var bb = $('.bb'); if (bb) {
     var bi = $('.bb__in'), bh = $('.bb__h span'), who = /[?&]for=([a-z0-9-]{2,24})(&|$)/i.exec(location.search);
     try { if (who) sessionStorage.setItem('for', who[1]); who = who ? who[1] : sessionStorage.getItem('for'); } catch (e) { who = who && who[1]; }
@@ -54,7 +54,6 @@
     };
     if (who) bh.textContent = 'hiring, ' + who.toLowerCase().replace(/-+/g, ' ').trim() + '?';
     fit(); addEventListener('resize', fit); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit);
-    if (!calm && window.IntersectionObserver) { bb.classList.add('off'); var bo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { bo.disconnect(); setTimeout(function () { bb.classList.replace('off', 'lit'); }, 350); } }, { threshold: .3 }); bo.observe(bb); }
   }
 
   /* campaign rows: one open at a time */
