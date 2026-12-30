@@ -18,7 +18,7 @@ for k in SRC:
     if k not in C: C[k]=C['p_shir']
 CR='#FFF1DC';LOGO='file:///tmp/w/logo.svg'
 css=f'''@font-face{{font-family:H;src:url({F}fraunces-black.woff2)}}@font-face{{font-family:L;src:url({F}lexend.woff2)}}
-*{{margin:0;box-sizing:border-box}}body{{background:#0000}}.b{{position:relative;overflow:hidden;color:{CR}}}.b>*{{position:absolute}}h1{{font:900 100px/.84 H;letter-spacing:-.022em;white-space:nowrap}}h1 span{{display:inline-block}}p{{font:900 10px/1 H;white-space:nowrap}}.s{{font-family:L;font-weight:500}}.lg{{-webkit-mask:url({LOGO}) center/contain no-repeat;background:{CR};aspect-ratio:792/288}}'''
+*{{margin:0;box-sizing:border-box}}body{{background:#0000}}.b{{position:relative;overflow:hidden;color:{CR}}}.b>*{{position:absolute}}h1{{font:900 100px/.84 H;letter-spacing:-.022em;white-space:nowrap}}h1 span{{display:inline-block}}p{{font:900 10px/1 H;white-space:nowrap}}.s{{font-family:L;font-weight:500}}.lg{{background:url(file:///tmp/w/logoc.svg) center/contain no-repeat;aspect-ratio:792/288}}'''
 FIT='<script>document.fonts.ready.then(()=>document.querySelectorAll("[data-w]").forEach(e=>{let m=0;const r=document.createRange();r.selectNodeContents(e);m=Math.max(...[...r.getClientRects()].map(q=>q.width));e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*e.dataset.w/m+"px"}))</script>'
 def hd(t,x,y,w,al='left',st=''): 
     c='transform:translateX(-50%);text-align:center;' if al=='center' else ''
