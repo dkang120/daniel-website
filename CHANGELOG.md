@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — [solidcore]: You go here
+- New campaign for the spec page, built on two things solidcore owns: the brackets and the numbered lines on its mat. An opening with brackets painted on a wall behind real arms, four posters, a billboard, a subway floor and a bus stop. No explanations. The old copy, "Stronger for ___" posts, email, stair wrap and "What I kept from them" are off the page. The old sc2 images stay in images/.
+- All photos are real, from Unsplash; credits and rebuild steps are in tools/spec/solidcore/README.md. The opening is CSS only and stays still with reduced motion.
+- To undo: `git revert` the commits in this pull request.
+
 ## 2026-12-30 — Bloom: new campaign, deck and page
 - work/bloom-spec and assets/Bloom-Spec-Daniel-Kang.pdf (8 slides) now show "Shirley You Jest", "Plus One" and "Three's Company": billboards, bus stop, Instagram posts, paid Stories and a one-screen plan. Built by tools/spec/bloom-olipop/ (3D product shots from Bloom's own can photos; street photos are CC BY 2.0, credited at the bottom of the page and the last slide).
 - Home still opens the PDF. The page has its own stylesheet, css/bloom.css. The Pour Decisions deck and tools/spec/deck.py are in git history.
