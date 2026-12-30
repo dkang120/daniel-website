@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — [solidcore]: Has class
+- New campaign for the spec page, started over from a study of the brand: a rooftop billboard ("Your core has class at 6:15."), three Instagram ads, a station screen with a blue wall panel, three subway posters and a closing picture. Real free-licence photos relit to look like solidcore's studio; credits in tools/spec/solidcore/README.md.
+- Home's [solidcore] picture is now a poster from it. The sc5 images stay in images/.
+- To undo: `git revert` this commit.
+
 ## 2026-12-30 — [solidcore]: You go here
 - New campaign for the spec page, built on two things solidcore owns: the brackets and the numbered lines on its mat. An opening with brackets painted on a wall behind real arms, four posters, a billboard, a subway floor and a bus stop. No explanations. The old copy, "Stronger for ___" posts, email, stair wrap and "What I kept from them" are off the page. The old sc2 images stay in images/.
 - All photos are real, from Unsplash; credits and rebuild steps are in tools/spec/solidcore/README.md. The opening is CSS only and stays still with reduced motion.
