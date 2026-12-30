@@ -27,7 +27,7 @@ hug2=lambda x,y,f:f'<h1 style="left:{x}px;top:{y}px;font-size:{f}px">Shirley<br>
 s=.86
 art('wide',3360,980,'hug',hug2(325,228,272).replace('font-size','line-height:.86;font-size')+img('hug',1250,-310,s)+lock(2890,330,400))
 A['wide-ext']=(3360,1500,f'<div id="a" style="position:relative;width:3360px;height:1500px;overflow:hidden">{img("hug",1250,520-310,s,"position:absolute;clip-path:inset(0 0 81.9% 0)")}</div>')
-art('three',3360,980,'three',lock(840,150,470,'')+f'<h1 style="left:840px;top:455px;transform:translateX(-50%);font-size:148px;letter-spacing:-.01em">Soda With Standards</h1><p style="left:840px;top:668px;transform:translateX(-50%);font-size:84px">3 to 4g sugar</p>'+img('three',1457,-145,1.02))
+art('lineup',3360,980,'three',lock(840,150,470,'')+f'<h1 style="left:840px;top:455px;transform:translateX(-50%);font-size:148px;letter-spacing:-.01em">Soda With Standards</h1><p style="left:840px;top:668px;transform:translateX(-50%);font-size:84px">3 to 4g sugar</p>'+img('three',1457,-145,1.02))
 art('port',1600,2000,'hug',hug2(215,120,300)+img('hug',-85,555,.98))
 art('land',1600,1200,'hug',hug2(70,190,208)+img('hug',560,-120,1.12)+lock(400,740,390))
 art('shel',1360,2000,'twin','<h1 style="left:680px;top:150px;transform:translateX(-50%);font-size:235px">Plus One</h1><p class="s" style="left:680px;top:385px;transform:translateX(-50%);font-size:50px">Raspberry Lemonade. 3g sugar.</p>'+img('twin',70,300,1.08)+f'<div class="lg x" style="left:60px;bottom:60px;width:230px"></div>')
