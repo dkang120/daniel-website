@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 — Home: billboard ending, campaign rows that open
+- The page ends on a rooftop billboard ("hiring? say hi.") in place of the plain text (and the mirror photo on phones). Its lamps switch on when it comes into view. With an application link (`?for=company`) the sign says "hiring, company?" for that visit.
+- [solidcore], Bloom and Fieldnote on Home open into a picture, each in its own way: brackets slide apart, pink water rises, a shadow lifts. One is always open, so the page height never changes. Hover or keyboard on desktop, scroll on phones. Reduced motion shows everything still.
+- Pictures are cut by tools/open/plates.py. The rooftop photo is by Sam (Unsplash), same as the [solidcore] billboard.
+- To undo: `git revert` this commit.
+
 ## 2026-12-30 — [solidcore]: Has class
 - New campaign for the spec page, started over from a study of the brand: a rooftop billboard ("Your core has class at 6:15."), three Instagram ads, a station screen with a blue wall panel, three subway posters and a closing picture. Real free-licence photos relit to look like solidcore's studio; credits in tools/spec/solidcore/README.md.
 - Home's [solidcore] picture is now a poster from it. The sc5 images stay in images/.

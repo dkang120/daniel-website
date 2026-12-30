@@ -1,4 +1,4 @@
-/* Opening, closing, gallery, swipe dots, phone menu, email copy, video play. No layout depends on this file: without it the opening sits still and open. */
+/* Opening, campaign rows, closing billboard, gallery, swipe dots, phone menu, email copy, video play. No layout depends on this file: without it the opening sits still and open. */
 (function () {
   var D = document, R = D.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, p) { return (p || D).querySelector(s); }, clamp = function (v) { return Math.max(0, Math.min(1, v)); };
@@ -43,16 +43,34 @@
     });
   } else sb();
 
-  /* closing, desktop: two lines meet as the photo between them shuts. Phone: still. */
-  var cl = $('.cl'), C = cl && { st: $('.cl__st'), a: $('.cl__a'), b: $('.cl__b'), s: $('.cl__s'), i: $('.cl__s img') };
-  function csize() { if (still) { [C.a, C.b, C.s, C.i].forEach(function (x) { x.style.cssText = ''; }); return; } C.H = C.st.offsetHeight; C.h = $('.hd').offsetHeight; C.la = C.a.offsetHeight; C.lb = C.b.offsetHeight; cdraw(); }
-  function cdraw() {
-    if (still) return;
-    var q = calm ? .45 : clamp((scrollY - cl.offsetTop) / (cl.offsetHeight - C.H) * 1.12), mid = C.h + (C.H - C.h - 88) / 2, open = Math.min(420, C.H - C.h - C.la - C.lb - 104), g = open * (1 - q), t = mid - (C.la + C.lb + g) / 2;
-    C.a.style.top = t + 'px'; C.b.style.top = t + C.la + g + 'px'; C.s.style.top = t + C.la + 'px'; C.s.style.height = Math.max(0, g) + 'px';
-    C.i.style.height = open + 'px'; C.i.style.top = '36%'; C.i.style.marginTop = -open * .36 + 'px';
+  /* closing billboard: fit the photo, name the company from ?for=, switch the lamps on when it comes into view */
+  var bb = $('.bb'); if (bb) {
+    var bi = $('.bb__in'), bh = $('.bb__h span'), who = /[?&]for=([a-z0-9-]{2,24})(&|$)/i.exec(location.search);
+    try { if (who) sessionStorage.setItem('for', who[1]); who = who ? who[1] : sessionStorage.getItem('for'); } catch (e) { who = who && who[1]; }
+    var fit = function () {
+      var w = bb.clientWidth, h = bb.clientHeight, small = innerWidth <= 600, k = small ? w / 1250 : Math.max(w / 2400, h / 1400);
+      bi.style.setProperty('--k', k); bi.style.setProperty('--y', small ? '0px' : (h - 1400 * k) * .4 + 'px');
+      bh.parentNode.style.fontSize = ''; if (bh.offsetWidth > 1430) bh.parentNode.style.fontSize = Math.floor(262 * 1430 / bh.offsetWidth) + 'px';
+    };
+    if (who) bh.textContent = 'hiring, ' + who.toLowerCase().replace(/-+/g, ' ').trim() + '?';
+    fit(); addEventListener('resize', fit); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit);
+    if (!calm && window.IntersectionObserver) { bb.classList.add('off'); var bo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { bo.disconnect(); setTimeout(function () { bb.classList.replace('off', 'lit'); }, 350); } }, { threshold: .55 }); bo.observe(bb); }
   }
-  if (C) { var cd = 0; addEventListener('scroll', function () { if (!cd) cd = requestAnimationFrame(function () { cd = 0; cdraw(); }); }, { passive: true }); addEventListener('resize', csize); csize(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(csize); addEventListener('load', csize); }
+
+  /* campaign rows: one open at a time */
+  var os = $('.opens'); if (os) {
+    var rows = [].slice.call(os.children), pool = $('.opn--bl'), run = 0;
+    var wave = function (l, p) { var a = [], n = 36, i; for (i = 0; i <= n; i++) a.push((i / n * 100).toFixed(1) + '% ' + (l + Math.sin(i / 3.4 + p) * 3 + Math.sin(i / 1.5 - p * 1.4) * 1.3).toFixed(2) + '%'); return 'polygon(' + a.join() + ',100% 101%,0 101%)'; };
+    var rise = function () { var id = ++run, t0 = 0; if (calm) return; requestAnimationFrame(function go(n) { if (id !== run) return; t0 = t0 || n; var t = (n - t0) / 1000, l = function (s, d) { return 108 - 120 * (1 - Math.pow(1 - clamp((t - s) / d), 3)); };
+      pool.style.setProperty('--w1', wave(l(.1, 1.5), t * 4)); pool.style.setProperty('--w2', wave(l(.5, 1.7), t * 3.4 + 1)); if (t < 2.3) requestAnimationFrame(go); else { pool.style.removeProperty('--w1'); pool.style.removeProperty('--w2'); } }); };
+    var show = function (li) { if (li.classList.contains('on')) return; rows.forEach(function (x) { x.classList.toggle('on', x === li); }); if (li.contains(pool)) rise(); };
+    rows.forEach(function (li) { li.addEventListener('mouseenter', function () { if (!phone.matches) show(li); }); li.addEventListener('focusin', function () { show(li); }); });
+    if (window.IntersectionObserver) {
+      var oe = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { oe.disconnect(); os.querySelectorAll('img').forEach(function (x) { x.loading = 'eager'; }); } }, { rootMargin: '900px' }); oe.observe(os);
+      if (!calm) { os.classList.add('pre'); var op1 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { op1.disconnect(); os.classList.remove('pre'); } }, { rootMargin: '0px 0px -38% 0px' }); op1.observe(os); }
+    }
+    var od = 0; addEventListener('scroll', function () { if (od || !phone.matches || os.contains(D.activeElement)) return; od = requestAnimationFrame(function () { od = 0; var y = os.getBoundingClientRect().top / innerHeight; if (y < 1 && y > -.6) show(rows[y > .4 ? 0 : y > .2 ? 1 : 2]); }); }, { passive: true });
+  }
 
   /* photos of daniel: click through */
   var gal = $('.gal');
