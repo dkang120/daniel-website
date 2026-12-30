@@ -14,13 +14,26 @@ def put(sc,art,q,gain=1,lift=0,blur=0,noise=.012,mask=None,ss=1):
     a=a*gain+lift; a+=cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),.7)[...,None]*noise
     return sc*(1-m[...,None])+a*m[...,None],m
 def out(n,s): cv2.imwrite(A+n+'.png',(s.clip(0,1)*255).astype(np.uint8))
-# roof
-s=rd('/tmp/w/roof.jpg'); g=s.copy(); s=np.clip(s,0,1)**1.35*.92
-b=rd(A+'o_board.png'); h,w=b.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); sh=1.04-.16*yy/h-.06*xx/w
-for k in range(1,14): sh-=.035*np.exp(-((xx-w*k/14)/2.2)**2)
-sh+=cv2.resize(rng.normal(0,.05,(5,42)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)
-b=b*sh[...,None]+.012*(1-yy/h)[...,None]
-s,m=put(s,b,[(939,838),(2547,346),(2568,1337),(927,1760)],gain=np.array([.93,.91,.90],np.float32),lift=np.array([.030,.024,.018],np.float32),blur=.9)
+# roof: dawn, the sign's own lamps on. Light falls in pools from each lamp and dies towards the top.
+s=rd('/tmp/w/roof.jpg'); s=np.clip(s,0,1)**1.5*np.array([.80,.72,.66],np.float32)
+b=rd(A+'o_board.png'); h,w=b.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); u=xx/w; v=yy/h
+q=[(939,838),(2547,346),(2568,1337),(927,1760)]; lamps=[(945,1838),(1178,1778),(1425,1712),(1702,1640),(1958,1572),(2226,1500)]
+pool=np.zeros_like(u)
+for lx,ly in lamps:
+    c=(lx+12-927)/(2568-927); pool+=np.exp(-((u-c)/(.075+.13*(1-v)))**2)*np.exp(-((1.02-v)/.62)**2)*(.42+.58*v)
+pool=np.clip(pool,0,1.6)
+panel=np.ones_like(u)
+for k in range(1,14): panel-=.05*np.exp(-((xx-w*k/14)/2.4)**2)
+panel+=cv2.resize(rng.normal(0,.035,(4,30)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)
+lit=(np.array([.72,.67,.64],np.float32)+pool[...,None]*np.array([.26,.31,.35],np.float32))*panel[...,None]
+b=b*lit+np.array([.075,.060,.036],np.float32)*(1-.35*v)[...,None]+pool[...,None]*np.array([.020,.028,.036],np.float32)
+s,m=put(s,b,q,blur=1.25,noise=.011)
+# lamp heads and a little spill on the ledge
+for lx,ly in lamps:
+    Y,X=np.mgrid[ly-160:ly+120,lx-200:lx+200].astype(np.float32); r=np.hypot((X-lx-10)/1.5,Y-ly+8)
+    g=np.exp(-(r/9)**2)*.95+np.exp(-(r/42)**2)*.20
+    s[ly-160:ly+120,lx-200:lx+200]+=g[...,None]*np.array([.66,.86,1.],np.float32)
+s=cv2.GaussianBlur(s,(0,0),.5)+rng.normal(0,.006,s.shape[:2]).astype(np.float32)[...,None]
 out('s_roof',s)
 # station
 s=rd('/tmp/w/p36828302.jpg'); H,W=s.shape[:2]
@@ -33,9 +46,15 @@ em=s2*(m1+m2)[...,None]
 gl=cv2.GaussianBlur(em,(0,0),40)*.30+cv2.GaussianBlur(em,(0,0),130)*.30
 s2+=gl*(1-(m1+m2)[...,None]*.85)
 out('s_station',s2)
-# dundas
-s=rd('/tmp/w/p10573965.jpg'); em=np.zeros_like(s); mt=0
+# dundas: paper behind scratched plastic, lit by the platform tubes from above
+s=rd('/tmp/w/p10573965.jpg')
 for i,q in enumerate([[(518,618),(884,618),(884,1156),(518,1156)],[(920,612),(1301,612),(1301,1166),(920,1166)],[(1326,612),(1706,612),(1706,1166),(1326,1166)]]):
-    s,m=put(s,rd(A+f'o_t{i+1}.png'),q,gain=.86,lift=.01,blur=.7,noise=.014); em+=s*m[...,None]; mt=mt+m
-s+=(cv2.GaussianBlur(em,(0,0),60)*.25)*(1-mt[...,None]*.9)
+    b=rd(A+f'o_t{i+1}.png'); h,w=b.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); v=yy/h; u=xx/w
+    lit=(.76-.20*v+.03*np.sin(u*5+i))[...,None]*np.array([.93,.99,.97],np.float32)
+    wav=cv2.resize(rng.normal(0,.045,(9,5)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)
+    b=b*lit*(1+wav)[...,None]
+    sheen=np.exp(-((v-.045-.02*u)/.022)**2)*.13+np.exp(-((u*.55+v-[.62,.95,.8][i])/.13)**2)*.045
+    b+=np.array([.066,.047,.042],np.float32)+sheen[...,None]*np.array([.9,1,.95],np.float32)
+    ed=np.minimum(np.minimum(u,1-u)*w,np.minimum(v,1-v)*h); b*=(1-.55*np.exp(-ed/16))[...,None]
+    s,m=put(s,b,q,blur=1.35,noise=.024)
 out('s_dundas',s)

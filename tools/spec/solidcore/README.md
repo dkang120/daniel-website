@@ -21,7 +21,7 @@ The studio was cream and daylit. `relight.py` takes it down to near-black with b
 ## The system
 - Near-black, one light, #036CFF only in the time, the top and the strip lights. One solid blue surface per scene at most.
 - Headline: Bebas Neue caps, tight. solidcore's own font is a licensed condensed Nimbus Sans; Bebas is the closest free match. Time in blue on its own line.
-- Brackets keep the logo's proportions: 7 high, stroke 1, arm 2.
+- Brackets keep the logo's proportions: 7 high, stroke 1, arm 2.  They hold only the named muscle; everything outside them is dimmed.
 - Logo is solidcore's own file (`logo.svg`). Every ad carries it with "50 minutes. Full body strength training.", their wording, so nobody needs to know the brand.
 - Class times are examples inside their published 5:15 AM to 9:30 PM.
 

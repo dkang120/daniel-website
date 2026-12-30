@@ -10,7 +10,7 @@
 .sh{position:absolute;inset:0;z-index:1}
 </style>
 <script>
-const K=(x,y,w,h,c='#fff')=>`<div class=k style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><svg viewBox="0 0 73 256"><path fill="${c}" d="M73 0H0V256H73V219H37V37H73Z"/></svg><svg viewBox="0 0 73 256"><path fill="${c}" d="M0 0H73V256H0V219H36V37H0Z"/></svg></div>`;
+const K=(x,y,w,h,c='#fff',d=.38)=>(d?`<div style="position:absolute;z-index:1;left:${x+w*.07}px;top:${y+h*.05}px;width:${w*.86}px;height:${h*.9}px;box-shadow:0 0 ${w*.12}px 5000px rgba(1,2,6,${d})"></div>`:'')+`<div class=k style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><svg viewBox="0 0 73 256"><path fill="${c}" d="M73 0H0V256H73V219H37V37H73Z"/></svg><svg viewBox="0 0 73 256"><path fill="${c}" d="M0 0H73V256H0V219H36V37H0Z"/></svg></div>`;
 const H=(x,y,s,t)=>`<div class=h style="left:${x}px;top:${y}px;font-size:${s}px">${t}</div>`;
 const L=(x,y,w)=>`<img class=lo src=logo.svg style="left:${x}px;top:${y}px;width:${w}px">`;
 const D=(x,y,s,t,r)=>`<div class=d style="${r?'right':'left'}:${x}px;top:${y}px;font-size:${s}px">${t}</div>`;
@@ -19,16 +19,16 @@ const I=(n,w,x,y,f='')=>`<img class=ph src=${n}.jpg style="width:${w}px;left:${x
 
 const T=(x,y,s,r)=>D(x,y,s,'50 minutes. Full body strength training.',r);
 // billboard 2:1
-P('board',3200,1600,I('plank',2350,905,-60),H(120,120,352,'Your core<br>has class<br><i>at 6:15.</i>')+K(1985,385,590,500)+L(120,1270,840)+D(1090,1300,66,'50 minutes. Full body strength training.<br>solidcore.co'),'linear-gradient(90deg,#010206 27%,rgba(1,2,6,0) 40%),linear-gradient(0deg,rgba(1,2,6,.9) 2%,rgba(1,2,6,0) 26%)');
+P('board',3200,1600,I('plank',2350,905,-60),H(120,120,352,'Your core<br>has class<br><i>at 6:15.</i>')+K(2125,425,430,420,'#fff',.3)+L(120,1270,840)+D(1090,1300,66,'50 minutes. Full body strength training.<br>solidcore.co'),'linear-gradient(90deg,#010206 27%,rgba(1,2,6,0) 40%),linear-gradient(0deg,rgba(1,2,6,.9) 2%,rgba(1,2,6,0) 26%)');
 P('legs',1200,2130,I('lunge',2300,-760,770),H(64,74,264,'Your legs<br>have class<br><i>at 7:30.</i>')+K(310,1090,560,560)+L(64,1840,620)+T(64,1994,56),'linear-gradient(180deg,#010206 35.6%,rgba(1,2,6,0) 45%),linear-gradient(0deg,#010206 11%,rgba(1,2,6,0) 26%)');
 const F=(id,ph,h,k,g)=>P(id,1080,1350,ph,h+k+L(56,1150,470)+T(56,1262,40),g||'linear-gradient(0deg,#010206 10%,rgba(1,2,6,0) 32%)');
 P('f1',1080,1350,I('strap',1080,0,-178),H(572,236,131,'Your<br>hamstrings<br>have class<br><i>at noon.</i>')+K(188,665,340,335)+L(572,712,410)+D(574,812,35,'50 minutes.<br>Full body strength training.'),'linear-gradient(0deg,rgba(1,2,6,.8) 0%,rgba(1,2,6,0) 8%)');
 F('f2',I('back',1500,-457,-40),H(56,700,170,'Your back<br>has class<br><i>at 8:45.</i>'),K(215,215,640,440),'linear-gradient(0deg,#010206 25%,rgba(1,2,6,0) 60%)');
-F('f3',I('plank',2300,-1130,-240),H(56,700,170,'Your shoulders<br>have class<br><i>at 5:15.</i>'),K(255,200,460,440),'linear-gradient(0deg,#010206 25%,rgba(1,2,6,0) 58%)');
+F('f3',I('plank',2300,-1130,-240),H(56,700,170,'Your shoulders<br>have class<br><i>at 5:15.</i>'),K(300,205,430,430),'linear-gradient(0deg,#010206 25%,rgba(1,2,6,0) 58%)');
 P('t1',1100,1600,'',H(70,110,440,'Your<br>arms')+L(70,1330,900));
 P('t2',1100,1600,I('kneel',2200,-560,-330),K(150,330,800,820));
 P('t3',1100,1600,'',H(70,110,440,'Have<br>class<br><i>at 9:30.</i>')+D(70,1420,56,'50 minutes.<br>Full body strength training.'));
-document.write(`<div class=p id=lb style="width:1905px;height:762px;background:#036CFF"><div>${K(470,85,830,592)}${L(1385,330,440)}</div></div>`);
+document.write(`<div class=p id=lb style="width:1905px;height:762px;background:#036CFF"><div>${K(470,85,830,592,'#fff',0)}${L(1385,330,440)}</div></div>`);
 P('end',3200,1700,I('lunge',3000,330,20),K(1490,560,760,760)+L(120,1270,980)+D(128,1500,66,'50 minutes. Full body strength training.'),'linear-gradient(90deg,#010206 9%,rgba(1,2,6,0) 34%),linear-gradient(0deg,#010206 2%,rgba(1,2,6,0) 30%)');
 P('endt',1290,1900,I('lunge',2500,-790,180),K(330,640,640,640)+L(70,1600,760)+D(74,1782,56,'50 minutes. Full body strength training.'),'linear-gradient(0deg,#010206 14%,rgba(1,2,6,0) 40%),linear-gradient(180deg,#010206 9.6%,rgba(1,2,6,0) 24%)');
 P('home',1200,1800,I('lunge',2300,-760,700),H(64,74,250,'Your legs<br>have class<br><i>at 7:30.</i>')+K(310,1010,560,560)+L(64,1600,620),'linear-gradient(180deg,#010206 39%,rgba(1,2,6,0) 50%),linear-gradient(0deg,#010206 9%,rgba(1,2,6,0) 28%)');
