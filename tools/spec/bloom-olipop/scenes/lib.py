@@ -134,7 +134,7 @@ def glass(loc,liquid=(1.0,.12,.16),dens=2.6,seed=3,H=1.62,rt=.43,rb=.33,rot=(0,0
     if cherry:
         cm,cb=mat('cherry',**{'Base Color':(.42,.004,.012,1),'Roughness':.12,'Coat Weight':1,'Coat Roughness':.03,'Subsurface Weight':.25,'Subsurface Radius':(.1,.01,.01),'Subsurface Scale':.5})
         sm,_=mat('stem',**{'Base Color':(.16,.07,.02,1),'Roughness':.5})
-        for (x,y,z,bend) in((-.13,-.10,H+.055,.10),(.12,-.02,H+.075,.16)):
+        for (x,y,z,bend) in(((-.17,-.12,H+.05,-.10),) if cherry=='one' else ((-.13,-.10,H+.055,.10),(.12,-.02,H+.075,.16))):
             c=lathe('ch',[(.118*math.sin(t)*(1+.05*math.sin(t)),-.112*math.cos(t)-(.035*max(0,math.cos(math.pi-t))**6 if t>2 else 0)) for t in np.linspace(0,math.pi,40)],mats=[cm]);c.location=(x,y,z);c.rotation_euler=(.25,bend*2,0);c.scale=(1.12,)*3;objs.append(c)
             cu=bpy.data.curves.new('st','CURVE');cu.dimensions='3D';cu.bevel_depth=.0075;cu.bevel_resolution=4;sp=cu.splines.new('BEZIER');sp.bezier_points.add(1);p0,p1=sp.bezier_points;p0.co=(x+bend*.15,y,z+.08);p1.co=(x+bend*1.7,y+.03,z+.50);p0.handle_right=(x+bend*.1,y,z+.25);p1.handle_left=(x+bend*.9,y,z+.42);p0.handle_left=p0.co;p1.handle_right=p1.co
             so=bpy.data.objects.new('st',cu);cu.materials.append(sm);bpy.context.collection.objects.link(so);objs.append(so)
@@ -142,3 +142,31 @@ def glass(loc,liquid=(1.0,.12,.16),dens=2.6,seed=3,H=1.62,rt=.43,rb=.33,rot=(0,0
     e=bpy.data.objects.new('E',None);bpy.context.collection.objects.link(e)
     for o in objs: o.parent=e
     e.location=loc;e.rotation_euler=[math.radians(a) for a in rot];return e
+
+def tube(pts,r,m,parent=None,res=10):
+    cu=bpy.data.curves.new('t','CURVE');cu.dimensions='3D';cu.bevel_depth=r;cu.bevel_resolution=8;cu.resolution_u=res;cu.use_fill_caps=True;sp=cu.splines.new('NURBS');sp.points.add(len(pts)-1)
+    for p,c in zip(sp.points,pts): p.co=(*c,1)
+    sp.use_endpoint_u=True;sp.order_u=4;o=bpy.data.objects.new('t',cu);cu.materials.append(m);bpy.context.collection.objects.link(o)
+    if parent: o.parent=parent
+    return o
+def crazy(e,x=.12,y=-.02,z0=.5,z1=1.62,col=(.95,.02,.12,1),r=.024):
+    """swirly kids' straw standing in the glass: two loops, then a bend to the mouth"""
+    m,b=mat('straw',**{'Base Color':col,'Roughness':.08,'Transmission Weight':.45,'IOR':1.3,'Coat Weight':1})
+    P=[(x-.10,y,z0),(x-.07,y,(z0+z1)/2),(x-.03,y,z1)]
+    zc=z1+.30;R=.15
+    for i in range(49): 
+        a=-math.pi/2+i/48*4*math.pi;P.append((x+.0+R*math.cos(a),y-.0-.10*(i/48),zc+R*math.sin(a)+.0062*i))
+    P+= [(x+.12,y-.10,zc+.19),(x+.22,y-.1,zc+.34),(x+.24,y-.1,zc+.50),(x+.28,y-.1,zc+.62),(x+.36,y-.1,zc+.67),(x+.44,y-.1,zc+.68)]
+    return tube(P,r,m,e)
+def wheel(e,png,x,z,y=-.05,R=.24,rot=(8,18,10)):
+    """citrus wheel on the rim"""
+    m,b=mat('wh',**{'Roughness':.18,'Coat Weight':.8,'Subsurface Weight':.2,'Subsurface Scale':.05});t=m.node_tree.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(png);m.node_tree.links.new(t.outputs[0],b.inputs['Base Color'])
+    k,_=mat('rind',**{'Roughness':.35,'Base Color':(.9,.28,.01,1) if 'or' in png else (.12,.42,.03,1)})
+    n=96;vs=[];fs=[];uv=[]
+    for yy in(-.028,.028): vs+=[(R*math.cos(2*math.pi*i/n),yy,R*math.sin(2*math.pi*i/n)) for i in range(n)]
+    fs=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i)[::-1] for i in range(n)]
+    me=bpy.data.meshes.new('w');me.from_pydata(vs,[],fs);me.materials.append(m);me.materials.append(k);u=me.uv_layers.new()
+    for f in me.polygons:
+        f.material_index=0 if f.index<2 else 1
+        for l in f.loop_indices: v=me.vertices[me.loops[l].vertex_index].co;u.data[l].uv=(.5+v.x/R*.5,.5+v.z/R*.5)
+    o=bpy.data.objects.new('w',me);bpy.context.collection.objects.link(o);o.parent=e;o.location=(x,y,z);o.rotation_euler=[math.radians(a) for a in rot];return o

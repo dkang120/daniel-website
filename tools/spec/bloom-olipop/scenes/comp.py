@@ -30,6 +30,8 @@ put(P,'wide',q,tone=(.95,.93,.97),lift=4);put(P,'wide-ext',q,box=(0,520,3360,980
 grain(P,3).crop((0,0,2560,1500)).save(O+'M1.jpg',quality=92)
 # 2 billboard, blue sky
 im=plate('3dd25591083c56cd');d=ImageDraw.Draw(im);d.rectangle((197,427,600,441),fill=(66,52,50));d.rectangle((155,440,252,449),fill=(58,48,48));d.rectangle((306,437,366,450),fill=(58,48,48))
-q=[(179.8,257.2),(767,264.2),(773.4,426),(174.4,423.4)];P=put(up(im),'lineup',q,tone=(.98,.98,1),lift=5);grain(P,3).crop((150,250,2310,1700)).save(O+'M2.jpg',quality=92)
+q=[(179.6,255.9),(767.4,262.3),(773.4,426),(174.4,423.4)];P=put(up(im),'lineup',q,tone=(.98,.98,1),lift=5);grain(P,3).crop((150,250,2310,1700)).save(O+'M2.jpg',quality=92)
 # 3 bus shelter
 im=plate('002b54a615993dca');q=[(268.6,175.6),(555.8,175.8),(568.6,572),(294.4,602.4)];P=put(up(im),'shel',q,tone=(.93,.93,.94),lift=6,blur=.7);grain(P,2.2).crop((60,60,1960,1920)).save(O+'M3.jpg',quality=92)
+# 4 second bus shelter
+im=plate('11859628261c6264');q=[(344.5,64.5),(657,81),(650,597),(337.5,613.5)];P=put(up(im),'shel2',q,tone=(.88,.88,.9),lift=6,blur=.7);grain(P,2.2).save(O+'M4.jpg',quality=92)
