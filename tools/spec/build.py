@@ -1,4 +1,4 @@
-"""Builds the three spec-work landing pages (work/bloom-spec, work/solidcore, work/fieldnote).
+"""Builds two spec-work landing pages (work/solidcore, work/fieldnote; Bloom is in bloom-olipop/).
 Run: python3 tools/spec/build.py && python3 tools/bust.py     Text lives here; the drawings live in art.py; styles in css/spec.css."""
 import re, json, random, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -89,7 +89,8 @@ b.addEventListener('click',function(){go(i+1);run()});
 new IntersectionObserver(function(e){on=e[0].isIntersecting;setTimeout(run,n*900)},{threshold:.4}).observe(b)})})();
 </script>
 '''
-page('bloom-spec','ld-bl','Pour Decisions: a Bloom Pop concept','Pour Decisions: an independent, uncommissioned Dry January campaign concept for Bloom Pop, built for small creators and TikTok slideshows.','og-spec.jpg?v=1',bloom,['fraunces-black','lexend'],js)
+# replaced Dec 30 by tools/spec/bloom-olipop/build.py; this old version must not overwrite it
+if 0: page('bloom-spec','ld-bl','Pour Decisions: a Bloom Pop concept','Pour Decisions: an independent, uncommissioned Dry January campaign concept for Bloom Pop, built for small creators and TikTok slideshows.','og-spec.jpg?v=1',bloom,['fraunces-black','lexend'],js)
 
 # ---------------- [solidcore] ----------------
 f = json.load(open(R/'tools/spec/plank.json'))

@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const J=require('/tmp/w/o/j.json');const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage();
+for(const [n,w,h] of J){await p.setViewportSize({width:w,height:h});await p.goto('file:///tmp/w/o/'+n+'.html');await p.evaluate(()=>document.fonts.ready.then(()=>1));await p.waitForTimeout(200);await p.locator('#a').screenshot({path:'/tmp/w/o/'+n+'.png',omitBackground:true})}await b.close()})()
