@@ -78,13 +78,12 @@ html.film-out .fm{opacity:0;pointer-events:none;transition:opacity .7s ease}
 .ls .h{grid-column:1/9;transition:transform .5s var(--e)}.ls a:hover .h{transform:translateX(.28em)}.ls .s{grid-column:9/13;text-align:right;font-size:15px}.ls .off .h{color:#8c8c90}
 
 
-/* closing: a rooftop billboard. The photo has a blank sign (tools/open/plates.py); the words are text pinned to its four corners. Everything inside .bb__in is in the photo's 2400 x 1400 pixels, scaled by --k (js/open.js). */
-.bb{position:relative;overflow:hidden;margin-top:var(--gap);background:#0a1630;aspect-ratio:12/7;width:100%;max-height:calc(100vh - var(--hd));max-height:calc(100svh - var(--hd))}
+/* closing: a billboard in daylight. The photo has a blank sign (tools/open/plates.py); the words are text pinned to its four corners. Everything inside .bb__in is in the photo's 2400 x 1400 pixels, scaled by --k (js/open.js). The phone picture covers x 617 to 2355 and y -600 to 1400 of the same space. */
+.bb{position:relative;overflow:hidden;margin-top:var(--gap);background:#8fb8dd;aspect-ratio:12/7;width:100%;max-height:calc(100vh - var(--hd));max-height:calc(100svh - var(--hd))}
 .bb__in{--k:.6;position:absolute;left:50%;top:0;width:2400px;height:1400px;transform-origin:0 0;transform:translate(calc(-1200px*var(--k)),var(--y,0px)) scale(var(--k))}.bb__in img{width:2400px;height:1400px;max-width:none}
-.bb__f{position:absolute;left:0;top:0;width:1600px;height:850px;transform-origin:0 0;transform:matrix3d(0.5997472,-0.21327744,0,-4.1020266e-05,-0.02621857,0.7065776,0,-2.5316382e-05,0,0,1,0,626.4,518.4,0,1);color:var(--ink);background:radial-gradient(1100px 900px at 45% 100%,#fff6e2,#f0ebe0 60%,#d9d8d6)}
-.bb__h{position:absolute;left:86px;top:92px;font-size:262px;line-height:.98;letter-spacing:-.055em;white-space:nowrap}.bb__h span{display:inline-block}.bb__s{position:absolute;left:86px;bottom:64px;font-size:62px;line-height:1;letter-spacing:-.035em;white-space:nowrap}.bb__s+.bb__s{left:auto;right:86px}
-.bb__m{position:absolute;left:var(--m);bottom:26px;display:flex;gap:26px;color:#fff}.bb__m .u{padding:8px 0;text-decoration-color:#ffffff99}.bb__m .u:hover{text-decoration-color:#fff}.bb__m :focus-visible{outline-color:#fff}
-@media(max-width:600px){.bb{aspect-ratio:1250/1795;max-height:none}.bb__in{left:0;transform:translate(calc(-585px*var(--k)),calc(395px*var(--k))) scale(var(--k))}.bb__in img{position:absolute;left:585px;top:-395px;width:1250px;height:1795px}.bb__m{bottom:14px}}
+.bb__f{position:absolute;left:0;top:0;width:1700px;height:850px;transform-origin:0 0;transform:matrix3d(0.53805362,-0.26350776,0,-9.1044523e-05,-0.17667499,0.55261763,0,-0.00012765161,0,0,1,0,806.06897,607.44828,0,1);color:#161616}
+.bb__h{position:absolute;left:92px;top:88px;font-size:270px;line-height:.98;letter-spacing:-.055em;white-space:nowrap}.bb__h span{display:inline-block}.bb__s{position:absolute;left:92px;bottom:66px;font-size:62px;line-height:1;letter-spacing:-.035em;white-space:nowrap}.bb__s+.bb__s{left:auto;right:92px}
+@media(max-width:600px){.bb{aspect-ratio:1738/2000;max-height:none}.bb__in{left:0;transform:translate(calc(-617px*var(--k)),calc(600px*var(--k))) scale(var(--k))}.bb__in img{position:absolute;left:617px;top:-600px;width:1738px;height:2000px}}
 .bb+*{margin-top:0}
 /* campaign rows: one is always open, so the page never changes height. Hover or focus on desktop, scroll on phone. */
 .opens{--ph:430px;overflow-anchor:none}.opens li>a{row-gap:0}.opn{grid-column:1/13;position:relative;overflow:hidden;height:0;transition:height .7s var(--e),margin .7s var(--e)}.opens .on .opn{height:var(--ph);margin-top:16px}

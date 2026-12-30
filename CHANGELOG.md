@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Home: daytime billboard
+- The "hiring? say hi." billboard at the end of Home is now in daylight, on a clear blue sky, and still. Photo by Pawel Czerwinski (Unsplash). Its own copy email and linkedin links are gone: the footer right under it starts with them.
+- To undo: `git revert` this commit.
+
 ## 2026-12-30 — Footer order
 - Footer links run contact first (copy email, résumé, linkedin, github), then pages (about, essays, beyond). Two rows on phones.
 - To undo: `git revert` this commit.
