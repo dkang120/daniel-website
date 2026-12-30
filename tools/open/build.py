@@ -77,7 +77,7 @@ strip = "".join([
     film("images/case-tmu-1.webp", "Students and professionals talking at a TMU Business Network mixer", "TMU Business Network", "0 to 1,000+ members", "{}work/tmu-business-network/"),
     film("images/tile-f19-desk.webp", "Front desk and gym floor at Fitness 19", "Fitness 19", "#1 in club membership sales", "{}work/fitness-19/"),
     film("images/tile-ml-buddy-still.webp", "A text conversation with the ModelLab investing buddy about a market drop", "ModelLab", "five Meta ads, $23 test", "{}work/paid-social/"),
-    film("images/sc2-fifty.webp", "Concept poster for [solidcore]", "[solidcore]", "campaign concept", "{}work/solidcore/"),
+    film("images/sc8-tile.webp", "[solidcore] poster: Your legs have class at 7:30", "[solidcore]", "campaign concept", "{}work/solidcore/"),
 ])
 photos = [("images/hero-2-2000.webp", "Daniel and a friend at Byodo-in temple in Uji, Japan", "Uji, Japan", "58% 50%"),
           ("images/hero-1-2000.webp", "Daniel and a friend with the deer in Nara, Japan", "Nara, Japan", "30% 50%"),

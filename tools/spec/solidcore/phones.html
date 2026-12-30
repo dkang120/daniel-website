@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:U;src:url(/x)}*{box-sizing:border-box;margin:0}
+body{background:#036CFF}.s{width:2880px;height:1700px;display:flex;justify-content:center;gap:130px;align-items:center;background:#036CFF}
+#tall{width:1290px;height:2560px;flex-direction:column}
+.ph{width:700px;height:1440px;border-radius:104px;background:#0b0b0c;padding:18px;box-shadow:0 0 0 3px #2b2b2e,0 14px 26px rgba(0,20,70,.42);position:relative}
+.sc{width:100%;height:100%;border-radius:88px;background:#000;overflow:hidden;color:#fff;font-family:Inter,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;position:relative}
+.is{position:absolute;left:50%;top:22px;width:190px;height:54px;border-radius:30px;background:#000;transform:translateX(-50%);z-index:3}
+.st{height:92px;display:flex;justify-content:space-between;padding:32px 58px 0;font-weight:600;font-size:29px}
+.hd{display:flex;align-items:center;gap:18px;height:98px;padding:0 24px;font-size:25px;font-weight:600;line-height:1.2}.hd small{display:block;font-weight:400;font-size:21px;color:#d4d4d6}
+.av{width:62px;height:62px;border-radius:50%;background:#036CFF;display:grid;place-items:center}.av svg{width:34px}
+.hd b{margin-left:auto;letter-spacing:2px}
+.po{display:block;width:100%}
+.ct{display:flex;justify-content:space-between;align-items:center;padding:0 24px;height:78px;font-weight:600;font-size:25px;background:#036CFF}
+.ic{display:flex;gap:30px;padding:24px 24px 16px;align-items:center}.ic svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ic svg:last-child{margin-left:auto}
+.cp{padding:0 24px;font-size:25px;line-height:1.36}.hm{position:absolute;bottom:14px;left:50%;width:230px;height:9px;border-radius:9px;background:#fff;transform:translateX(-50%)}
+</style><script>
+const ph=(f,c,t)=>`<div class=ph><div class=sc><div class=is></div><div class=st><span>${t}</span><span><svg width=54 height=26 viewBox="0 0 54 26"><rect x=1 y=1 width=46 height=24 rx=7 fill=none stroke=#fff stroke-opacity=.5 stroke-width=2 /><rect x=4.5 y=4.5 width=34 height=17 rx=4 fill=#fff /><rect x=49.5 y=9 width=3 height=8 rx=1.5 fill=#fff fill-opacity=.5 /></svg></span></div><div class=hd><div class=av><svg viewBox="0 0 256 256"><path fill="#fff" d="M73 0H0V256H73V219H37V37H73ZM183 0H256V256H183V219H219V37H183Z"/></svg></div><div>solidcore<small>Sponsored</small></div><b>···</b></div><img class=po src=o_${f}.png><div class=ct><span>Book now</span><span>›</span></div><div class=ic><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15.5 3 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9 2.2c0 6.3-9 11.3-9 11.3Z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 17.2A9.5 9.5 0 1 0 17 20.4l4 .9Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 13.5M21 3l-7 18-4-7.5L3 10Z"/></svg><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-6-7 6Z"/></svg></div><div class=cp><b>solidcore</b> ${c}</div><div class=hm></div></div></div>`;
+const c='50 minutes on our machine. Slow, controlled, lights down.';
+document.write(`<div class=s id=wide>${ph('f1',c,'11:42')}${ph('f2','Classes from 5:15 AM to 9:30 PM.','7:58')}${ph('f3','First class? Come 10 minutes early.','4:51')}</div>`);
+document.write(`<div style="height:40px"></div>`+[['f1',c,'11:42'],['f2','Classes from 5:15 AM to 9:30 PM.','7:58'],['f3','First class? Come 10 minutes early.','4:51']].map((a,i)=>`<div id=ph${i+1} style="width:900px;height:1640px;display:grid;place-items:center;background:#036CFF">${ph(...a)}</div>`).join(''));
+</script>
