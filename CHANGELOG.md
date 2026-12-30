@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — Opening line animation back on desktop
-- "social media marketer who can close." opens Home on desktop again: closed in the middle, parts around the work photos, then closes into the headline. About 3.5 seconds. Any scroll, click or key skips it. Fresh landings only; off for reduced motion.
+- "social media marketer who can close." opens Home on desktop again, built from the page itself: the headline is already in place, its second line drops to let a TMU Business Network photo in, then closes back up and uncovers the page. Under 3 seconds. Any scroll, click or key skips it. Fresh landings only; off for reduced motion.
 - It had stopped on desktop with the Dec 29 one-column Home. That layout is unchanged, and so is the phone opening. No film.
 - To undo: `git revert` this commit.
 

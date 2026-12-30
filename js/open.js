@@ -45,30 +45,26 @@
     });
   } else sb();
 
-  /* desktop opening, over the page: the line starts closed, parts around the work, then closes into the headline. Any scroll, click or key skips it. */
+  /* desktop opening, made of the page itself: the headline sits where it always sits, its second line drops to let a work picture in,
+     then closes back up and uncovers the page behind it. Any scroll, click or key skips it. */
   function opening() {
-    var ov = D.createElement('div'), st = O.st.cloneNode(true), q = function (s) { return $(s, st); }, over = 0, evs = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
-    ov.className = 'ov'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div class="ov__bg"></div>'; ov.appendChild(st);
-    $('h1', st).remove(); q('.op__r').classList.remove('sw'); st.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
-    D.body.appendChild(ov); R.classList.add('opn'); R.classList.remove('wait');
-    var a = q('.op__a'), b = q('.op__b .d'), n = q('.op__n'), s = q('.op__s'), bg = $('.ov__bg', ov), k = Math.ceil(s.offsetHeight / 2) + 1;
-    var mv = function (x, y) { return 'translate3d(' + x + 'px,' + y + 'px,0)'; }, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    var go = function (el, f, ms, o) { return el.animate(f, Object.assign({ duration: ms, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' }, o)).finished; };
-    var end = function () { if (over) return; over = 1; evs.forEach(function (e) { removeEventListener(e, skip); }); R.classList.remove('opn'); ov.remove(); };
-    var skip = function () { if (over) return; over = 1; evs.forEach(function (e) { removeEventListener(e, skip); }); R.classList.remove('opn'); ov.style.pointerEvents = 'none'; go(ov, [{ opacity: 1 }, { opacity: 0 }], 200).then(function () { ov.remove(); }); };
+    var b0 = $('.d', O.b), f = $('.wk .dt img').getBoundingClientRect(), t = b0.getBoundingClientRect(), H = innerHeight, g = Math.min(H - t.bottom - 28, f.height + 36), h = g - 36;
+    if (h < 160) return R.classList.remove('wait');
+    var ov = D.createElement('div'), bg = D.createElement('div'), pic = $('[href*="tmu-business"] img', O.r).cloneNode(), b = b0.cloneNode(true), over = 0, evs = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
+    ov.className = 'ov'; ov.setAttribute('aria-hidden', 'true'); bg.className = 'ov__bg'; pic.alt = '';
+    bg.style.top = t.top + 'px'; pic.style.cssText = 'left:' + f.left + 'px;top:' + (t.top + 18) + 'px;width:' + f.width + 'px;height:' + h + 'px'; b.style.cssText = 'left:' + t.left + 'px;top:' + t.top + 'px';
+    /* k: how far the line has dropped, 0 to 1. The picture stops 18px above it. Closing, the page shows below it. */
+    var set = function (k, closing) { var y = g * k; b.style.transform = 'translate3d(0,' + y + 'px,0)'; pic.style.clipPath = 'inset(0 0 ' + Math.min(h, g - y) + 'px)'; pic.style.visibility = y > 36 ? '' : 'hidden'; bg.style.clipPath = closing ? 'inset(0 0 ' + (H - t.bottom) * (1 - k) + 'px)' : ''; };
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var run = function (ms, closing) { return new Promise(function (r) { var t0 = 0; requestAnimationFrame(function go(n) { if (over) return r(); t0 = t0 || n; var x = clamp((n - t0) / ms); set(closing ? 1 - ease(x) : ease(x), closing); if (x < 1) requestAnimationFrame(go); else r(); }); }); };
+    var off = function () { over = 1; evs.forEach(function (e) { removeEventListener(e, skip); }); R.classList.remove('opn'); };
+    var end = function () { if (!over) { off(); ov.remove(); } };
+    var skip = function () { if (over) return; off(); ov.style.pointerEvents = 'none'; ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'both' }).finished.then(function () { ov.remove(); }); };
+    set(0); [bg, pic, b].forEach(function (x) { ov.appendChild(x); }); D.body.appendChild(ov); R.classList.add('opn'); R.classList.remove('wait');
     evs.forEach(function (e) { addEventListener(e, skip, { passive: true }); });
-    a.style.transform = mv(0, k); b.style.transform = n.style.transform = mv(0, -k); s.style.clipPath = 'inset(' + k + 'px 0)';
-    var seen = new Promise(function (r) { if (!D.hidden) return r(); D.addEventListener('visibilitychange', function f() { if (!D.hidden) { D.removeEventListener('visibilitychange', f); r(); } }); });
-    var pics = Promise.all([].slice.call(s.querySelectorAll('img'), 0, 2).map(function (i) { return i.decode().catch(function () {}); }));
-    seen.then(function () { return Promise.all([wait(650), Promise.race([pics, wait(1500)])]); }).then(function () {
-      if (over) return; [b, n].forEach(function (x) { go(x, [{ transform: mv(0, -k) }, { transform: mv(0, 0) }], 1150); }); go(s, [{ clipPath: 'inset(' + k + 'px 0)' }, { clipPath: 'inset(0px 0)' }], 1150);
-      return go(a, [{ transform: mv(0, k) }, { transform: mv(0, 0) }], 1150);
-    }).then(function () { return wait(450); }).then(function () {
-      if (over) return;
-      var to = function (x, y) { var p = $('.l', x).getBoundingClientRect(), t = $('.l', y).getBoundingClientRect(); return mv(t.left - p.left, t.top - p.top); }, ta = to(a, O.a), tb = to(b, $('.d', O.b)), h = s.offsetHeight, top = s.getBoundingClientRect().top, mid = $('.d', O.b).getBoundingClientRect().top - top;
-      go(n, [{ opacity: 1 }, { opacity: 0 }], 250); go(s, [{ clipPath: 'inset(0px 0)' }, { clipPath: 'inset(' + clamp(mid / h) * h + 'px 0 ' + (1 - clamp(mid / h)) * h + 'px)' }], 800); go(s, [{ opacity: 1 }, { opacity: 0 }], 250, { delay: 480, easing: 'linear' });
-      go(bg, [{ opacity: 1 }, { opacity: 0 }], 550, { delay: 500, easing: 'ease' }); go(b, [{ transform: mv(0, 0) }, { transform: tb }], 950); return go(a, [{ transform: mv(0, 0) }, { transform: ta }], 950).then(function () { return wait(120); });
-    }).then(end, end);
+    var seen = new Promise(function (r) { if (!D.hidden) return r(); D.addEventListener('visibilitychange', function v() { if (!D.hidden) { D.removeEventListener('visibilitychange', v); r(); } }); });
+    seen.then(function () { return Promise.all([wait(500), Promise.race([pic.decode().catch(function () {}), wait(1500)])]); })
+      .then(function () { return run(950); }).then(function () { return wait(400); }).then(function () { return over || run(900, 1); }).then(end, end);
   }
 
   /* closing, desktop: two lines meet as the photo between them shuts. Phone: still. */
