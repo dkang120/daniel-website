@@ -31,11 +31,21 @@ art('lineup',3360,980,'three',lock(840,150,470,'')+f'<h1 style="left:840px;top:4
 art('port',1600,2000,'hug',hug2(215,120,300)+img('hug',-85,555,.98))
 art('land',1600,1200,'hug',hug2(70,190,208)+img('hug',560,-120,1.12)+lock(400,740,390))
 art('shel',1360,2000,'twin','<h1 style="left:680px;top:150px;transform:translateX(-50%);font-size:235px">Plus One</h1><p class="s" style="left:680px;top:385px;transform:translateX(-50%);font-size:50px">Raspberry Lemonade. 3g sugar.</p>'+img('twin',70,300,1.08)+f'<div class="lg x" style="left:60px;bottom:60px;width:230px"></div>')
-AV=f'<i style="width:88px;height:88px;border-radius:50%;background:#0F5A2F url(file:///tmp/w/logo.svg) center/76% no-repeat;display:block"></i>'
+AV=f'<i style="width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 3px #fff;background:#0F5A2F url(file:///tmp/w/logo.svg) center/76% no-repeat;display:block"></i>'
 A['story']=(1080,1920,f'''<div class="b" id="a" style="width:1080px;height:1920px;background:{C["hug"][0]}">{hug2(120,250,214)}{img("hug",-62,560,.74)}
 <div style="left:32px;right:32px;top:28px;height:6px;border-radius:9px;background:#fff9"><i style="display:block;width:38%;height:6px;border-radius:9px;background:#fff"></i></div>
 <div style="left:36px;top:62px;display:flex;gap:22px;align-items:center;font:500 34px/1.25 L;color:#fff">{AV}<span>bloomnu<br><span style="font-size:28px">Sponsored</span></span></div>
 <div style="left:50%;bottom:70px;transform:translateX(-50%);background:#fff;color:#111;border-radius:99px;padding:30px 64px;font:500 38px/1 L;white-space:nowrap">Find it near you</div></div>''')
+# post and Story versions of the other two ads, same lines and shots
+def cen(t,y,f,w=1080): return f'<h1 style="left:{w/2}px;top:{y}px;transform:translateX(-50%);text-align:center;line-height:.86;font-size:{f}px">{t}</h1>'
+def subl(t,y,f,w=1080,c='s'): return f'<p class="{c}" style="left:{w/2}px;top:{y}px;transform:translateX(-50%);font-size:{f}px">{t}</p>'
+RL='Raspberry Lemonade. 3g sugar.'
+art('post2',1080,1350,'twin',cen('Plus One',84,190)+subl(RL,274,41)+img('twin',20,150,.92))
+art('post3',1080,1350,'three',cen('Three’s<br>Company',84,186)+subl('3 to 4g sugar',442,62,c='')+img('three',-92,470,.632))
+UI=A['story'][2][A['story'][2].index('<div style="left:32px'):-6]
+def sty(n,k,h): A[n]=(1080,1920,f'<div class="b" id="a" style="width:1080px;height:1920px;background:{C[k][0]}">{h}{UI}</div>')
+sty('story2','twin',cen('Plus One',262,190)+subl(RL,452,41)+img('twin',-22,350,.98))
+sty('story3','three',cen('Three’s<br>Company',262,186)+subl('3 to 4g sugar',620,62,c='')+img('three',-92,790,.632))
 only=sys.argv[2:];J=[]
 for n,(w,h,t) in A.items():
     if only and n not in only: continue

@@ -1,4 +1,4 @@
-Bloom Pop spec, modeled on Olipop's city billboard takeovers. Not on the site yet; preview only.
+Bloom Pop spec, modeled on Olipop's city billboard takeovers. Live at work/bloom-spec and in the PDF Home links to; build.py makes both, deck.js prints the PDF.
 
 - Current set (v6): Shirley You Jest, Plus One, Three's Company. Built by art.py, comp.py, sheet.py from renders f1-f3. "Soda With Standards" was turned down.
 - Turned down (v5): the roommate deck and its headlines (Kids' Menu Adult Money, Not for Roommates, Fine Two, 4 Whole Grams, No Seeds). It lives in art2.py, posts.py, deck.py, all.sh and renders f4-f9.
