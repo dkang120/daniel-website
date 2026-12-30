@@ -1,23 +1,31 @@
-# [solidcore] spec: You go here
+# [solidcore]: You go here
 
-Every photo is real and free to use under the Unsplash License (https://unsplash.com/license). Two tops were recoloured to brand blue. The subway seats were recoloured to brand blue and the rest of the car is nearly black and white.
+**Idea.** The brackets finish the sentence. YOU GO, then two brackets around the exact place: a spine, ten toes, two locked hands, the stairs, the door. HERE is never written, because the picture is the word.
 
-| Name | Used for | Photographer | Photo |
+## Art direction
+- One shoot: one woman, one studio, one side light (cottonbro studio on Pexels). No other people in the campaign.
+- One colour: the grey studio paper is recoloured to #036CFF and keeps its own light and shadows. Black kit, natural skin, white type.
+- One line, one size, one position on every poster. Only the brackets move.
+- Brackets are characters in the line, at the size of the type. In the street they take the size of the thing they hold.
+- Three elements at most: line, brackets, logo. No tagline.
+- A piece stays only if the brackets point at something exact. If the photo could be swapped, cut it.
+
+## Photos (all real)
+| file | used in | by | page |
 |---|---|---|---|
-| arms | Opening | Scott Goodwill | https://unsplash.com/photos/a-dancer-in-a-black-outfit-with-arms-outstretched-8yoSYu1TbRM |
-| torso | Bus stop | Vanishing Point Images | https://unsplash.com/photos/fit-woman-in-sports-bra-and-shorts-on-black-background-JGtzv8T43ck |
-| calf | Poster | Anton Titov | https://unsplash.com/photos/a-close-up-of-a-womans-legs-rVIa_9nyMF0 |
-| back | Poster | Sasun Bughdaryan | https://unsplash.com/photos/woman-with-muscular-back-holding-onto-a-bar-c-JMOtXYJak |
-| chalk | Poster | Birk Enwald | https://unsplash.com/photos/a-person-holding-their-hand-out-in-the-air-dZlrtGzYY6M |
-| back2 | Billboard artwork | Scott Webb | https://unsplash.com/photos/woman-wearing-black-sports-bra-facing-front-selective-focus-photography-5IsdIqwwNP4 |
-| led | Billboard | Pawel Czerwinski | https://unsplash.com/photos/turned-off-signage-_9dSF0Hwitw |
-| car | Subway | Chris Linnett | https://unsplash.com/photos/an-empty-subway-car-with-orange-seats-vFBx9xRMunM |
-| stop | Bus stop | Patrick Robert Doyle | https://unsplash.com/photos/blank-billboard-at-night-bus-stop-csDVMvtsS50 |
+| 6800692 | Opening, desktop | cottonbro studio | https://www.pexels.com/photo/6800692/ |
+| 6800694 | Opening, phone | cottonbro studio | https://www.pexels.com/photo/6800694/ |
+| 6800668 | Toes | cottonbro studio | https://www.pexels.com/photo/6800668/ |
+| 6800674 | Locked hands | cottonbro studio | https://www.pexels.com/photo/6800674/ |
+| 6800696 | Ribs | cottonbro studio | https://www.pexels.com/photo/6800696/ |
+| stairs | Station | Lianhao Qu | https://unsplash.com/photos/white-and-brown-escalator-in-a-building-NggpN3IYCrA |
+| door | Studio front | iridial | https://unsplash.com/photos/a-blue-building-with-a-black-door-and-a-white-fire-hydrant-MnfZtdTOKVM |
 
-To rebuild: save the photos as `<name>.jpg`, 3000px wide. Make body masks with rembg (isnet-general-use) at 2000px wide, saved as `<name>-m.jpg` and `<name>-mask.png` (calf keeps its 3000px size; chalk needs no mask). Then `prep.py` (cutouts, recolouring), `render.js` (posters.html and mat.html), `scenes.py` (billboard, subway, bus stop, opening), and save as WebP.
+The wordmark is set in a matching font, not the official file.
 
-## The system
-- Logo bottom left, STRONGER FOR IT bottom right, same size and margins on every poster. The opening and the bus stop poster have no headline, so they sign off with YOU GO HERE. The billboard carries only the headline and logo.
-- Headline: Heros Condensed Bold, caps. Stacked, or one line inside brackets.
-- Blue is #036CFF. Brackets are blue on light grounds and white on photos (the bus stop poster is blue on black).
-- Skin is slightly desaturated, shadows lean blue. No full faces.
+## Rebuild, from the repo root
+Save the shoot at 3200px wide and the two places at 3000px wide. Needs opencv, rembg, pymatting, Pillow, Playwright.
+1. `python3 tools/spec/solidcore/grade.py <shoot> <graded> 6800692 6800694 6800668 6800674 6800696` (one photo at a time if memory is short)
+2. `node tools/spec/solidcore/render.js <graded> <out>`
+3. `python3 tools/spec/solidcore/scenes.py <places> <out>`
+4. `python3 tools/spec/solidcore/export.py <graded> <out>`, then `python3 tools/bust.py`

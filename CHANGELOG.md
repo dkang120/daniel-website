@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — [solidcore]: the brackets finish the sentence
+- Rebuilt from the art direction up. YOU GO, then brackets around the exact place: a spine, toes, locked hands, ribs, the stairs between two escalators, the studio door. Every person is from one real shoot on one blue backdrop. Art direction, photo credits and rebuild steps are in tools/spec/solidcore/README.md.
+- Replaces the sc5 images. The opening is CSS only and stays still with reduced motion.
+- To undo: `git revert` this pull request.
+
 ## 2026-12-30 — [solidcore]: You go here
 - New campaign for the spec page, built on two things solidcore owns: the brackets and the numbered lines on its mat. An opening with brackets painted on a wall behind real arms, four posters, a billboard, a subway floor and a bus stop. No explanations. The old copy, "Stronger for ___" posts, email, stair wrap and "What I kept from them" are off the page. The old sc2 images stay in images/.
 - All photos are real, from Unsplash; credits and rebuild steps are in tools/spec/solidcore/README.md. The opening is CSS only and stays still with reduced motion.
