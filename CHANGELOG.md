@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — Footer without the train, billboard stays lit
+- The Last Train clip is out of every footer. About, essays and case pages end on one line of links, with "copy email". The film itself is still on Beyond.
+- The billboard at the end of Home no longer flickers on when it comes into view. It is lit from the start and nothing moves.
+- To undo: `git revert` this commit.
+
 ## 2026-12-30 — Footer: Last Train passes at the end of the page
 - About, essays and case pages end on the platform from Last Train. The train passes once each time the footer comes into view (no sound; still with reduced motion). Links sit under it in one line on desktop, two on phones.
 - Home (ends on the billboard) and Beyond (ends on the film itself) get the same links without the train. Spec pages still have no footer.
