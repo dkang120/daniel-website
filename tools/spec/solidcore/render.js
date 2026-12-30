@@ -14,9 +14,9 @@ const out = process.argv[3];
     res.end(fs.readFileSync(file));
   }).listen(8124);
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 2700, height: 2400 } });
+  const page = await browser.newPage({ viewport: { width: 3000, height: 2400 } });
   page.on('response', (r) => { if (r.status() > 399) console.log(r.status(), r.url()); });
-  for (const name of ['posters', 'mat']) {
+  for (const name of ['posters']) {
     await page.goto('http://localhost:8124/tools/spec/solidcore/' + name + '.html');
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(400);
