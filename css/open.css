@@ -188,3 +188,5 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 .hm #p-fitness19{padding-top:var(--gap)}.hm .tw{height:300px}.hm .qt{display:block;margin-top:32px}.hm .qt blockquote{font-size:28px}
 .hm .me{display:block}.hm .me__x{padding:0}.hm .me__x .t{margin:18px 0 24px;max-width:36em}.hm .me__p{display:none}.hm .me .ph{display:flex!important;margin-top:40px}
 .hm .cl{height:auto;padding:0 var(--m) var(--gap)}.hm .cl__st{position:static;height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}.hm :is(.cl__a,.cl__b,.cl__s,.cl__m){position:static}.hm .cl__b{text-align:left;pointer-events:auto}.hm .cl__m{justify-content:flex-start;gap:26px;margin-top:22px}.hm .cl__s{display:none}}
+/* desktop opening, laid over Home by js/open.js and removed when it lands */
+@media(min-width:801px){html.wait .hm{visibility:hidden}html.opn .hm :is(.op__a,.op__b .d){visibility:hidden}.ov{position:fixed;inset:0;z-index:10;overflow:hidden}.ov__bg{position:absolute;inset:0;background:var(--paper,#fcfcfb)}.ov .op__st{position:absolute;inset:0;pointer-events:none}.ov :is(.op__a,.op__b .d){will-change:transform}}

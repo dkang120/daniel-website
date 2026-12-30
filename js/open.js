@@ -32,7 +32,9 @@
     /* fresh landing: the line starts closed and parts by itself */
     var nav = (performance.getEntriesByType('navigation')[0] || {}).type, inside = false;
     try { inside = D.referrer && new URL(D.referrer).origin === location.origin; } catch (e) {}
-    if (!calm && !location.hash && nav !== 'back_forward' && !inside && scrollY < 5) {
+    var fresh = !calm && !location.hash && nav !== 'back_forward' && !inside && scrollY < 5;
+    if (fresh && !phone.matches && O.st.animate) opening();
+    else if (fresh) {
       shut = 1; draw(); R.classList.remove('wait');
       var t0 = 0, part = function () { sb(); setTimeout(function () { requestAnimationFrame(function go(n) { t0 = t0 || n; var k = clamp((n - t0) / 1150); shut = 1 - ease(k); draw(); if (k < 1) requestAnimationFrame(go); }); }, 650); };
       if (R.classList.contains('film')) addEventListener('filmend', function () { size(); part(); }, { once: true }); else part();   /* the film plays first */
@@ -42,6 +44,32 @@
       if (a.matches(':focus-visible')) { scrollTo(0, O.first * .35 + clamp(x - .03) * (O.run + O.first * .65)); O.s.scrollLeft = 0; }
     });
   } else sb();
+
+  /* desktop opening, over the page: the line starts closed, parts around the work, then closes into the headline. Any scroll, click or key skips it. */
+  function opening() {
+    var ov = D.createElement('div'), st = O.st.cloneNode(true), q = function (s) { return $(s, st); }, over = 0, evs = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
+    ov.className = 'ov'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div class="ov__bg"></div>'; ov.appendChild(st);
+    $('h1', st).remove(); q('.op__r').classList.remove('sw'); st.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    D.body.appendChild(ov); R.classList.add('opn'); R.classList.remove('wait');
+    var a = q('.op__a'), b = q('.op__b .d'), n = q('.op__n'), s = q('.op__s'), bg = $('.ov__bg', ov), k = Math.ceil(s.offsetHeight / 2) + 1;
+    var mv = function (x, y) { return 'translate3d(' + x + 'px,' + y + 'px,0)'; }, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var go = function (el, f, ms, o) { return el.animate(f, Object.assign({ duration: ms, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' }, o)).finished; };
+    var end = function () { if (over) return; over = 1; evs.forEach(function (e) { removeEventListener(e, skip); }); R.classList.remove('opn'); ov.remove(); };
+    var skip = function () { if (over) return; over = 1; evs.forEach(function (e) { removeEventListener(e, skip); }); R.classList.remove('opn'); ov.style.pointerEvents = 'none'; go(ov, [{ opacity: 1 }, { opacity: 0 }], 200).then(function () { ov.remove(); }); };
+    evs.forEach(function (e) { addEventListener(e, skip, { passive: true }); });
+    a.style.transform = mv(0, k); b.style.transform = n.style.transform = mv(0, -k); s.style.clipPath = 'inset(' + k + 'px 0)';
+    var seen = new Promise(function (r) { if (!D.hidden) return r(); D.addEventListener('visibilitychange', function f() { if (!D.hidden) { D.removeEventListener('visibilitychange', f); r(); } }); });
+    var pics = Promise.all([].slice.call(s.querySelectorAll('img'), 0, 2).map(function (i) { return i.decode().catch(function () {}); }));
+    seen.then(function () { return Promise.all([wait(650), Promise.race([pics, wait(1500)])]); }).then(function () {
+      if (over) return; [b, n].forEach(function (x) { go(x, [{ transform: mv(0, -k) }, { transform: mv(0, 0) }], 1150); }); go(s, [{ clipPath: 'inset(' + k + 'px 0)' }, { clipPath: 'inset(0px 0)' }], 1150);
+      return go(a, [{ transform: mv(0, k) }, { transform: mv(0, 0) }], 1150);
+    }).then(function () { return wait(450); }).then(function () {
+      if (over) return;
+      var to = function (x, y) { var p = $('.l', x).getBoundingClientRect(), t = $('.l', y).getBoundingClientRect(); return mv(t.left - p.left, t.top - p.top); }, ta = to(a, O.a), tb = to(b, $('.d', O.b)), h = s.offsetHeight, top = s.getBoundingClientRect().top, mid = $('.d', O.b).getBoundingClientRect().top - top;
+      go(n, [{ opacity: 1 }, { opacity: 0 }], 250); go(s, [{ clipPath: 'inset(0px 0)' }, { clipPath: 'inset(' + clamp(mid / h) * h + 'px 0 ' + (1 - clamp(mid / h)) * h + 'px)' }], 800); go(s, [{ opacity: 1 }, { opacity: 0 }], 250, { delay: 480, easing: 'linear' });
+      go(bg, [{ opacity: 1 }, { opacity: 0 }], 550, { delay: 500, easing: 'ease' }); go(b, [{ transform: mv(0, 0) }, { transform: tb }], 950); return go(a, [{ transform: mv(0, 0) }, { transform: ta }], 950).then(function () { return wait(120); });
+    }).then(end, end);
+  }
 
   /* closing, desktop: two lines meet as the photo between them shuts. Phone: still. */
   var cl = $('.cl'), C = cl && { st: $('.cl__st'), a: $('.cl__a'), b: $('.cl__b'), s: $('.cl__s'), i: $('.cl__s img') };
