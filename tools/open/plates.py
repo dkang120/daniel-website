@@ -11,8 +11,8 @@ cut("sc8-station.webp", "open-solidcore.webp", .55); cut("bloom-eye.webp", "open
 S=np.asarray(Image.open(I + 'sc5-board.webp').convert('RGB')).astype(np.float32)
 H,W=S.shape[:2]
 Q=[(474,642),(1960,136),(2076,940),(389,1368)]
-L,U,R=500,820,0
-CW,CH=W+L,H+U
+L,U,R=1640,200,0
+CW,CH=W+L+R,H+U
 # sky model: quadratic fit to real sky pixels
 yy,xx=np.mgrid[0:H:8,0:W:8]
 m=np.ones(yy.shape,bool)
@@ -27,19 +27,19 @@ ex=np.where(X<0,-110*(1-np.exp(X/110)),X);ey=np.where(Y<0,-140*(1-np.exp(Y/140))
 sky=(feat(ex,ey)@C).astype(np.float32)+np.random.default_rng(1).normal(0,1.1,(CH,CW,1)).astype(np.float32)
 full=sky.copy()
 a=np.ones((H,W,1),np.float32);r=np.clip(np.arange(W)/200,0,1);a*=(r*r*(3-2*r))[None,:,None];t=np.clip(np.arange(H)/90,0,1);a*=(t*t*(3-2*t))[:,None,None]
-full[U:,L:]=S*a+sky[U:,L:]*(1-a)
+full[U:,L:L+W]=S*a+sky[U:,L:L+W]*(1-a)
 full=np.clip(full,0,255)
 # blank face in daylight, drawn 3x for clean edges
 k=3;f=Image.new('L',(W*k//1,H*k//1),0);ImageDraw.Draw(f).polygon([(x*k,y*k) for x,y in Q],fill=255);fa=np.asarray(f.resize((W,H),Image.LANCZOS)).astype(np.float32)[...,None]/255
 gx=np.arange(W)[None,:,None]/W;gy=np.arange(H)[:,None,None]/H
 face=np.array([247,247,244],np.float32)*(1-.055*gx-.035*gy)
-full[U:,L:]=full[U:,L:]*(1-fa)+face*fa
+full[U:,L:L+W]=full[U:,L:L+W]*(1-fa)+face*fa
 F=Image.fromarray(full.astype(np.uint8))
 s=2400/2900
-D=F.crop((0,U-92,2900,U-92+1692)).resize((2400,1400),Image.LANCZOS)
-M=F.crop((L+245,U-817,L+2345,CH)).resize((1250,1439),Image.LANCZOS)
-D.save(I+'board-day.webp',quality=84,method=6);M.save(I+'board-day-m.webp',quality=84,method=6)
-P=[((x+L)*s,(y+92)*s) for x,y in Q];w,h=1700,850
+# page space: x = (photo x + 500) * s, y = (photo y + 92) * s. The picture covers x -900 to 2400 and y 70 to 1370 of it.
+box=[-900/s-500+L,70/s-92+U,2400/s-500+L,1370/s-92+U]
+F.crop([round(v) for v in box]).resize((2200,867),Image.LANCZOS).save(I+'board-day.webp',quality=86,method=6)
+P=[((x+500)*s,(y+92)*s) for x,y in Q];w,h=1700,850
 B=[];b=[]
 for (u,v),(x,y) in zip([(0,0),(w,0),(w,h),(0,h)],P):
     B+=[[u,v,1,0,0,0,-u*x,-v*x],[0,0,0,u,v,1,-u*y,-v*y]];b+=[x,y]
