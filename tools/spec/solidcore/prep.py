@@ -38,15 +38,33 @@ cv2.imwrite(O+'bend.png',np.dstack([b.clip(0,255).astype(np.uint8),m]))
 # arms
 t=rd('arms');cv2.imwrite(O+'arms.jpg',t,[1,95]);cv2.imwrite(O+'arms.png',np.dstack([t,cv2.imread(H+'arms-mask.png',0)]))
 cv2.imwrite(O+'back.jpg',rd('back'),[1,95]);cv2.imwrite(O+'back2.jpg',rd('back2'),[1,95])
-# leg: rebuild the mask around the strap and toes, drop the studio, blue shorts, cooler skin
-t=rd('leg');a=cv2.imread(H+'leg-mask.png',0)
-strap=np.array([[812,527],[876,459],[890,464],[1000,550],[1100,625],[1350,797],[1348,808],[1455,890],[1478,902],[1450,915],[1440,945],[1415,975],[1405,978],[1230,885],[1120,808],[1000,722],[928,672],[945,627],[870,575],[815,531]])
-toe=np.array([[878,458],[905,428],[960,370],[980,335],[1005,323],[1030,328],[1037,340],[1037,370],[1040,410],[1020,440],[1010,480],[995,548],[925,500]])
-a[:, 1080:]=0;a[:2140,960:]=0;a[:620,:]*=(np.indices((620,2000))[1]<880).astype(np.uint8)
-hard=np.zeros_like(a);cv2.fillPoly(hard,[np.array([[815,531],[870,575],[945,627],[928,672],[870,690],[840,600]])],255);cv2.fillPoly(hard,[strap],255);cv2.fillPoly(hard,[toe],255)
-a=np.maximum(a,cv2.GaussianBlur(hard,(0,0),1.3));a=(np.clip((a/255.-.2)/.7,0,1)*255).astype(np.uint8)
-h=cv2.cvtColor(cv2.GaussianBlur(t,(0,0),2),cv2.COLOR_BGR2HSV)
-sh=((h[...,1]<105)&(a>90)).astype(np.uint8);sh[:2080,:780]=0;sh[:2010]=0
-sh=cv2.morphologyEx(sh,cv2.MORPH_OPEN,np.ones((9,9)));sh=cv2.morphologyEx(sh,cv2.MORPH_CLOSE,np.ones((25,25)))
-t=np.clip(t*np.array([1.22,1.08,.98]),0,255).astype(np.uint8)
-cv2.imwrite(O+'leg.png',np.dstack([blue(t,soft(sh,1.5),1.05).clip(0,255).astype(np.uint8),a]))
+# star: a side plank on the reformer. Turn the cream studio into a dark one lit blue, keep the body.
+t=rd('star').astype(float);hh,ww=t.shape[:2]
+a=cv2.imread(H+'star-mask.png',0).astype(float)/255
+bar=np.zeros((hh,ww),np.uint8);cv2.fillPoly(bar,[np.array([[922,1956],[971,1970],[988,1981],[1012,2003],[1078,2150],[1040,2172]])],1)
+grip=np.zeros((hh,ww),np.uint8);cv2.fillPoly(grip,[np.array([[330,1957],[362,1952],[392,1946],[404,1950],[413,1962],[411,1975],[398,1992],[394,2004],[330,2025]])],1)
+a*=1-soft(np.maximum(bar,grip),1.5);a=np.clip((a-.5)/.45,0,1)
+L=t.mean(2)/255
+yy,xx=np.indices((hh,ww));yy=yy/hh;xx=xx/ww
+fall=np.exp(-(((xx-.5)/.52)**2+((yy-.62)/.36)**2))           # light pools around the machine
+lit=np.clip((L-.03),0,1)**2.0*(.16+.78*fall)
+glow=np.clip((L-.86)/.12,0,1)*(np.abs(xx-.5)<.5)*(yy>.3)*(yy<.75)   # the lamp strips round the arches
+glow=cv2.GaussianBlur(glow,(0,0),2)*.35+cv2.GaussianBlur(glow,(0,0),30)*.5
+B=np.array([255,108,3.])
+room=B*(lit*1.45)[...,None]+B*glow[...,None]*.55+np.array([26,9,2])
+shorts=np.zeros((hh,ww),np.uint8);cv2.fillPoly(shorts,[np.array([[745,1750],[768,1721],[800,1667],[855,1601],[889,1568],[915,1560],[975,1580],[1025,1612],[1070,1655],[1100,1705],[1130,1765],[1134,1786],[1080,1801],[1030,1836],[996,1866],[1013,1898],[990,1932],[973,1966],[950,1990],[920,1965],[870,1915],[820,1850],[780,1790]])],1)
+s=soft(shorts,1.5)[...,None]
+body=t*np.array([1.16,1.0,.93]);g=body.mean(2,keepdims=True);body=g+(body-g)*.86
+body=255*np.clip(body/255,0,1)**1.42*1.32
+body=body*(1-s)+(255*(t.mean(2,keepdims=True)/255)**2.4*np.array([.5,.36,.30]))*s
+edge=np.clip(1-cv2.GaussianBlur(a,(0,0),16),0,1)*a          # blue light wraps the edges
+body=body*(1-.55*edge[...,None])+B*edge[...,None]*.62
+low=np.clip((yy-.62)/.28,0,1)*.3
+body*= (1-low)[...,None]
+block=np.zeros((hh,ww),np.uint8);cv2.fillPoly(block,[np.array([[1398,2275],[1412,2254],[1440,2236],[1462,2231],[1488,2239],[1505,2260],[1512,2295],[1508,2422],[1476,2443],[1445,2433],[1412,2436],[1400,2405]])],1)
+k=soft(block,1.2)[...,None]
+im=np.clip(room*(1-a[...,None])+body*a[...,None],0,255)
+cv2.imwrite(O+'star.jpg',im.astype(np.uint8),[1,95])
+f=np.maximum(a[...,None],k)
+front=np.where(a[...,None]>.02,body*a[...,None]+room*1.25*(1-a[...,None])*k,room*1.25)/np.maximum(np.where(a[...,None]>.02,a[...,None]+(1-a[...,None])*k,1),.05)
+cv2.imwrite(O+'star.png',np.dstack([np.clip(front,0,255).astype(np.uint8),(f*255).astype(np.uint8)]))

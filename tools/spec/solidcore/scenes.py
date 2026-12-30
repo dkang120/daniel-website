@@ -34,18 +34,41 @@ grid[850:1100, 1650:1900] = 1
 grid[300:500, 2100:2350] = 1
 save('board.png', ph * (1 - k) + noise(a * .93 + 14, 3) * grid * k)
 
-# subway floor
-ph = cv2.imread(P + 'car.jpg').astype(float)
+# subway: the car becomes the studio. Seats turn brand blue, yellow rails turn steel, the numbered mat runs down the aisle.
+ph = cv2.imread(P + 'car.jpg')
+hsv = cv2.cvtColor(ph, cv2.COLOR_BGR2HSV).astype(int)
+hh, ww = ph.shape[:2]
+warm = ((hsv[..., 0] < 32) & (hsv[..., 1] > 105) & (hsv[..., 2] > 60)).astype(np.uint8)
+warm[:520] = 0
+warm = cv2.morphologyEx(warm, cv2.MORPH_CLOSE, np.ones((5, 5)))
+seats = np.zeros_like(warm)
+for q in ([[640, 868], [1140, 660], [1190, 570], [1300, 555], [1440, 520], [1440, 820], [1110, 1110], [1030, 1240], [740, 1240]],
+          [[1580, 520], [1700, 555], [1840, 570], [1890, 660], [2390, 868], [2330, 1260], [1960, 1260], [1700, 960], [1600, 760]],
+          [[0, 1640], [120, 1640], [140, 1880], [600, 1880], [600, 2000], [0, 2000]],
+          [[3000, 1660], [2900, 1660], [2860, 1880], [2380, 1930], [2380, 2000], [3000, 2000]]):
+    cv2.fillPoly(seats, [np.array(q)], 1)
+seats &= warm
+seats = cv2.morphologyEx(seats, cv2.MORPH_OPEN, np.ones((5, 5)))
+lum = ph.max(2).astype(float) / 255
+white = ph.min(2).astype(float) / 255
+k = cv2.GaussianBlur(seats.astype(np.float32), (0, 0), 1.2)[..., None]
+base = BLUE * np.clip(lum / .92, 0, 1.05)[..., None] ** 1.5 + 255 * np.clip((white - .28) / .6, 0, 1)[..., None]
+grey = ph.astype(float).mean(2, keepdims=True) * np.array([1.04, 1.0, .97])
+w = cv2.GaussianBlur(((hsv[..., 0] < 34) & (hsv[..., 1] > 60)).astype(np.float32), (0, 0), 2)[..., None]
+ph = grey + (ph - grey) * (.22 * (1 - w))
+ph = ph * (1 - k) + base * k
 vx, vy = 1509, 404
 edge = lambda y, s: [vx + s * 869 * (y - vy) / 1586., y]
 a, k = warp(cv2.imread(A + 'mat-floor.png'), [edge(850, -1), edge(850, 1), edge(1940, 1), edge(1940, -1)], ph.shape)
-lum = cv2.cvtColor(ph.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(float)
+lum = cv2.cvtColor(np.clip(ph, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(float)
 light = cv2.GaussianBlur(lum, (0, 0), 45)
 tex = np.clip(lum / light, .6, 1.5)
-shade = np.clip(light / 105., .55, 1.12) * (1 + (tex - 1) * .45)
+shade = np.clip(light / 100., .7, 1.1) * (1 + (tex - 1) * .45)
 k[850:1262, 1490:1527] = 0
-k[1248:1290, 1474:1542] = 0
+cv2.ellipse(k, (1508, 1268), (27, 13), 0, 0, 360, 0, -1)
 k = cv2.GaussianBlur(k, (0, 0), 1.1)[..., None] * .96
+edge = cv2.GaussianBlur(k, (0, 0), 7).reshape(k.shape) * (1 - k)          # the mat has a little thickness
+ph = ph * (1 - .75 * edge.reshape(ph.shape[0], ph.shape[1], 1))
 save('car.png', ph * (1 - k) + a * shade[..., None] * k)
 
 # bus stop
