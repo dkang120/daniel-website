@@ -54,7 +54,7 @@
     };
     if (who) bh.textContent = 'hiring, ' + who.toLowerCase().replace(/-+/g, ' ').trim() + '?';
     fit(); addEventListener('resize', fit); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit);
-    if (!calm && window.IntersectionObserver) { bb.classList.add('off'); var bo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { bo.disconnect(); setTimeout(function () { bb.classList.replace('off', 'lit'); }, 350); } }, { threshold: .55 }); bo.observe(bb); }
+    if (!calm && window.IntersectionObserver) { bb.classList.add('off'); var bo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { bo.disconnect(); setTimeout(function () { bb.classList.replace('off', 'lit'); }, 350); } }, { threshold: .3 }); bo.observe(bb); }
   }
 
   /* campaign rows: one open at a time */
