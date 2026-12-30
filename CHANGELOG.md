@@ -1,6 +1,7 @@
 # Changelog
 
-## 2026-12-30 — Billboard stays lit
+## 2026-12-30 — Footer without the train, billboard stays lit
+- The Last Train clip is out of every footer. About, essays and case pages end on one line of links, with "copy email". The film itself is still on Beyond.
 - The billboard at the end of Home no longer flickers on when it comes into view. It is lit from the start and nothing moves.
 - To undo: `git revert` this commit.
 
