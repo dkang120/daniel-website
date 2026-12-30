@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 — Footer: Last Train passes at the end of the page
+- About, essays and case pages end on the platform from Last Train. The train passes once each time the footer comes into view (no sound; still with reduced motion). Links sit under it in one line on desktop, two on phones.
+- Home (ends on the billboard) and Beyond (ends on the film itself) get the same links without the train. Spec pages still have no footer.
+- media/train.mp4 and images/train.webp are cut from media/last-train.mp4: seconds 2.6 to 9.8, `crop=1080:640:0:860`.
+- To undo: `git revert` this commit.
+
 ## 2026-12-30 — Home: billboard ending, campaign rows that open
 - The page ends on a rooftop billboard ("hiring? say hi.") in place of the plain text (and the mirror photo on phones). Its lamps switch on when it comes into view. With an application link (`?for=company`) the sign says "hiring, company?" for that visit.
 - [solidcore], Bloom and Fieldnote on Home open into a picture, each in its own way: brackets slide apart, pink water rises, a shadow lifts. One is always open, so the page height never changes. Hover or keyboard on desktop, scroll on phones. Reduced motion shows everything still.
