@@ -1,6 +1,7 @@
 Bloom Pop spec, modeled on Olipop's city billboard takeovers. Not on the site yet; preview only.
 
-- Headlines: Kids' Menu Adult Money, Not for Roommates, Fine Two, 4 Whole Grams, No Seeds. "Soda With Standards" was turned down (corny, reads as AI).
+- Current set (v6): Shirley You Jest, Plus One, Three's Company. Built by art.py, comp.py, sheet.py from renders f1-f3. "Soda With Standards" was turned down.
+- Turned down (v5): the roommate deck and its headlines (Kids' Menu Adult Money, Not for Roommates, Fine Two, 4 Whole Grams, No Seeds). It lives in art2.py, posts.py, deck.py, all.sh and renders f4-f9.
 - scenes/: lib.py + r1-r9.py are the Blender (bpy 5.3) product shots (r9 is the fridge, add "gap" for the missing can), tex.py unwraps Bloom's own can photos, art2.py lays out each ad, comp.py puts ads in the street photos, posts.py makes the Instagram posts, deck.py makes the 12 slides and PDF, all.sh runs them in order. Paths point at /tmp/w (s/, tex/, r/, o/, oi/); copy src/ and renders/ there to rerun. src/*.webp were PNGs in tex/. The sticky note uses Covered By Your Grace (@fontsource).
 - No AI images. Olipop's photos are reference only and are not in this repo.
 - Street photos are CC BY 2.0 and edited; credit is required if published:
