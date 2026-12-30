@@ -1,13 +1,12 @@
 # [solidcore] spec: You go here
 
-Every photo is real and free to use under the Unsplash License (https://unsplash.com/license). Two tops were recoloured to brand blue. The green light behind the sweat photo was turned brand blue. The subway seats were recoloured to brand blue and the rest of the car is nearly black and white.
+Every photo is real and free to use under the Unsplash License (https://unsplash.com/license). Two tops were recoloured to brand blue. The subway seats were recoloured to brand blue and the rest of the car is nearly black and white.
 
 | Name | Used for | Photographer | Photo |
 |---|---|---|---|
 | arms | Opening | Scott Goodwill | https://unsplash.com/photos/a-dancer-in-a-black-outfit-with-arms-outstretched-8yoSYu1TbRM |
 | torso | Bus stop | Vanishing Point Images | https://unsplash.com/photos/fit-woman-in-sports-bra-and-shorts-on-black-background-JGtzv8T43ck |
-| sweat | Poster | Cemrecan Yurtman | https://unsplash.com/photos/close-up-of-a-sweaty-shoulder-with-dramatic-lighting-Xuqhf3kZWhk |
-| arm | Poster, second option, not on the page | SALAH PICTURES | https://unsplash.com/photos/a-woman-holding-two-red-dumbs-in-her-hands-X2xV00F5534 |
+| arm | Poster | SALAH PICTURES | https://unsplash.com/photos/a-woman-holding-two-red-dumbs-in-her-hands-X2xV00F5534 |
 | back | Poster | Sasun Bughdaryan | https://unsplash.com/photos/woman-with-muscular-back-holding-onto-a-bar-c-JMOtXYJak |
 | bend | Poster | Jade Stephens | https://unsplash.com/photos/woman-bending-forward-in-sports-bra-N21356amsyw |
 | back2 | Billboard artwork | Scott Webb | https://unsplash.com/photos/woman-wearing-black-sports-bra-facing-front-selective-focus-photography-5IsdIqwwNP4 |

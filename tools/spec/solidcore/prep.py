@@ -38,11 +38,6 @@ cv2.imwrite(O+'bend.png',np.dstack([b.clip(0,255).astype(np.uint8),m]))
 # arms
 t=rd('arms');cv2.imwrite(O+'arms.jpg',t,[1,95]);cv2.imwrite(O+'arms.png',np.dstack([t,cv2.imread(H+'arms-mask.png',0)]))
 cv2.imwrite(O+'back.jpg',rd('back'),[1,95]);cv2.imwrite(O+'back2.jpg',rd('back2'),[1,95])
-# sweat: the photo's green backlight becomes brand blue
-t=cv2.imread(H+'sweat.jpg').astype(float);B=np.array([255,108,3.])
-L=np.clip((t@np.array([.2,.5,.3])/255-.015)/.93,0,1)
-hi=np.clip((L-.5)/.56,0,1)[...,None]**1.1
-cv2.imwrite(O+'sweat.jpg',np.clip(B*np.clip(L/.5,0,1)[...,None]**1.05*(1-hi)+np.array([255,250,244.])*hi,0,255).astype(np.uint8),[1,94])
 # arm: quieter skin, bluer black, and the waist painted out of the bottom corner
 t=cv2.imread(H+'arm.jpg').astype(float);a=cv2.imread(H+'arm-mask.png',0)
 w=soft((np.indices(t.shape[:2])[0]>2720).astype(np.uint8),50)[...,None];t=t*(1-w)+np.array([26,22,23.])*w
