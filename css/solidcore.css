@@ -9,24 +9,24 @@ html .sk.is-ey{--b:#036CFF;background:#000!important}
 .sk-top{display:flex;justify-content:space-between;gap:24px;padding:16px 28px;font-size:14px;line-height:20px;background:#000;white-space:nowrap}
 .sk-top a{color:inherit;padding:8px 0;margin:-8px 0}.sk-top a:hover{color:#6aa8ff}
 .sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* The opening: shut brackets, pushed apart by the body between them. --g is the gap. */
-.sk-open{--g:min(56vw,54svh);position:relative;display:grid;place-items:center;height:calc(100svh - 52px);min-height:520px;padding-bottom:9svh;box-sizing:border-box;overflow:hidden}
-.sk-br{position:relative;width:var(--g);height:calc(var(--g)*1.42);display:grid;align-items:center}
-.sk .sk-br img{clip-path:inset(0);animation:sk-body 2.6s cubic-bezier(.6,0,.2,1) .5s backwards}
-.sk-br i{position:absolute;top:0;bottom:0;width:calc(var(--g)*.36);border:calc(var(--g)*.135) solid var(--b);box-sizing:border-box;z-index:1;animation:sk-push 2.6s cubic-bezier(.6,0,.2,1) .5s backwards}
-.sk-br i:first-child{--d:1;right:calc(100% - var(--g)*.225);border-right:0}
-.sk-br i:last-child{--d:-1;left:calc(100% - var(--g)*.225);border-left:0}
-@keyframes sk-push{from{transform:translateX(calc(var(--g)*.275*var(--d)))}}
-@keyframes sk-body{from{clip-path:inset(0 27.5%)}}
+/* The opening: brackets painted on the wall slide apart behind the body. The blue wall is a full-size picture that only shows through two bracket-shaped clips. */
+.sk-open{--a:24%;--s:9%;--t:6%;--v:9%;--y0:7%;--y1:81%;--c:52%;position:relative;height:calc(100svh - 52px);min-height:520px;overflow:hidden}
+.sk-wall{position:absolute;left:50%;top:0;width:max(100vw,calc((100svh - 52px)*1.5));aspect-ratio:2000/1334;transform:translateX(-50%)}
+.sk .sk-wall img{position:absolute;inset:0;width:100%;height:100%}
+.sk-wall i{position:absolute;inset:0;background:url(../images/sc5-open-blue.webp) 0 0/100% 100%;--k:1;animation:sk-push 2.2s cubic-bezier(.6,0,.2,1) .4s backwards}
+.sk-wall i:nth-of-type(1){--p:calc(var(--c) - var(--a)*var(--k));clip-path:polygon(var(--p) var(--y0),calc(var(--p) + var(--s)) var(--y0),calc(var(--p) + var(--s)) calc(var(--y0) + var(--v)),calc(var(--p) + var(--t)) calc(var(--y0) + var(--v)),calc(var(--p) + var(--t)) calc(var(--y1) - var(--v)),calc(var(--p) + var(--s)) calc(var(--y1) - var(--v)),calc(var(--p) + var(--s)) var(--y1),var(--p) var(--y1))}
+.sk-wall i:nth-of-type(2){--p:calc(var(--c) + var(--a)*var(--k));clip-path:polygon(var(--p) var(--y0),calc(var(--p) - var(--s)) var(--y0),calc(var(--p) - var(--s)) calc(var(--y0) + var(--v)),calc(var(--p) - var(--t)) calc(var(--y0) + var(--v)),calc(var(--p) - var(--t)) calc(var(--y1) - var(--v)),calc(var(--p) - var(--s)) calc(var(--y1) - var(--v)),calc(var(--p) - var(--s)) var(--y1),var(--p) var(--y1))}
+@property --k{syntax:"<number>";inherits:false;initial-value:1}
+@keyframes sk-push{from{--k:.3}}
 .sk .sk-ft{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;align-items:baseline}
 .sk-ft b{font:700 clamp(38px,4.6vw,76px)/1 "SK Mark",Helvetica,Arial,sans-serif;letter-spacing:-.055em}
 .sk-ft span{font:700 clamp(17px,2vw,32px)/1 "SK Cond","Arial Narrow",sans-serif;letter-spacing:-.02em}
 .sk-two{display:grid;grid-template-columns:1fr 1fr}.sk-two img:only-child{grid-column:1/-1;width:50%;margin:auto}
 @media (max-width:760px){
 .sk-top{padding:16px 18px;font-size:12px}
-.sk-open{--g:min(66vw,50svh)}
-.sk-br{height:calc(var(--g)*1.75)}
+.sk-open{--y0:9%;--y1:90%;--a:21.5%;--s:11%;--t:7%;height:auto;min-height:0;padding-bottom:88px}
+.sk-wall{position:relative;width:216vw;transform:translateX(-52%)}
 .sk .sk-ft{left:18px;right:18px;bottom:20px}
 .sk-two{grid-template-columns:1fr}.sk-two img:only-child{width:100%}
 }
-@media (prefers-reduced-motion:reduce){.sk-br i,.sk .sk-br img{animation:none}}
+@media (prefers-reduced-motion:reduce){.sk-wall i{animation:none}}

@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-29 — [solidcore]: You go here
-- New campaign for the spec page. The brackets are empty until a body fills them: an opening where a body pushes the brackets apart, four posters, a billboard and a studio door. No explanations. The old copy, "Stronger for ___" posts, email, stair wrap and "What I kept from them" are off the page. The old sc2 images stay in images/.
-- The people are AI-generated photos cut out in black and white. Art comes from tools/spec/solidcore/ (art.html, render.js; cut.py made the cutouts). The opening is CSS only and stays still with reduced motion.
+## 2026-12-30 — [solidcore]: You go here
+- New campaign for the spec page, built on two things solidcore owns: the brackets and the numbered lines on its mat. An opening with brackets painted on a wall behind real arms, four posters, a billboard, a subway floor and a bus stop. No explanations. The old copy, "Stronger for ___" posts, email, stair wrap and "What I kept from them" are off the page. The old sc2 images stay in images/.
+- All photos are real, from Unsplash; credits and rebuild steps are in tools/spec/solidcore/README.md. The opening is CSS only and stays still with reduced motion.
 - To undo: `git revert` the commits in this pull request.
 
 ## 2026-12-29 — "Next" on case pages is text only
