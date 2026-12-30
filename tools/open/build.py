@@ -36,7 +36,12 @@ def page(path, title, desc, main, og="images/og-v4.jpg", here="", foot=True, hea
     nav = [("work", up + "#work" if path != "index.html" else "#work"), ("about", up + "about/"), ("essays", up + "writing/")]
     li = "".join(f'<li><a href="{h}"{" aria-current=page" if n == here else ""}>{n}</a></li>' for n, h in nav)
     home = up or "./"
-    f = f'''<footer class="ft"><p>© 2026 daniel kang</p><ul><li class="in-hd"><a href="{up}about/">about</a></li><li class="in-hd"><a href="{up}writing/">essays</a></li><li><a href="{up}beyond/">beyond</a></li><li class="in-hd"><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><ul><li><a href="mailto:kangd4u@gmail.com">kangd4u@gmail.com</a></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><a href="https://github.com/dkang120" target="_blank" rel="noopener">github</a></li></ul></footer>'''
+    # Home ends on the billboard and Beyond on the film itself, so those two get the links without the train
+    train = path not in ("index.html", "beyond/index.html")
+    pic = f'''<figure class="ft__v"><video src="{up}media/train.mp4?v={v("media/train.mp4")}" poster="{up}images/train.webp?v={v("images/train.webp")}" width="1080" height="640" muted playsinline preload="none" aria-label="A painted country platform. A small red and cream train passes."></video></figure>''' if train else ""
+    said = f'<p><a href="{up}beyond/">Last Train, a 15-second film I made</a></p>' if train else "<p>© 2026 daniel kang</p>"
+    mail = '<li><button type="button" data-mail>copy email</button></li>' if path != "index.html" else ""  # Home has it on the billboard
+    f = f'''<footer class="ft{" ft--v" if train else ""}">{pic}<div class="ft__l">{said}<ul><li><a href="{up}about/">about</a></li><li><a href="{up}writing/">essays</a></li><li><a href="{up}beyond/">beyond</a></li></ul><ul><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li>{mail}<li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><a href="https://github.com/dkang120" target="_blank" rel="noopener">github</a></li></ul>{"<p>© 2026</p>" if train else ""}</div></footer>'''
     robots = '<meta name="robots" content="noindex">' if path == "404.html" else f'<link rel="canonical" href="{url}">'
     s = f'''<!doctype html>
 <html lang="en">
