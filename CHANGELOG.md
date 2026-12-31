@@ -14,7 +14,7 @@ Daniel: "make all changes", "push once done". The full list with reasons is sect
 - **Bloom**: the first two phone pictures are 900 wide and about 90 and 105 KB, so the first one shows in about 1.6 s on a slow phone (was 3.6 s in the same test). The pink is a touch darker (#D41E4D) and the credits are full strength, so cream text is 4.6:1. The PDF deck keeps the first pink.
 - tools/open/build.py now keeps the résumé number in step on the solidcore and Fieldnote pages.
 - Not done: the Home billboard picture needed no change (it measures 1.1 to 1.2 image pixels per screen pixel; the audit's 0.33 was a wrong measurement). The Fieldnote opening picture stays, because no larger original exists.
-- To undo: `git revert -m 1` the merge commit of this pull request.
+- To undo: `git revert` this commit.
 
 ## 2026-12-31 — Résumé: rebuilt from the independent audit
 - New one-page résumé with every audit edit applied and the facts Daniel confirmed: what Mai Mai and JC in Me are, 1,020 followers, 4 posts a week, monthly reports to the owner, "#1 of 8 sellers", "long-term plans", GPA 3.6, the ads line as 4.3% vs. 2.8%, and a second research line. The Klaviyo line and "Travel" are out.
