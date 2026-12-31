@@ -9,7 +9,7 @@ h2{font:900 1em/.9 Fr,Georgia,serif;letter-spacing:-.022em}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#111;padding:10px 16px}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.top{display:flex;justify-content:space-between;padding:12px 4vw}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 4vw}
 .top a{text-decoration:none;padding:10px 0}.top a:hover{text-decoration:underline;text-underline-offset:4px}
 .s{position:relative;overflow:hidden}
 .full img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -24,7 +24,7 @@ h2{font:900 1em/.9 Fr,Georgia,serif;letter-spacing:-.022em}
 .plan dl{padding-top:4vw;padding-bottom:4vw}.plan dt{font:900 1.6vw/1.1 Fr,Georgia,serif;margin-bottom:.6vw}.plan dd{font-size:1.4vw}
 .cd{display:flex;gap:28px;justify-content:space-between;align-items:baseline;padding:0 5vw 30px;font-size:16px}.cd span{font-size:12px;opacity:.9;text-align:right;margin-left:auto}.cd>a{white-space:nowrap}
 @media(max-width:760px){
-.top{padding:4px 20px}
+.top{padding:4px 20px;font-size:clamp(14px,4.3vw,17px)}
 .full img{aspect-ratio:4/5}.a img,.e img{object-position:50% 50%}
 .b img{aspect-ratio:1900/1294}.t img{aspect-ratio:2440/1800}
 .stop{grid-template-columns:1fr}

@@ -24,4 +24,5 @@ html .sk.is-ey{--b:#036CFF;background:#000!important}
 .sk-posts::-webkit-scrollbar{display:none}
 .sk main .sk-posts img{width:80vw;flex:none;scroll-snap-align:center}
 }
+@media (max-width:374px){.sk-top{white-space:normal}.sk-top a{white-space:nowrap}.sk-top span{text-align:right}}
 @media (prefers-reduced-motion:reduce){.sk .sk-first img{animation:none}}
