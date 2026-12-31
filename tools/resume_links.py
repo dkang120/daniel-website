@@ -11,7 +11,7 @@ LINKS = [
     ("225% of December sales quota", "fitness-19"),
     ("155K+ in 90 days", "jc-in-me"),
     ("3.2% click-through rate", "paid-social"),
-    ("13-week Klaviyo customer nurture sequence", "email"),
+    ("13-week Klaviyo email series", "email"),
 ]
 
 src, out = sys.argv[1:3]
