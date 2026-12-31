@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 — Résumé: Fitness 19 line
+- "Closed 35 memberships in December 2026..." replaces the line with 225% of quota, so the résumé matches the site.
+- To undo: `git revert` this commit, and change the line back in the Google Doc.
+
 ## 2026-12-31 — Fitness 19: December numbers
 - 35 memberships sold in December, #1 in the club. The target of 8 and the 225% are gone everywhere: there is no monthly quota. The "since September" total is out.
 - New link preview (og-v6.jpg) says "#1 in sales" instead of "225% of target".
