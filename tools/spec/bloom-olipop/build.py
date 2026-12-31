@@ -46,5 +46,5 @@ if __name__ == '__main__':
     h = re.sub(r'<link rel="preload" href="../../fonts/(?:heros|geist)[^>]*>\n', '', h)
     h = re.sub(r'<link rel="stylesheet" href="../../css/(?:site|spec)\.css[^>]*>\n', '', h)
     if 'css/bloom.css' not in h: h = h.replace('<script>', '<link rel="stylesheet" href="../../css/bloom.css?v=0">\n<script>', 1)
-    P.write_text(h+'<body>\n<a class="skip" href="#main">Skip to main content</a>\n<nav class="top" aria-label="Page"><a href="../../#work">← Work</a><p>Spec by Daniel Kang</p><a href="../../assets/Daniel-Kang-Resume.pdf?v=19" target="_blank" rel="noopener">résumé ↗</a></nav>\n<main id="main">\n'+'\n'.join(build('../../'))+'\n</main>\n</body>\n</html>\n')
+    P.write_text(h+'<body>\n<a class="skip" href="#main">Skip to main content</a>\n<nav class="top" aria-label="Page"><a href="../../#work">← Work</a><p>Spec by Daniel Kang</p><a href="../../assets/Daniel-Kang-Resume.pdf?v=20" target="_blank" rel="noopener">résumé ↗</a></nav>\n<main id="main">\n'+'\n'.join(build('../../'))+'\n</main>\n</body>\n</html>\n')
     pathlib.Path('/tmp/bloom-deck.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{T} · Daniel Kang</title><base href="file://{R}/"><link rel="stylesheet" href="css/bloom.css"><body class="deck"><main>{"".join(build("", True))}</main></body></html>')
