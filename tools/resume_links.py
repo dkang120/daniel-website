@@ -10,9 +10,8 @@ LINKS = [
     ("0 to 1,000+ members in nine months", "tmu-business-network"),
     ("35 memberships in December 2026", "fitness-19"),
     ("155K+ in 90 days", "jc-in-me"),
-    ("3.2% click-through rate", "paid-social"),
+    ("4.3% click-through rate", "paid-social"),
     ("166 TikToks and Reels", "video-research"),
-    ("13-week Klaviyo email series", "email"),
 ]
 
 src, out = sys.argv[1:3]
