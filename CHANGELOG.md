@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 — ModelLab ads, redesigned (preview, waiting on Daniel)
+- Paid social page: new section "Both ads, redesigned" with two new 4:5 ads, marked as not run yet. The original ads and every number are unchanged. Source in tools/spec/modellab-ads.
+- To undo: `git revert` this commit.
+
 ## 2026-12-31 — JC in Me: shorter Reel captions
 - Takes "Shared with ... other accounts" off both captions (Daniel).
 - To undo: `git revert` this commit.

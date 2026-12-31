@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const [s]=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
+for(const [n,h] of [['dip','market’s down 10%.<br>totally normal.'],['bf','everyone’s<br>spending today.']]){await p.goto('file:///tmp/w/ov.html');await p.evaluate(([n,h,s])=>{document.body.style.backgroundImage=`url(r/${n}${s}.png)`;document.querySelector('h1').innerHTML=h},[n,h,s]);await p.waitForTimeout(500);await p.screenshot({path:`r/${n}_ad${s}.png`})}await b.close()})()
