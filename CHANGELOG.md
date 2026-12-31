@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-31 — Audit edits
+- Home says "Open to social media marketing roles." instead of "Graduating May 2027." The graduation date stays in the bio and on About.
+- TMU: "members" is now "LinkedIn group members" wherever the 1,000+ shows. Mai Mai says "Planning a 6-month launch". Dr. K's line says where Daniel interned. Essay previews end on whole sentences.
+- [solidcore] and Bloom say "Spec by Daniel Kang" at the top. Bloom's dead Flickr link is gone. Home's Bloom row opens the page, not the PDF.
+- Home shows all three spec pictures at once (they used to open one at a time). Each plays its opening once.
+- Clicking the billboard copies the email address.
+- Fieldnote: upright tablets get the phone opening, and "Work" and the small grey text are easier to read.
+- About and the site's link preview use the Uji photo (images/about-uji.webp, og-v5.jpg). TMU has its own preview (og-tmu.jpg, est. 2025). og-v5.jpg says 225%: re-export it when the final December number is in.
+- To undo: `git revert` this commit.
+
 ## 2026-12-30 — Home: small billboard
 - The billboard is now a small picture at the end of the page, as wide as the column, instead of filling the screen. The sign says only "hiring? say hi." because the small lines were too small to read at this size.
 - To undo: `git revert` this commit.

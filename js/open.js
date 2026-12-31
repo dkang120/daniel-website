@@ -45,7 +45,7 @@
 
   /* closing billboard: fit the photo, name the company from ?for= */
   var bb = $('.bb'); if (bb) {
-    var bi = $('.bb__in'), bh = $('.bb__h span'), who = /[?&]for=([a-z0-9-]{2,24})(&|$)/i.exec(location.search);
+    var bi = $('.bb__in'), bh = $('.bb__h > span'), who = /[?&]for=([a-z0-9-]{2,24})(&|$)/i.exec(location.search);
     try { if (who) sessionStorage.setItem('for', who[1]); who = who ? who[1] : sessionStorage.getItem('for'); } catch (e) { who = who && who[1]; }
     var box = $('.bb__b'), fit = function () {
       bi.style.setProperty('--k', box.clientWidth / (innerWidth <= 600 ? 1750 : 3300));
@@ -55,19 +55,16 @@
     fit(); addEventListener('resize', fit); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit);
   }
 
-  /* campaign rows: one open at a time */
-  var os = $('.opens'); if (os) {
-    var rows = [].slice.call(os.children), pool = $('.opn--bl'), run = 0;
+  /* campaign rows: all three pictures show; each plays its opening once, as it comes on screen */
+  var os = $('.opens'); if (os && !calm && window.IntersectionObserver) {
+    var rows = [].slice.call(os.children), pool = $('.opn--bl'), hide = 'inset(100% 0 0)';
     var wave = function (l, p) { var a = [], n = 36, i; for (i = 0; i <= n; i++) a.push((i / n * 100).toFixed(1) + '% ' + (l + Math.sin(i / 3.4 + p) * 3 + Math.sin(i / 1.5 - p * 1.4) * 1.3).toFixed(2) + '%'); return 'polygon(' + a.join() + ',100% 101%,0 101%)'; };
-    var rise = function () { var id = ++run, t0 = 0; if (calm) return; requestAnimationFrame(function go(n) { if (id !== run) return; t0 = t0 || n; var t = (n - t0) / 1000, l = function (s, d) { return 108 - 120 * (1 - Math.pow(1 - clamp((t - s) / d), 3)); };
+    var rise = function () { var t0 = 0; requestAnimationFrame(function go(n) { t0 = t0 || n; var t = (n - t0) / 1000, l = function (s, d) { return 108 - 120 * (1 - Math.pow(1 - clamp((t - s) / d), 3)); };
       pool.style.setProperty('--w1', wave(l(.1, 1.5), t * 4)); pool.style.setProperty('--w2', wave(l(.5, 1.7), t * 3.4 + 1)); if (t < 2.3) requestAnimationFrame(go); else { pool.style.removeProperty('--w1'); pool.style.removeProperty('--w2'); } }); };
-    var show = function (li) { if (li.classList.contains('on')) return; rows.forEach(function (x) { x.classList.toggle('on', x === li); }); if (li.contains(pool)) rise(); };
-    rows.forEach(function (li) { li.addEventListener('mouseenter', function () { if (!phone.matches) show(li); }); li.addEventListener('focusin', function () { show(li); }); });
-    if (window.IntersectionObserver) {
-      var oe = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { oe.disconnect(); os.querySelectorAll('img').forEach(function (x) { x.loading = 'eager'; }); } }, { rootMargin: '900px' }); oe.observe(os);
-      if (!calm) { os.classList.add('pre'); var op1 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { op1.disconnect(); os.classList.remove('pre'); } }, { rootMargin: '0px 0px -38% 0px' }); op1.observe(os); }
-    }
-    var od = 0; addEventListener('scroll', function () { if (od || !phone.matches || os.contains(D.activeElement)) return; od = requestAnimationFrame(function () { od = 0; var y = os.getBoundingClientRect().top / innerHeight; if (y < 1 && y > -.6) show(rows[y > .4 ? 0 : y > .2 ? 1 : 2]); }); }, { passive: true });
+    rows.forEach(function (li) { li.classList.remove('on'); }); pool.style.setProperty('--w1', hide); pool.style.setProperty('--w2', hide);
+    var early = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { early.disconnect(); os.querySelectorAll('img').forEach(function (x) { x.loading = 'eager'; }); } }, { rootMargin: '900px' }); early.observe(os);
+    var seen = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) return; seen.unobserve(x.target); var li = x.target.parentNode.parentNode; li.classList.add('on'); if (li.contains(pool)) rise(); }); }, { threshold: .25 });
+    os.querySelectorAll('.opn').forEach(function (x) { seen.observe(x); });
   }
 
   /* photos of daniel: click through */
@@ -97,6 +94,13 @@
 
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-mail]'); if (!b) return;
+    if (b.classList.contains('bb__b')) {                      /* the billboard answers on the board itself */
+      var h = $('.bb__h', b), tell = $('#bb-say'), sign = function (m, said) { if (!h._was) { h._was = h.innerHTML; h._fs = h.style.fontSize; } h.innerHTML = m; h.style.fontSize = ''; if (h.offsetWidth > 1500) h.style.fontSize = Math.floor(350 * 1500 / h.offsetWidth) + 'px'; tell.textContent = said; clearTimeout(b._t); b._t = setTimeout(function () { h.innerHTML = h._was; h.style.fontSize = h._fs; h._was = ''; tell.textContent = ''; }, 2600); };
+      var fail = function () { sign('kangd4u<br>@gmail.com', 'kangd4u@gmail.com'); };
+      if (navigator.clipboard) navigator.clipboard.writeText('kangd4u@gmail.com').then(function () { sign('email<br>copied.', 'Email copied'); }, fail); else fail();
+      try { posthog.capture('email_copied', { from: 'billboard' }); } catch (x) {}
+      return;
+    }
     var say = function (x) { var was = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = x; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = was; }, 2200); };
     if (navigator.clipboard) navigator.clipboard.writeText('kangd4u@gmail.com').then(function () { say('copied'); }, function () { say('kangd4u@gmail.com'); }); else say('kangd4u@gmail.com');
     try { posthog.capture('email_copied'); } catch (x) {}
