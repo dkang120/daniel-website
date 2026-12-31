@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 — JC in Me: shorter Reel captions
+- Takes "Shared with ... other accounts" off both captions (Daniel).
+- To undo: `git revert` this commit.
+
 ## 2026-12-31 — Résumé: rewritten for social media marketing
 - Marketing and sales are separate sections, JC in Me sits above TMU, and results follow "did X, measured by Y, by doing Z". Objection handling, the Mai Mai benchmarks, the $4.99 subscription, the AI workflow line and the 2023 Dean's List are out. The 166-video study is in and links to its page.
 - Exported from the Google Doc "Daniel Kang Resume - Website (Dec 28 2026)", links re-added with tools/resume_links.py.
