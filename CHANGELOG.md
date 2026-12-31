@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-31 — Fitness 19: December numbers
-- 35 memberships sold in December, #1 in the club. The target of 8 and the 225% are gone everywhere: there is no monthly quota. The "since September" total is out until Daniel confirms it.
+- 35 memberships sold in December, #1 in the club. The target of 8 and the 225% are gone everywhere: there is no monthly quota. The "since September" total is out.
 - New link preview (og-v6.jpg) says "#1 in sales" instead of "225% of target".
 - To undo: `git revert` this commit.
 
