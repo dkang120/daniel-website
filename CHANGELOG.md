@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — Fitness 19: share of the club's sales
+- Résumé, Fitness 19 page and Home say about 1 in 4 of the club's new memberships in December were Daniel's. The résumé and the page add a 48% long-term commitment rate against 27% for the club. Both come from the report through Dec 30.
+- "Top club" moves from its own stat into the "~1 in 4" caption.
+- To undo: `git revert` this commit, and restore the earlier version in the Google Doc's version history.
+
 ## 2026-12-31 — JC in Me: shorter Reel captions
 - Takes "Shared with ... other accounts" off both captions (Daniel).
 - To undo: `git revert` this commit.
