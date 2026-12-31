@@ -1,6 +1,6 @@
 @font-face{font-family:Fr;src:url(../fonts/fraunces-black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:Lx;src:url(../fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--pk:#D92050;--cr:#FFF1DC}
+:root{--pk:#D41E4D;--cr:#FFF1DC}/* cream on this pink is 4.6:1; the deck keeps the first pink */
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--pk);-webkit-text-size-adjust:100%}
 body{font:500 17px/1.4 Lx,system-ui,sans-serif;color:var(--cr);overflow-x:clip}
@@ -22,7 +22,7 @@ h2{font:900 1em/.9 Fr,Georgia,serif;letter-spacing:-.022em}
 .plan .d{font:900 2vw/1 Fr,Georgia,serif;margin:2.2vw 0 .9vw}
 .plan ol ul{font-size:1.5vw;line-height:1.5}
 .plan dl{padding-top:4vw;padding-bottom:4vw}.plan dt{font:900 1.6vw/1.1 Fr,Georgia,serif;margin-bottom:.6vw}.plan dd{font-size:1.4vw}
-.cd{display:flex;gap:28px;justify-content:space-between;align-items:baseline;padding:0 5vw 30px;font-size:16px}.cd span{font-size:12px;opacity:.9;text-align:right;margin-left:auto}.cd>a{white-space:nowrap}
+.cd{display:flex;gap:28px;justify-content:space-between;align-items:baseline;padding:0 5vw 30px;font-size:16px}.cd span{font-size:12px;text-align:right;margin-left:auto}.cd>a{white-space:nowrap}
 @media(max-width:760px){
 .top{padding:4px 20px;font-size:clamp(14px,4.3vw,17px)}
 .full img{aspect-ratio:4/5}.a img,.e img{object-position:50% 50%}
@@ -38,7 +38,7 @@ h2{font:900 1em/.9 Fr,Georgia,serif;letter-spacing:-.022em}
 }
 /* the same sections as 16:9 slides */
 @page{size:1920px 1080px;margin:0}
-.deck{width:1920px;-webkit-print-color-adjust:exact}
+.deck{--pk:#D92050;width:1920px;-webkit-print-color-adjust:exact}
 .deck .s{width:1920px;height:1080px;break-after:page}.deck .s:last-child{break-after:auto}
 .deck .full img{height:1080px}
 .deck .stop img{height:1080px;aspect-ratio:auto;object-position:46% 60%}
@@ -48,4 +48,4 @@ h2{font:900 1em/.9 Fr,Georgia,serif;letter-spacing:-.022em}
 .deck .plan ol,.deck .plan dl{gap:56px;padding:0 96px}
 .deck .plan h2{font-size:104px;margin-top:70px}.deck .plan .d{font-size:46px;margin:46px 0 18px}.deck .plan ol ul{font-size:34px}
 .deck .plan dl{padding-top:84px}.deck .plan dt{font-size:32px;margin-bottom:10px}.deck .plan dd{font-size:27px}
-.deck .cd{position:absolute;inset:auto 0 0;padding:0 96px 34px}.deck .cd span{font-size:16px;margin:0;text-align:left}
+.deck .cd{position:absolute;inset:auto 0 0;padding:0 96px 34px}.deck .cd span{font-size:16px;margin:0;text-align:left;opacity:.9}

@@ -9,6 +9,7 @@ CREDIT = ('Photos, edited: “Life Really Is This” by <a href="https://www.fli
 PLAN = [('Shirley You Jest', 'May 28', ['The pool', 'Billboards', 'Bus stops']),
         ('Plus One', 'June 11', ['Bloom towels', 'Instagram posts']),
         ('Three’s Company', 'June 25', ['Billboards', 'Paid Stories'])]
+MV = {'above-m': '?v=2', 'eye-m': '?v=2'}  # phone files remade smaller Dec 31; raise when a file changes, the site's cache keeps old ones for hours
 FACTS = [('Who', 'Women 18 to 30'), ('Where to buy', 'Walmart, through the Stories button'), ('What to measure', 'Store-locator taps, saves and first-time buyers')]
 def build(b, deck=False):
     """b = path prefix back to the site root. The deck uses the full-quality art, the page the WebP."""
@@ -18,7 +19,7 @@ def build(b, deck=False):
             return f'<img src="file://{o}" alt="{alt}">'
         w, h = Image.open(R/f'images/bloom-{n}.webp').size
         im = f'<img src="{b}images/bloom-{n}.webp" alt="{alt}" width="{w}" height="{h}"{' loading="lazy"' if lazy else ' fetchpriority="high"'}>'
-        return f'<picture><source media="(max-width:760px)" srcset="{b}images/bloom-{m}.webp">{im}</picture>' if m else im
+        return f'<picture><source media="(max-width:760px)" srcset="{b}images/bloom-{m}.webp{MV.get(m, "")}">{im}</picture>' if m else im
     plan = ''.join(f'<li><h2>{t.replace('Shirley ','Shirley<br>').replace(' Company','<br>Company')}</h2><p class="d">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in w)}</ul></li>' for t, d, w in PLAN)
     facts = ''.join(f'<div><dt>{a}</dt><dd>{x}</dd></div>' for a, x in FACTS)
     tab = '' if deck else ' tabindex="0"'

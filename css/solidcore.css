@@ -17,12 +17,12 @@ html .sk.is-ey{--b:#036CFF;background:#000!important}
 .sk main .sk-posts img{width:min(33.33%,420px)}
 .sk-posts:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 @media (max-width:760px){
-.sk-top{padding:16px 18px;font-size:12px}
+.sk-top{padding:16px 18px;font-size:12px;gap:14px;align-items:center}.sk-top span{white-space:normal;text-align:center;text-wrap:balance}
 .sk-first{height:auto;min-height:0}
 .sk .sk-first img{height:auto}
 .sk-posts{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 10vw;scrollbar-width:none}
 .sk-posts::-webkit-scrollbar{display:none}
 .sk main .sk-posts img{width:80vw;flex:none;scroll-snap-align:center}
 }
-@media (max-width:374px){.sk-top{white-space:normal}.sk-top a{white-space:nowrap}.sk-top span{text-align:right}}
+@media (max-width:374px){.sk-top{white-space:normal}.sk-top a{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.sk .sk-first img{animation:none}}

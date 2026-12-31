@@ -1,5 +1,5 @@
 """Builds Home, About, Essays, Beyond, 404 and the six case pages from one place. Run: python3 tools/open/build.py
-Needs only css/open.css and js/open.js. [solidcore], Fieldnote and Bloom are independent pages and are not touched."""
+Needs only css/open.css and js/open.js. [solidcore], Fieldnote and Bloom are independent pages; only the résumé link on the first two is kept in step (last lines)."""
 import hashlib, json, pathlib, re, subprocess
 from PIL import Image
 R = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -250,4 +250,7 @@ life = [("ramallah", "Two people talking in the shade of a workshop on a Ramalla
 L = [cell(f"images/life-{n}.webp", a, f"<b>{t}</b><span>{x}</span>", eager=i < 2) for i, (n, a, t, x) in enumerate(life)]
 page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><div class="by"><h1 class="pg__h">beyond</h1><p class="t">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p>{row(*L[:3], cls="")}{row(*L[3:], cls="")}<figure class="by__f"><video src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" width="1080" height="1920" controls playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video><figcaption class="s"><b>Last Train</b><span>A 15-second film I made. Best with sound.</span></figcaption></figure></div></main>')
 page("404.html", "Page not found — Daniel Kang", "This page moved or never existed.", f'<main class="w pg nf" id="main" tabindex="-1"><h1 class="pg__h">this page moved or never existed.</h1><p class="me__l"><a class="u" href="/#work">see the work</a><a class="u" href="/{CV}" target="_blank" rel="noopener">résumé</a><a class="u" href="/">home</a></p></main>')
+# [solidcore] and Fieldnote are hand-made pages that link the résumé too: keep its number the same as CV
+for p in ("work/solidcore/index.html", "work/fieldnote/index.html"):
+    f = R / p; f.write_text(re.sub(r"assets/Daniel-Kang-Resume\.pdf\?v=\d+", CV, f.read_text()))
 print("built")
