@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — Fitness 19: December numbers
+- 35 memberships sold in December, #1 in the club. The target of 8 and the 225% are gone everywhere: there is no monthly quota. The "since September" total is out until Daniel confirms it.
+- New link preview (og-v6.jpg) says "#1 in sales" instead of "225% of target".
+- To undo: `git revert` this commit.
+
 ## 2026-12-31 — Résumé: two lines
 - TMU says "LinkedIn group"; ModelLab says "built a 13-week Klaviyo email series". Exported from the Google Doc "Daniel Kang Resume - Website (Dec 28 2026)", links re-added with tools/resume_links.py.
 - To undo: `git revert` this commit, and change the lines back in the Google Doc.
