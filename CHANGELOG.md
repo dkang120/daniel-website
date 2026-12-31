@@ -4,7 +4,7 @@
 - New one-page résumé with every audit edit applied and the facts Daniel confirmed: what Mai Mai and JC in Me are, 1,020 followers, 4 posts a week, monthly reports to the owner, "#1 of 8 sellers", "long-term plans", GPA 3.6, the ads line as 4.3% vs. 2.8%, and a second research line. The Klaviyo line and "Travel" are out.
 - The recruiting line says "Called", not "Cold-called": those students had already asked the school for information.
 - TMU: 1,300 is the LinkedIn group's member count today, not engagements. The engagements claim is gone; the line reads "0 to 1,000+ members in nine months (1,300 today)".
-- Exported from a new Google Doc named "Daniel Kang Resume" (the Dec 28 doc is untouched and holds the previous version). tools/resume_links.py now links five results; the email page link is gone with its line. CV is ?v=22.
+- Exported from a new Google Doc named "Daniel Kang Resume" (the Dec 28 doc is untouched and holds the previous version). tools/resume_links.py now links five results; the email page link is gone with its line. CV is ?v=23 (22 was opened before the deploy finished, so the old file got cached under it; after a merge, wait for a page to show the new number before opening the PDF link).
 - To undo: `git revert` this commit. The previous résumé is still the Google Doc "Daniel Kang Resume - Website (Dec 28 2026)".
 
 ## 2026-12-31 — Fitness 19: share of the club's sales
