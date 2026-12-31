@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 — Fitness 19: report card results
+- Adds #1 in the club for introductory personal training sales, and that the club is its district's top club for memberships. The district ranking is the club's, not Daniel's.
+- To undo: `git revert` this commit.
+
 ## 2026-12-31 — Résumé: Fitness 19 line
 - "Closed 35 memberships in December 2026..." replaces the line with 225% of quota, so the résumé matches the site.
 - To undo: `git revert` this commit, and change the line back in the Google Doc.
