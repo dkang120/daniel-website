@@ -8,7 +8,7 @@ import pymupdf
 SITE = "https://hidanielkang.com/work/{}/?utm_source=resume"
 LINKS = [
     ("0 to 1,000+ members in nine months", "tmu-business-network"),
-    ("225% of December sales quota", "fitness-19"),
+    ("35 memberships in December 2026", "fitness-19"),
     ("155K+ in 90 days", "jc-in-me"),
     ("3.2% click-through rate", "paid-social"),
     ("13-week Klaviyo email series", "email"),
