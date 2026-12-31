@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 — Résumé: two lines
+- TMU says "LinkedIn group"; ModelLab says "built a 13-week Klaviyo email series". Exported from the Google Doc "Daniel Kang Resume - Website (Dec 28 2026)", links re-added with tools/resume_links.py.
+- To undo: `git revert` this commit, and change the lines back in the Google Doc.
+
 ## 2026-12-31 — Audit edits
 - Home says "Open to social media marketing roles." instead of "Graduating May 2027." The graduation date stays in the bio and on About.
 - TMU: "members" is now "LinkedIn group members" wherever the 1,000+ shows. Mai Mai says "Planning a 6-month launch". Dr. K's line says where Daniel interned. Essay previews end on whole sentences.
