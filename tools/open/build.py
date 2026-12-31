@@ -30,7 +30,7 @@ def row(*cells, cls="row--s sw", tag="div", label=""):
     if tag == "ul" and label: t = f' tabindex="0" aria-label="{label}"'
     return f'<{tag} class="row {cls}"{t}>{"".join(cells)}</{tag}>'
 
-def page(path, title, desc, main, og="images/og-v5.jpg", here="", foot=True, head="", first=""):
+def page(path, title, desc, main, og="images/og-v6.jpg", here="", foot=True, head="", first=""):
     up = "../" * (path.count("/")) if path != "404.html" else "/"
     url = "https://hidanielkang.com/" + path.replace("index.html", "")
     nav = [("work", up + "#work" if path != "index.html" else "#work"), ("about", up + "about/"), ("essays", up + "writing/")]
@@ -72,7 +72,7 @@ def film(p, alt, name, note, href, r=None, media=None):
     m = media or img(p, alt, True).replace("fetchpriority=high", 'decoding="async"')
     return f'<li><a href="{href}" style="--r:{r or ratio(p)}">{m}<span class="s"><b>{name}</b><span>{note}</span></span></a></li>'
 buddy = '<video src="{}media/tile-ml-buddy.mp4?v=5" poster="{}images/tile-ml-buddy-still.webp?v=3" width="1088" height="960" muted loop playsinline preload="none" aria-label="A text conversation with the ModelLab investing buddy"></video>'
-sold = '<div class="tw" role="img" aria-label="December memberships: target 8, sold 18"><div style="--n:8"><p>target</p><b>8</b></div><div class="on" style="--n:18"><p>sold in December</p><b>18</b></div></div>'
+sold = '<div class="tw" role="img" aria-label="35 memberships sold in December, first in the club"><div style="--n:4"><p>in the club</p><b>#1</b></div><div class="on" style="--n:5"><p>sold in December</p><b>35</b></div></div>'
 strip = "".join([
     film("images/tile-jc-narrow.webp", "More than lip balm post for JC in Me, printed and laid on linen with lemons", "JC in Me", "155K+ organic views", "{}work/jc-in-me/"),
     film("images/case-tmu-1.webp", "Students and professionals talking at a TMU Business Network mixer", "TMU Business Network", "0 to 1,000+ in LinkedIn group", "{}work/tmu-business-network/"),
@@ -104,7 +104,7 @@ home = f'''<main class="hm" id="main" tabindex="-1">
 <section class="w wk" id="work" aria-labelledby="wk-h"><h2 class="vh" id="wk-h">Work</h2>
 {proj("p-jc", "JC in Me", "A local gift shop’s Instagram, grown to 155K+ organic views in 90 days.", "{}work/jc-in-me/", row(cell("images/case-jc-hero.webp", "More than lip balm post for JC in Me, printed and laid on linen with lemons")),
  '<figure class="qt"><blockquote>“He understood our brand voice and target audience rapidly, and every piece of content he created felt <span class="mk" data-t="completely true to who we are.">completely true to who we are.</span>”</blockquote><figcaption class="s">Leslie Bess, owner</figcaption></figure>', tile(("images/case-jc-3.webp", "More than lip balm post"), ("images/case-jc-2.webp", "Meet Leslie post, introducing the owner outside the shop")))}
-{proj("p-fitness19", "Fitness 19", "225% of my December membership target, and #1 in the club.", "{}work/fitness-19/", sold)}
+{proj("p-fitness19", "Fitness 19", "35 memberships sold in December, #1 in the club.", "{}work/fitness-19/", sold)}
 {proj("p-tmu", "TMU Business Network", "A student-professional network whose LinkedIn group went from zero to 1,000+ members in nine months.", "{}work/tmu-business-network/", row(cell("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")), ph=tile(("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")))}
 {proj("p-paid", "ModelLab", "Five Meta ads for my own product, on $23, to learn which worry gets the click and what happens after it.", "{}work/paid-social/", row(cell("images/tile-ml-hero.webp", "The ModelLab homepage: your own investing buddy, just text it")), ph=tile(("images/tile-ml-hero.webp", "The ModelLab homepage: your own investing buddy, just text it")))}
 </section>
@@ -118,7 +118,7 @@ home = f'''<main class="hm" id="main" tabindex="-1">
 <li><a href="{{}}work/email/"><span class="h">ModelLab email</span><span class="s">welcome series in Klaviyo</span></a></li></ul></div></section>
 <section class="bb w" id="contact" aria-label="Contact"><button class="bb__b" type="button" data-mail aria-label="Hiring? Say hi. Copy Daniel’s email"><span class="bb__in">{img("images/board-day.webp", "")}<span class="bb__f"><span class="bb__h"><span>hiring?</span><br>say hi.</span></span></span></button><p class="vh" id="bb-say" role="status"></p></section>
 </main>'''
-page("index.html", "Daniel Kang", "Daniel Kang: 155K+ organic views in 90 days, a LinkedIn group from 0 to 1,000+ members in 9 months, 225% of December sales quota. Social media marketing and sales in San Ramon, CA.", home, here="work",
+page("index.html", "Daniel Kang", "Daniel Kang: 155K+ organic views in 90 days, a LinkedIn group from 0 to 1,000+ members in 9 months, 35 gym memberships sold in December. Social media marketing and sales in San Ramon, CA.", home, here="work",
      head='<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}\n'
           '</script>\n'
           + (HERE / "person.html").read_text())
@@ -150,13 +150,13 @@ case("jc-in-me", "JC in Me", "Growing a local gift shop’s Instagram to 155K+ o
  + '<figure class="qq"><blockquote class="h">“He understood our brand voice and target audience rapidly, and every piece of content he created felt completely true to who we are.”</blockquote><figcaption class="s">Leslie Bess, owner of JC in Me</figcaption></figure>',
  ("Fitness 19", "../fitness-19/"), "JC in Me: a new visual identity, three content series and a Reels-led mix that brought a local gift shop 155K+ organic views in 90 days.", "images/og-jc.jpg")
 
-case("fitness-19", "Fitness 19", "Closing 225% of my December membership target.", ["Lead Service Specialist", "Sep 2026 – now", "Dublin, CA"],
- '<div class="bars" role="img" aria-label="December membership sales: target 8, actual 18"><div style="--w:44.45%"><span>target</span><b>8</b></div><div class="on" style="--w:100%"><span>sold</span><b>18</b></div></div>' + note("December membership sales, as of December 21, 2026.")
- + nums("nb--2", ("35", "total memberships sold since September"), ("#2→#1", "club sales rank, November to December"))
+case("fitness-19", "Fitness 19", "Selling 35 memberships in December, the most in the club.", ["Lead Service Specialist", "Sep 2026 – now", "Dublin, CA"],
+ '<div class="bars" role="img" aria-label="35 memberships sold in December"><div class="on" style="--w:100%"><span>sold in December 2026</span><b>35</b></div></div>'
+ + nums("nb--2", ("#2→#1", "club sales rank, November to December"))
  + sec("I ask what stopped them last time", "<p>On a tour I ask two things: what they’re training for, and what got in the way the last time they tried. Then I skip the list of machines and walk them through the gym in terms of that answer.</p><p>By the time we sit down, they’ve told me what they want. If something is still in the way, we work through it at the desk. When coaching fits the goal, I pitch personal training too, backed by my NASM certification.</p>",
    row(cell("images/tile-f19-desk.webp", "The front desk and gym floor at the Fitness 19 club"), cls="row--k"))
  + '<figure class="qq"><blockquote class="h">“Let’s get you set up so you can start this week.”</blockquote><figcaption class="s">How I close, once the tour has covered what they told me. <a class="u" href="../../writing/the-tour-is-the-pitch/">Read the essay</a></figcaption></figure>',
- ("TMU Business Network", "../tmu-business-network/"), "Membership sales at Fitness 19 in Dublin, CA: 18 sold in December against a target of 8, and from #2 to #1 in the club.", "images/og-f19.jpg")
+ ("TMU Business Network", "../tmu-business-network/"), "Membership sales at Fitness 19 in Dublin, CA: 35 sold in December, and from #2 to #1 in the club.", "images/og-f19.jpg")
 
 def growth(W, H, cls, fs):
     x = lambda m: round(m / 9 * W); y = lambda n: round(H - n / 1000 * (H - 60))
@@ -206,7 +206,7 @@ case("video-research", "AI Video Research Pipeline", "The most-viewed videos wer
  ("JC in Me", "../jc-in-me/"), "A study of 166 TikToks and Reels: none of the 20 most-viewed were in the top 20 by comment rate. How I sampled, measured and would use it.", "images/og-vr.jpg", title="Video Research")
 
 # ---------- about
-jobs = [("Growth Marketing Intern", "Mai Mai", "Planning a 6-month launch across 6 channels", "Dec 2026 – now", ""), ("Founder", "ModelLab", "Investing library + AI text buddy", "Nov 2026 – now", "../work/paid-social/"), ("Lead Service Specialist", "Fitness 19", "225% of December quota, #1 in club", "Sep 2026 – now", "../work/fitness-19/"), ("Social Media Manager", "JC in Me", "155K+ organic views", "Sep 2025 – Jun 2026", "../work/jc-in-me/"), ("Co-founder &amp; Director of Marketing", "TMU Business Network", "0 to 1,000+ in LinkedIn group", "Sep 2025 – May 2026", "../work/tmu-business-network/"), ("Student Recruitment Associate", "The Master’s University", "1,000+ cold calls, leads qualified", "Jan – Apr 2026", "")]
+jobs = [("Growth Marketing Intern", "Mai Mai", "Planning a 6-month launch across 6 channels", "Dec 2026 – now", ""), ("Founder", "ModelLab", "Investing library + AI text buddy", "Nov 2026 – now", "../work/paid-social/"), ("Lead Service Specialist", "Fitness 19", "35 sold in December, #1 in club", "Sep 2026 – now", "../work/fitness-19/"), ("Social Media Manager", "JC in Me", "155K+ organic views", "Sep 2025 – Jun 2026", "../work/jc-in-me/"), ("Co-founder &amp; Director of Marketing", "TMU Business Network", "0 to 1,000+ in LinkedIn group", "Sep 2025 – May 2026", "../work/tmu-business-network/"), ("Student Recruitment Associate", "The Master’s University", "1,000+ cold calls, leads qualified", "Jan – Apr 2026", "")]
 def job(r, c, k, d, h):
     t, e = (f'a href="{h}"', "a") if h else ("div", "div")
     return f"<li><{t}><b>{c}<em>{r}</em></b><span>{k}</span><i>{d}</i></{e}></li>"
