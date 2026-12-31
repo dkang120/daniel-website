@@ -8,6 +8,7 @@
 - Clicking the billboard copies the email address.
 - Fieldnote: upright tablets get the phone opening, and "Work" and the small grey text are easier to read.
 - About and the site's link preview use the Uji photo (images/about-uji.webp, og-v5.jpg). TMU has its own preview (og-tmu.jpg, est. 2025). og-v5.jpg says 225%: re-export it when the final December number is in.
+- JC in Me: two Reels play on the page (7-second silent clips) with their view counts, in place of two shop photos. The page no longer links to the shop's Instagram, and doesn't link to the Reels, at Daniel's request.
 - To undo: `git revert` this commit.
 
 ## 2026-12-30 — Home: small billboard
