@@ -28,3 +28,8 @@ The studio was cream and daylit. `relight.py` takes it down to near-black with b
 ## Rebuild
 The scripts use working folders under /tmp: photos in /tmp/rf (`B_<id>.jpg`, 3600px wide) and /tmp/w, art in /tmp/a. Order: `masks.py`, `relight.py plank|lunge|strap|kneel`, `grade-back.py`, `render-art.js`, `mask-man.py`, `scenes.py`, `render-phones.js`, `export.py`.
 Older campaigns are in git history (8f5b56a and before).
+
+## Touch-ups on the exported files (Dec 31, 2026)
+Two small fixes were made straight on the WebP files in `images/`, after export. Run them again only after a fresh export, and raise the `?v=` on those four files in `work/solidcore/index.html` when a file changes.
+- `soften-end.py`: the lit box behind the brackets on the closing picture (`sc8-end`, `sc8-end-tall`) now fades in from the dimmed area. It used to start on a hard line.
+- `unname-station.py`: paints the station name out of the dark band on the subway scene (`sc8-subway`, `sc8-subway-tall`). solidcore has no studio in that city.

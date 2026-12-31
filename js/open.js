@@ -1,9 +1,13 @@
-/* Opening, campaign rows, closing billboard, gallery, swipe dots, phone menu, email copy, video play. No layout depends on this file: without it the opening sits still and open. */
+/* Opening, campaign rows, closing billboard, gallery, swipe dots, phone menu, email copy, video play and pause, reading order on Home. No layout depends on this file: without it the opening sits still and open. */
 (function () {
   var D = document, R = D.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, p) { return (p || D).querySelector(s); }, clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   function sb() { R.style.setProperty('--sb', innerWidth - R.clientWidth + 'px'); }
+
+  /* Home on desktop shows the work before the bio (css order). Put the page in that order too, so Tab and screen readers follow what is on screen. Phones keep the bio first. */
+  var hm = $('.hm'), me = hm && $('.me', hm), wk = hm && $('.wk', hm), end = hm && $('.bb', hm);
+  if (me && wk && end) { var wide = matchMedia('(min-width:801px)'), place = function () { hm.insertBefore(me, wide.matches ? end : wk); }; place(); wide.addEventListener('change', place); }
 
   /* opening. Desktop: two lines part, the strip between them grows, then runs sideways as you scroll. Phone: the lines part once around a swipe. */
   var op = $('.op'), O = op && { st: $('.op__st'), a: $('.op__a'), b: $('.op__b'), s: $('.op__s'), r: $('.op__r'), hd: $('.hd') }, shut = 0, phone = matchMedia('(max-width:800px)'), still = true;
@@ -101,14 +105,26 @@
       try { posthog.capture('email_copied', { from: 'billboard' }); } catch (x) {}
       return;
     }
-    var say = function (x) { var was = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = x; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = was; }, 2200); };
+    var say = function (x) { var was = b.dataset.t || (b.dataset.t = b.textContent), name = b.dataset.n || (b.dataset.n = b.getAttribute('aria-label') || ''); if (!b.style.minWidth && !b.closest('.mn')) b.style.minWidth = b.offsetWidth + 'px'; b.textContent = x; if (name) b.setAttribute('aria-label', x === 'copied' ? 'Email address copied' : name); clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = was; if (name) b.setAttribute('aria-label', name); }, 2200); };
     if (navigator.clipboard) navigator.clipboard.writeText('kangd4u@gmail.com').then(function () { say('copied'); }, function () { say('kangd4u@gmail.com'); }); else say('kangd4u@gmail.com');
     try { posthog.capture('email_copied'); } catch (x) {}
   });
 
   if (window.IntersectionObserver) {
-    var mk = $('.mk'); if (mk && !calm) { mk.classList.add('wt'); var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { mo.disconnect(); setTimeout(function () { mk.classList.remove('wt'); }, 450); } }, { rootMargin: '0px 0px -22% 0px' }); mo.observe(mk); }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { var v = x.target; if (x.isIntersecting && !calm) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }, { rootMargin: '10%' });
-    D.querySelectorAll('video:not([controls]):not(.fm__v)').forEach(function (v) { io.observe(v); });
+    var mk = $('.mk'); if (mk && !calm) {
+      mk.classList.add('wt'); var at = mk.getBoundingClientRect(), wipe = function (ms) { setTimeout(function () { mk.classList.remove('wt'); }, ms); };
+      if (at.top < innerHeight && at.bottom > 0) wipe(1100);   /* already on screen when the page opens (tall, narrow windows): don't wait for a scroll */
+      else { var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { mo.disconnect(); wipe(450); } }, { rootMargin: '0px 0px -22% 0px' }); mo.observe(mk); }
+    }
   }
+
+  /* clips: they play while on screen. A tap on the clip or on its button pauses and plays. With reduced motion they show their first frame and wait for a tap. */
+  var clips = D.querySelectorAll('video:not([controls]):not(.fm__v)'), start = function (v) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); };
+  var io = window.IntersectionObserver && new IntersectionObserver(function (es) { es.forEach(function (x) { var v = x.target; v._in = x.isIntersecting; if (v._in && !calm && !v._off) start(v); else if (!v._in) v.pause(); }); }, { rootMargin: '10%' });
+  clips.forEach(function (v) {
+    var b = D.createElement('button'), set = function () { b.textContent = v.paused ? 'play' : 'pause'; b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' the clip'); };
+    var flip = function () { if (v.paused) { v._off = false; start(v); } else { v._off = true; v.pause(); } };
+    b.type = 'button'; b.className = 'pp'; b.addEventListener('click', flip); v.addEventListener('click', flip); v.addEventListener('play', set); v.addEventListener('pause', set); set();
+    v.after(b); if (io) io.observe(v);
+  });
 })();

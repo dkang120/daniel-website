@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-31 — Site: edits from the independent audit
+Daniel: "make all changes", "push once done". The full list with reasons is section 17 of the audit report.
+- **JC in Me**: role line names the work (strategy, filming, editing, captions, community, reporting). New sentences on the weekly series, the tools, replies and the monthly report. The chart note gives the dates (March to June 2026) and links the Insights screenshot, which also sits under the numbers. "+401%" says what it is measured against (about 31,000 views in the 90 days before). The closing quote is a different line from the owner's letter, so Home's quote isn't repeated. Reel captions add likes and comments and "made on a return visit". The two posts sit in frames. Clips have a play and pause button and wait for a tap when motion is reduced.
+- **Home**: tab title is "Daniel Kang, social media marketer". The ModelLab tile shows the two ads. "13-week email series in Klaviyo". On desktop the bio links come after the work for keyboards and screen readers too, matching what is on screen. The quote highlight runs even when it is already on screen at load.
+- **Every page**: the email button shows the address itself and still copies it. The GitHub link is out of the footer and the page data. Phone links in the bio and on About are 44 pixels tall. Sitemap dates are Dec 31.
+- **About**: opens "social media marketer, closer, and matcha regular". JC in Me and TMU come before Fitness 19. Skills follow the résumé (Framer is out). The recruiting row says "calls to leads", never cold calls.
+- **TMU**: third number is "1,300 members in the group today". The "1,300+ engagements" claim is gone: 1,300 is the member count. Daniel confirmed nine months and one or two events a week averaging 20. New link preview picture (og-tmu.jpg).
+- **Fitness 19**: 48% is "chose a long-term membership over month-to-month, against 27% for the club". New link preview picture (og-f19.jpg). Both previews come from tools/open/og.js.
+- **Email page and essays**: one-line summary on the email page, "104 million views between them", "updated Dec 31" on the tour essay, Beyond's heading is "beyond".
+- **solidcore**: résumé link in the top bar. The lit box on the closing picture fades in. The station name is painted out of the subway scene. Scripts and a note are in tools/spec/solidcore.
+- **Fieldnote**: résumé link in the top bar. Phone labels are 12 pixels. "Concept / Daniel Kang" shows on phones.
+- **Bloom**: the first two phone pictures are 900 wide and about 90 and 105 KB, so the first one shows in about 1.6 s on a slow phone (was 3.6 s in the same test). The pink is a touch darker (#D41E4D) and the credits are full strength, so cream text is 4.6:1. The PDF deck keeps the first pink.
+- tools/open/build.py now keeps the résumé number in step on the solidcore and Fieldnote pages.
+- Not done: the Home billboard picture needed no change (it measures 1.1 to 1.2 image pixels per screen pixel; the audit's 0.33 was a wrong measurement). The Fieldnote opening picture stays, because no larger original exists.
+- To undo: `git revert` this commit.
+
 ## 2026-12-31 — Résumé: rebuilt from the independent audit
 - New one-page résumé with every audit edit applied and the facts Daniel confirmed: what Mai Mai and JC in Me are, 1,020 followers, 4 posts a week, monthly reports to the owner, "#1 of 8 sellers", "long-term plans", GPA 3.6, the ads line as 4.3% vs. 2.8%, and a second research line. The Klaviyo line and "Travel" are out.
 - The recruiting line says "Called", not "Cold-called": those students had already asked the school for information.
