@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — About: one column, slightly taller than the window
+- On desktop the text is one column beside the photo, and the page scrolls a little instead of being locked to the window. Same words and type sizes. The phone layout is unchanged.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — New menu order
 - Menu and Home's links: work, recommendations, résumé, about, beyond, essays. The footer's pages follow the same order.
 - To undo: `git revert` this commit.
