@@ -6,59 +6,54 @@
 
   var phone = matchMedia('(max-width:800px)'), mouse = matchMedia('(hover:hover)'); sb(); addEventListener('resize', sb);
 
-  /* Home strip: three copies end to end, so it never runs out. It drifts by itself, waits under the pointer, and can be dragged, swiped or scrolled sideways.
-     The picture in the middle (or under the pointer) is lit: colour, caption, and a cut between its own pictures. Hovering a result brings its project over. */
-  var strip = $('.strip'); if (strip) (function () {
-    var track = strip.firstElementChild, set = [].slice.call(track.children), n = set.length, res = $('.res');
-    set.forEach(function (s) { s.draggable = false; });
+  /* Home strip: three copies end to end, so it never runs out. It runs by itself at one speed; nothing the visitor does moves or stops it, except a keyboard, which brings the focused picture to the middle.
+     The picture under the pointer (on a phone, the one in the middle) is lit: no filter, caption, and a cut between its own pictures. Reduced motion keeps the plain sideways scroll. */
+  var strip = $('.strip'); if (strip && !calm) (function () {
+    var PACE = 48, track = strip.firstElementChild, set = [].slice.call(track.children), n = set.length;
     var copy = function () { return set.map(function (s) { var c = s.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); return c; }); };
-    copy().forEach(function (c) { track.insertBefore(c, set[0]); }); copy().forEach(function (c) { track.appendChild(c); });
+    set.forEach(function (s) { s.draggable = false; });
+    copy().forEach(function (c) { c.draggable = false; track.insertBefore(c, set[0]); }); copy().forEach(function (c) { c.draggable = false; track.appendChild(c); });
     strip.classList.add('run');
-    var S = [].slice.call(track.children), x = 0, W = 0, lit = null, hover = null, drag = null, v = 0, go = null, last = 0, cut = 0;
-    var mid = function (s) { return s.offsetLeft + s.offsetWidth / 2; }, centre = function (k) { return mid(S[n + k]) - innerWidth / 2; };
+    var S = [].slice.call(track.children), x = 0, W = 0, lit = null, at = null, go = null, last = 0, cut = 0;
+    var mid = function (s) { return s.offsetLeft + s.offsetWidth / 2; };
     var size = function () { var w = S[n].offsetLeft - S[0].offsetLeft; if (W) x *= w / W; W = w; };
     var near = function (to) { return [to - W, to, to + W].sort(function (a, b) { return Math.abs(a - x) - Math.abs(b - x); })[0]; };
     var light = function (s) {
-      if (s === lit) return; var clip;
-      if (lit) { lit.classList.remove('lit'); if (clip = $('video', lit)) clip.pause(); var was = lit.querySelectorAll('img'); if (was.length > 1) [].forEach.call(was, function (e, i) { e.classList.toggle('on', !i); }); }
-      lit = s; cut = 0; s.classList.add('lit'); if (!calm && (clip = $('video', s))) { var p = clip.play(); if (p) p.catch(function () {}); }
+      if (s === lit) return;
+      if (lit) { lit.classList.remove('lit'); var was = lit.querySelectorAll('img'); if (was.length > 1) [].forEach.call(was, function (e, i) { e.classList.toggle('on', !i); }); }
+      lit = s; cut = 0; if (s) s.classList.add('lit');
+    };
+    /* the pictures move under a resting pointer, so the one below it is worked out on every frame */
+    var under = function () {
+      var key = $('.st:focus-visible', strip); if (key) return key;
+      if (!mouse.matches) { var c = x + innerWidth / 2; return S.reduce(function (a, b) { return Math.abs(mid(a) - c) <= Math.abs(mid(b) - c) ? a : b; }); }
+      if (!at) return null; var q = strip.getBoundingClientRect(); if (at.y < q.top || at.y > q.bottom) return null;
+      return S.filter(function (s) { var l = s.offsetLeft - x; return at.x >= l && at.x < l + s.offsetWidth; })[0] || lit;   /* in the gap between two, the last one stays */
     };
     function frame(t) {
       var d = Math.min(50, t - last) / 1000; last = t;
-      if (go !== null) { v = 0; x += (go - x) * (calm ? 1 : Math.min(1, d * 5)); if (Math.abs(go - x) < .5) go = null; }
-      else if (!drag) { x += v * d; v *= Math.pow(.04, d); if (!calm && !hover && !$('.res a:hover') && !$('.st:focus-visible', strip)) x += 22 * d; }
-      if (go === null) { var o = x; if (x < W * .5) x += W; if (x >= W * 1.5) x -= W; if (drag) drag.o += x - o; }
+      if (go !== null) { x += (go - x) * Math.min(1, d * 5); if (Math.abs(go - x) < .5) go = null; }
+      else { if (!$('.st:focus-visible', strip)) x += PACE * d; if (x < W * .5) x += W; if (x >= W * 1.5) x -= W; }
       track.style.transform = 'translate3d(' + -x + 'px,0,0)';
-      var c = x + innerWidth / 2; light(hover || S.reduce(function (a, b) { return Math.abs(mid(a) - c) <= Math.abs(mid(b) - c) ? a : b; }));
-      /* on a phone a picture can be half off the screen: its caption slides along to stay on it */
-      var cap = $('.cap', lit), at = lit.offsetLeft - x, edge = Math.min(innerWidth - 20 - cap.offsetWidth - at, Math.max(0, Math.min(lit.offsetWidth - cap.offsetWidth, 20 - at))); if (lit._cx !== edge) cap.style.left = (lit._cx = edge) + 'px';
-      var p = calm ? [] : lit.querySelectorAll('img'); if (p.length > 1) { cut += d; var k = Math.floor(cut / (hover === lit ? .75 : 1.6)) % p.length; if (p[k].complete) [].forEach.call(p, function (e, j) { e.classList.toggle('on', j === k); }); }
+      light(under());
+      if (lit) {
+        /* a picture can be half off the screen: its caption slides along to stay on it */
+        var cap = $('.cap', lit), off = lit.offsetLeft - x, edge = Math.min(innerWidth - 20 - cap.offsetWidth - off, Math.max(0, Math.min(lit.offsetWidth - cap.offsetWidth, 20 - off))); if (lit._cx !== edge) cap.style.left = (lit._cx = edge) + 'px';
+        var p = lit.querySelectorAll('img'); if (p.length > 1) { cut += d; var k = Math.floor(cut / (mouse.matches ? .9 : 1.6)) % p.length; if (p[k].complete) [].forEach.call(p, function (e, j) { e.classList.toggle('on', j === k); }); }
+      }
       requestAnimationFrame(frame);
     }
-    S.forEach(function (s) {
-      s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && mouse.matches && !drag) hover = s; });
-      s.addEventListener('pointerleave', function () { hover = null; });
-      s.addEventListener('focus', function () { if (s.matches(':focus-visible')) go = near(mid(s) - innerWidth / 2); });
-    });
+    addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') at = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    D.documentElement.addEventListener('pointerleave', function () { at = null; });
+    S.forEach(function (s) { s.addEventListener('focus', function () { if (s.matches(':focus-visible')) go = near(mid(s) - innerWidth / 2); }); });
     strip.addEventListener('scroll', function () { strip.scrollLeft = 0; });   /* a browser may scroll to a focused link by itself */
-    strip.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, o: x, t: e.timeStamp, l: e.clientX, m: 0 }; go = null; v = 0; });
-    addEventListener('pointermove', function (e) {
-      if (!drag) return; v = (drag.l - e.clientX) / Math.max(1, e.timeStamp - drag.t) * 1000; drag.l = e.clientX; drag.t = e.timeStamp; drag.m = Math.max(drag.m, Math.abs(e.clientX - drag.x));
-      if (drag.m > 4) { hover = null; strip.classList.add('drag'); x = drag.o + drag.x - e.clientX; }
-    });
-    var up = function (e) {
-      if (!drag) return; var m = drag.m; drag = null; strip.classList.remove('drag'); if (m <= 4) { v = 0; return; }
-      if (calm) v = 0;
-      var hold = function (c) { c.preventDefault(); c.stopPropagation(); }; strip.addEventListener('click', hold, true); setTimeout(function () { strip.removeEventListener('click', hold, true); }, 60);   /* a drag never opens a page */
-      if (e.pointerType === 'mouse' && mouse.matches) { var at = D.elementFromPoint(e.clientX, e.clientY); hover = at && at.closest('.st'); }
-    };
-    addEventListener('pointerup', up); addEventListener('pointercancel', up);
-    strip.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); go = null; x += e.deltaX; } }, { passive: false });
-    res.querySelectorAll('[data-k]').forEach(function (a) { a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') go = near(centre(+a.dataset.k)); }); });
-    addEventListener('resize', size); size(); x = centre(1);
+    addEventListener('resize', size); size(); x = mid(S[n + 1]) - innerWidth / 2;
     requestAnimationFrame(function (t) { last = t; frame(t); });
+    /* clips play while they are on screen */
+    var see = window.IntersectionObserver && new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return e.target.pause(); var p = e.target.play(); if (p) p.catch(function () {}); }); });
+    if (see) strip.querySelectorAll('video').forEach(function (v) { see.observe(v); });
     /* the second and third pictures of a project come once the page is in */
-    var more = function () { S.forEach(function (s) { var f = $('[data-more]', s); if (f && !calm) f.dataset.more.split(' ').forEach(function (u) { var i = new Image(); i.alt = ''; i.draggable = false; i.src = u; f.appendChild(i); }); }); };
+    var more = function () { S.forEach(function (s) { var f = $('[data-more]', s); if (f) f.dataset.more.split(' ').forEach(function (u) { var i = new Image(); i.alt = ''; i.draggable = false; i.src = u; f.appendChild(i); }); }); };
     if (D.readyState === 'complete') more(); else addEventListener('load', more);
   })();
 

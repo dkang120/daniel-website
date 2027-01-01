@@ -34,7 +34,7 @@ def row(*cells, cls="row--s sw", tag="div", label=""):
 def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, head="", first=""):
     up = "../" * (path.count("/")) if path != "404.html" else "/"
     url = "https://hidanielkang.com/" + path.replace("index.html", "")
-    nav = [("work", up + "work/"), ("about", up + "about/"), ("essays", up + "writing/")]
+    nav = [("work", up + "work/"), ("about", up + "about/"), ("essays", up + "writing/"), ("beyond", up + "beyond/")]
     li = "".join(f'<li><a href="{h}"{" aria-current=page" if n == here else ""}>{n}</a></li>' for n, h in nav)
     home = up or "./"
     # ways to reach Daniel first, then the pages in the header's order
@@ -60,7 +60,7 @@ def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, hea
 </head>
 <body>
 {first}<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><nav aria-label="Primary"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="ct"><button type="button" data-mail aria-label="Copy email address {MAIL}">email</button></li><li class="ct"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul><details class="mn"><summary aria-label="Menu"></summary><ul>{li}<li><a href="{up}beyond/">beyond</a></li><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="sm"><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li class="sm"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul></details></nav></header>
+<header class="hd"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><nav aria-label="Primary"><ul>{li}</ul><ul class="ct"><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">email</button></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul><details class="mn"><summary aria-label="Menu"></summary><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="sm"><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li class="sm"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul></details></nav></header>
 {main.replace("{}", up)}
 {f if foot else ""}
 </body>
@@ -76,22 +76,22 @@ photos = [("images/hero-2-2000.webp", "Daniel and a friend at Byodo-in temple in
 # travel photos: a row on desktop, a swipe on phones. They sit on About since Dec 31 2026 (Home got shorter).
 swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-position:{o}" ', 1) for p, a, c, o in photos], label="Travel photos", cls="sw")
 
-# ---------- home: one line, one strip of work and life, three results
-JS = '<script>document.documentElement.classList.add("js")</script>\n'   # black and white waits for the script that brings the colour
-# pictures (the first shows, js/open.js cuts through the rest), width to height, name, line, link. All are 760 px tall copies of pictures in images/.
+# ---------- home: one line, three results, one strip of work and life
+JS = '<script>document.documentElement.classList.add("js")</script>\n'   # the quiet filter waits for the script that lifts it
+# pictures (the first shows, js/open.js cuts through the rest), width to height, name, line, link, word for the link. All are 760 px tall copies of pictures in images/.
 STRIP = [
-    ("jc1 jc2 jc3", .8, "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/"),
-    ("ram1", .75, "Ramallah, Palestine", "Volunteering with kids and families", "beyond/"),
-    ("sc1 sc2 sc3", 1.776, "[solidcore]", "Campaign concept", "work/solidcore/"),
-    ("uji1 uji2", .75, "Uji, Japan", "Byodo-in, the temple on the 10 yen coin", "about/#travel"),
-    ("bl1 bl2 bl3", .8, "Bloom Nutrition", "Campaign concept", "work/bloom-spec/"),
-    ("sw1", 1.779, "Still Water Camps", "Pitch deck for a $20K ask", ""),
-    ("tm1 tm2 tm3", 1.5, "TMU Business Network", "0 to 1,000+ members in nine months", "work/tmu-business-network/"),
-    ("nara1", .75, "Nara, Japan", "The famous deer", "about/#travel"),
-    ("f191", 1.52, "Fitness 19", "#1 in the club, 35 memberships in December", "work/fitness-19/"),
-    ("MAI", .8, "Mai Mai", "Growth marketing intern, in progress", ""),
+    ("jc1 jc2 jc3", .8, "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/", "case study"),
+    ("ram1", .75, "Ramallah, Palestine", "Volunteering with kids and families", "beyond/", ""),
+    ("sc1 sc2 sc3", 1.776, "[solidcore]", "Campaign concept", "work/solidcore/", "see it"),
+    ("uji1", .75, "Uji, Japan", "Byodo-in, the temple on the 10 yen coin", "about/#travel", ""),
+    ("bl1 bl2 bl3", .8, "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
+    ("sw1", 1.779, "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
+    ("tm1 tm2 tm3", 1.5, "TMU Business Network", "0 to 1,000+ members in nine months", "work/tmu-business-network/", "case study"),
+    ("nara1", .75, "Nara, Japan", "The famous deer", "about/#travel", ""),
+    ("f191", 1.52, "Fitness 19", "#1 in the club, 35 memberships in December", "work/fitness-19/", "case study"),
+    ("MAI", .8, "Mai Mai", "Growth marketing intern, in progress", "", ""),
 ]
-def still(pics, r, name, line, href):
+def still(pics, r, name, line, href, go):
     st = lambda n: f'{{}}images/st-{n}.webp?v={v(f"images/st-{n}.webp")}'
     k, more = pics.split(), ""
     if pics == "MAI":
@@ -101,13 +101,14 @@ def still(pics, r, name, line, href):
         m = f'<img class="on{"" if k[1:] else " push"}" src="{st(k[0])}" alt="" decoding="async"{" fetchpriority=high" if k[0] == "ram1" else ""}>'
         if k[1:]: more = f' data-more="{" ".join(map(st, k[1:]))}"'
     t = f'a href="{{}}{href}"' if href else "span"
-    return f'<{t} class="st" style="--r:{r}"><span class="fr"{more}>{m}</span><span class="cap">{name}<i>{line}</i></span></{t.split()[0]}>'
-RES = [(0, "155K+ organic views in 90 days", "JC in Me", "work/jc-in-me/"), (8, "#1 in club membership sales", "Fitness 19", "work/fitness-19/"), (6, "0 to 1,000+ members", "TMU Business Network", "work/tmu-business-network/")]
+    return f'<{t} class="st" style="--r:{r}"><span class="fr"{more}>{m}</span><span class="cap">{name}<i>{line}</i>{f"""<span class="go">{go}</span>""" if go else ""}</span></{t.split()[0]}>'
+RES = [("155K+", "organic views in 90 days", "JC in Me", "work/jc-in-me/"), ("#1", "in club membership sales", "Fitness 19", "work/fitness-19/"), ("0 to 1,000+", "members in nine months", "TMU Business Network", "work/tmu-business-network/")]
 home = f'''<main class="hm" id="main" tabindex="-1">
-<h1><span class="vh">Daniel Kang, </span>social media marketer <b>who can sell.</b></h1>
-<p class="now">Growth Marketing Intern at Mai Mai. Bay Area, open to social media marketing roles.</p>
+<h1><span class="vh">Daniel Kang, </span><span class="l">social media </span><span class="l">marketer </span><span class="l">who can sell.</span></h1>
+<div class="top"><p class="now">Growth Marketing Intern at Mai Mai.<br>Bay Area, open to social media marketing roles.</p>
+<ul class="res">{"".join(f'<li><a href="{{}}{u}"><b>{a}</b>{b}<i>{c}</i></a></li>' for a, b, c, u in RES)}</ul></div>
 <section class="strip" aria-label="Work and life"><div class="track">{"".join(still(*x) for x in STRIP)}</div></section>
-<ul class="res">{"".join(f'<li><a data-k="{k}" href="{{}}{u}"><b>{a}</b>{b}</a></li>' for k, a, b, u in RES)}<li class="all"><a href="{{}}work/">all work</a></li></ul>
+<p class="all ph"><a class="go" href="{{}}work/">all work</a></p>
 </main>'''
 page("index.html", "Daniel Kang, social media marketer", "Daniel Kang: 155K+ organic views in 90 days, a LinkedIn group from 0 to 1,000+ members in 9 months, 35 gym memberships sold in December. Social media marketing and sales in San Ramon, CA.", home, foot=False,
      # until Jan 1 2027 the work sat on Home: old links to a project or to the billboard still find it
@@ -262,7 +263,7 @@ for i, k in enumerate(ks):
 # ---------- beyond
 life = [("ramallah", "Two people talking in the shade of a workshop on a Ramallah side street", "Neighborhood work, Ramallah", "Serving alongside local families and shop owners on a community service trip."), ("olives", "Walking in Jerusalem at sunset", "Mount of Olives, Jerusalem", "Walking through the old city at sunset on a service trip."), ("uji-bridge", "Daniel on a bridge in Uji", "Uji Bridge, Japan", "The river town that made Japan’s matcha famous."), ("cafe-hopping", "Matcha from Wabicha café", "Wabicha, Osaka", "Following matcha from its source to a modern Osaka tea bar."), ("yummy-matcha", "Daniel and friends with matcha and soft serve", "Soft serve, Palo Alto", "Field research on the matcha craze."), ("nara-deer", "Feeding deer in Nara", "Feeding the deer, Nara", "Over a thousand deer roam Nara Park, protected as a national natural monument.")]
 L = [cell(f"images/life-{n}.webp", a, f"<b>{t}</b><span>{x}</span>", eager=i < 2) for i, (n, a, t, x) in enumerate(life)]
-page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><div class="by"><h1 class="pg__h">beyond</h1><p class="t">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p>{row(*L[:3], cls="")}{row(*L[3:], cls="")}<figure class="by__f"><video src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" width="1080" height="1920" controls playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video><figcaption class="s"><b>Last Train</b><span>A 15-second film I made. Best with sound.</span></figcaption></figure></div></main>')
+page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><div class="by"><h1 class="pg__h">beyond</h1><p class="t">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p>{row(*L[:3], cls="")}{row(*L[3:], cls="")}<figure class="by__f"><video src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" width="1080" height="1920" controls playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video><figcaption class="s"><b>Last Train</b><span>A 15-second film I made. Best with sound.</span></figcaption></figure></div></main>', here="beyond")
 page("404.html", "Page not found — Daniel Kang", "This page moved or never existed.", f'<main class="w pg nf" id="main" tabindex="-1"><h1 class="pg__h">this page moved or never existed.</h1><p class="me__l"><a class="u" href="/work/">see the work</a><a class="u" href="/{CV}" target="_blank" rel="noopener">résumé</a><a class="u" href="/">home</a></p></main>')
 # [solidcore] and Fieldnote are hand-made pages that link the résumé too: keep its number the same as CV
 for p in ("work/solidcore/index.html", "work/fieldnote/index.html"):

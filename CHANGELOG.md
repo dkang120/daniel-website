@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-01 — Home, round 2: header, bigger line, color strip
+Daniel's notes on the new Home.
+- **Header on every page**: four columns, the same ones Home and Work stand on. Name, then work, about, essays and beyond in black, then résumé, email and LinkedIn in gray. One text size. The page you are on is underlined.
+- **Home**: the line is about 1.7 times bigger and fully black (three lines on a phone). The sentence under it is smaller. The three results moved from the bottom of the page to right under the line, number first.
+- **Strip**: runs by itself at about twice the speed (48 px a second, was 22) and nothing a visitor does moves it: no dragging, swiping, sideways scrolling or stopping under the pointer. All pictures are in color under one quiet filter (--q in css/open.css). The one under the pointer gets its full color back, with its caption and "case study" or "see it" when it has a page. Phones have no pointer, so the middle picture does this. Mai Mai's clip plays whenever it is on screen.
+- The Uji picture no longer cuts to the bridge photo, because the caption names the temple.
+- **Work**: same header columns, big title and quiet filter; project names are black.
+- Black is #000 on every page that uses css/open.css (was #0f0f0f).
+- A keyboard still stops the strip on the focused picture, and reduced motion still gets a plain sideways scroll.
+- Not tested in Safari.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — New Home (one strip) and a work page
 Daniel's direction: Home is a polished gallery of at most two screens, and everything else has its own work page. He saw both as a mockup first ("great lets push it").
 - **Home**: the line "social media marketer who can sell.", one drifting strip, and three results. One screen on desktop, about one and a quarter on a phone. The strip mixes results, campaign concepts and travel photos in black and white. The picture in the middle, or under the pointer, turns to color, shows its caption and cuts between its project's pictures. It drifts by itself, waits under the pointer, and can be dragged, swiped or scrolled sideways. Hovering a result brings that project over.

@@ -3,7 +3,7 @@
    Home and Work are strips that run off the screen; every other page keeps whole pictures.
    Phone: one column; every set of pictures is a swipe, every set of numbers is a short table. */
 @font-face{font-family:Heros;src:url(../fonts/heros-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--m:max(40px,calc((100vw - var(--sb,0px) - 1360px)/2));--g:20px;--hd:64px;--paper:#fcfcfb;--ink:#0f0f0f;--soft:#66666c;--line:#dededc;
+:root{--m:max(40px,calc((100vw - var(--sb,0px) - 1360px)/2));--g:20px;--hd:64px;--paper:#fcfcfb;--ink:#000;--soft:#66666c;--line:#dededc;
 --d:clamp(56px,5.7vw,92px);--h1:clamp(32px,3vw,46px);--h:clamp(22px,1.75vw,27px);--t:17px;--b:15.5px;--s:13.5px;--gap:clamp(80px,7.4vw,120px);--e:cubic-bezier(.2,.7,.1,1)}
 @media(max-width:1000px){:root{--m:32px}}
 @media(max-width:800px){:root{--m:20px;--g:12px;--hd:56px;--d:clamp(40px,13.2vw,84px);--h1:clamp(28px,7.9vw,40px);--h:22px;--t:17px;--b:15.5px;--gap:68px}}
@@ -21,11 +21,14 @@ img,video,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 @media(min-width:801px){.ph{display:none!important}}@media(max-width:800px){.ph{display:block}.dt{display:none!important}.g{display:block}}
 
 /* header */
-.hd{position:sticky;top:0;z-index:30;height:var(--hd);padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;background:var(--paper)}
-.hd a{padding:12px 0}.hd__l{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.035em}.hd__l svg{width:23px;height:23px;flex:none}
-.hd nav>ul{align-items:baseline}.hd .ct{font-size:12.5px;letter-spacing:-.01em}.hd .ct button{padding:12px 0}.hd .ct:not(.ct+.ct){margin-left:16px}.hd ul{display:flex;gap:26px;font-size:15px;letter-spacing:-.02em}.hd li :is(a,button){color:var(--soft);transition:color .2s}.hd li :is(a,button):hover,.hd [aria-current]{color:var(--ink)}
+/* four columns on desktop, the same ones Home and Work stand on: name, pages, (empty), ways to reach Daniel */
+.hd{position:sticky;top:0;z-index:30;height:var(--hd);padding:0 var(--m);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;align-items:center;background:var(--paper)}
+.hd nav{grid-column:2/5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}.hd nav>.ct{grid-column:3}.hd nav>ul{display:flex;align-items:center;gap:20px;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
+.hd a{padding:12px 0}.hd nav>ul :is(a,button){display:block;padding:12px 0;line-height:1.5}.hd__l{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.035em}.hd__l svg{width:23px;height:23px;flex:none}
+.hd nav>ul :is(a,button){color:var(--ink);transition:color .2s}.hd nav>ul.ct :is(a,button){color:var(--soft)}.hd nav>ul.ct :is(a,button):hover{color:var(--ink)}
+.hd nav>ul:not(.ct) a:hover,.hd nav>ul [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .mn{display:none}
-@media(max-width:800px){.hd nav>ul{display:none}.mn{display:block}.mn summary{list-style:none;cursor:pointer;padding:12px 0 12px 24px;font-size:16px;letter-spacing:-.02em}.mn summary::-webkit-details-marker{display:none}.mn summary::after{content:"menu"}.mn[open] summary::after{content:"close"}
+@media(max-width:800px){.hd,.hd nav{display:flex;justify-content:space-between}.hd nav>ul{display:none}.mn{display:block}.mn summary{list-style:none;cursor:pointer;padding:12px 0 12px 24px;font-size:16px;letter-spacing:-.02em}.mn summary::-webkit-details-marker{display:none}.mn summary::after{content:"menu"}.mn[open] summary::after{content:"close"}
 .mn>ul{position:fixed;inset:var(--hd) 0 0;background:var(--paper);display:block;padding:20px var(--m);overflow:auto}.mn li a,.mn li button{display:block;width:100%;text-align:left;padding:13px 0;font-size:28px;line-height:1.2;letter-spacing:-.04em;color:var(--ink)}.mn li.sm{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.mn li.sm~li.sm{border:0;margin:0;padding:0}.mn li.sm>*{font-size:17px;letter-spacing:-.02em;padding:10px 0}}
 
 /* rows: pictures keep their shape and share one height */
@@ -149,31 +152,33 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 
-/* Home: one line, one strip, three results. One screen on desktop, under two on a phone.
-   The strip drifts by itself; the picture in the middle (or under the pointer) is in colour with its caption, the rest wait in black and white. js/open.js runs it (.run); without it the strip is a plain sideways scroll with every caption showing. */
-.hm{--sh:clamp(240px,37vh,400px);--sg:10px;display:flex;flex-direction:column}
-.hm h1{font-size:clamp(30px,2.9vw,46px);line-height:1.1;letter-spacing:-.045em;color:#8a8a8f;padding:0 var(--m);margin-top:auto}.hm h1 b{font-weight:400;color:var(--ink)}
-.now{padding:12px var(--m) 0;color:var(--soft);font-size:15px}
-.strip{margin:44px 0 auto;min-height:calc(var(--sh) + 66px);overflow-x:auto}
-.strip.run{height:calc(var(--sh) + 66px);overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.strip.drag{cursor:grabbing}
+/* Home: one line, three results, one strip. One screen on desktop and close to it on a phone.
+   The strip runs by itself and takes no dragging or scrolling. Every picture is in colour under one quiet filter (--q); the one under the pointer (on a phone, the one in the middle) loses the filter and shows its caption.
+   js/open.js runs it (.run); without it, or with reduced motion, the strip is a plain sideways scroll in full colour with every caption showing. */
+:root{--q:saturate(.68) sepia(.08) contrast(.88) brightness(1.08)}
+.hm{--sh:clamp(230px,45vh,540px);--sg:10px;display:flex;flex-direction:column}
+.hm h1{font-size:clamp(44px,5.5vw,96px);line-height:1;letter-spacing:-.055em;padding:0 var(--m);margin:auto 0 0 -.05em;white-space:nowrap}
+.top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;padding:0 var(--m);margin-top:clamp(20px,3.4vh,36px)}
+.now{color:var(--soft);font-size:13px;line-height:1.45;padding:5px 12px 0 0}
+.res{grid-column:2/5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
+.res a{display:block;font-size:13px;line-height:1.45}.res b{display:block;font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.045em;margin-bottom:5px}.res i{display:block;font-style:normal;color:var(--soft)}
+@media(hover:hover){.res li{transition:opacity .35s}.res:has(a:hover) li:not(:hover){opacity:.35}}
+.strip{margin:clamp(24px,4.4vh,44px) 0 auto;min-height:calc(var(--sh) + 82px);overflow-x:auto}
+.strip.run{height:calc(var(--sh) + 82px);overflow:hidden;overflow:clip;user-select:none;-webkit-user-select:none}
 .track{display:flex;gap:var(--sg);width:max-content}.run .track{will-change:transform}
 .st{display:block;flex:none;width:calc(var(--sh)*var(--r));position:relative}.st:focus-visible{outline:0}.st:focus-visible .fr{outline:2px solid var(--ink);outline-offset:-5px;box-shadow:inset 0 0 0 7px var(--paper)}
 .fr{display:block;height:var(--sh);overflow:hidden;position:relative;background:#e9e9e7}
-.fr :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:filter .7s var(--e),transform 7s linear}.fr .on{opacity:1}
-.js :is(.st,.rw) :is(img,video,.nu){filter:grayscale(1) contrast(.94) brightness(1.04)}.js .lit :is(img,video,.nu){filter:none}.lit .push{transform:scale(1.05)}
-.cap{display:block;position:relative;padding-top:12px;width:max-content;max-width:330px;font-size:14px;line-height:1.4}.cap i{font-style:normal;display:block;color:var(--soft)}
-.run .cap{opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .5s var(--e)}.run .lit .cap{opacity:1;transform:none}
-.res{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;padding:0 var(--m) 32px}
-.res a{display:block;color:var(--soft);font-size:13.5px;transition:color .25s}.res b{display:block;font-weight:400;font-size:19px;line-height:1.25;letter-spacing:-.03em;color:var(--ink)}
-.res .all{text-align:right;align-self:end}.res .all a:hover{color:var(--ink)}
-@media(hover:hover){.res li{transition:opacity .35s}.res:has(a:hover) li:not(:hover){opacity:.35}}
+.fr :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:filter .45s var(--e),transform 7s linear}.fr .on{opacity:1}
+.js :is(.run .st,.rw) :is(img,video,.nu){filter:var(--q)}.js .lit :is(img,video,.nu){filter:none!important}.lit .push{transform:scale(1.05)}
+.cap{display:block;position:relative;padding-top:10px;width:max-content;max-width:330px;font-size:13.5px;line-height:1.4}.cap i{font-style:normal;display:block;font-size:13px;color:var(--soft)}.cap .go{display:block;font-size:13px}
+.run .cap{opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .5s var(--e)}.run .lit .cap{opacity:1;transform:none}
 
-/* Work: everything. One row per project, words left, its pictures in a strip that runs off the right edge. The row being read is in colour. */
-.wp{--sh:clamp(210px,30vh,300px);--sg:10px;--lb:290px}
-.wp h1{font-size:clamp(30px,2.9vw,46px);line-height:1.1;letter-spacing:-.045em;padding:0 var(--m);margin-top:clamp(36px,5vw,72px)}.wp h2{font-size:15px;color:var(--soft);padding:0 var(--m);margin:84px 0 -24px}
+/* Work: everything. One row per project, words left, its pictures in a strip that runs off the right edge. The pictures sit under the same quiet filter as on Home, and the row being read loses it. Its second column starts where the menu does. */
+.wp{--sh:clamp(210px,30vh,300px);--sg:10px;--lb:max(230px,calc((100vw - var(--sb,0px) - 2*var(--m) - 60px)/4))}
+.wp h1{font-size:clamp(44px,5.5vw,96px);line-height:1;letter-spacing:-.055em;padding:0 var(--m);margin-left:-.05em;margin-top:clamp(36px,5vw,72px)}.wp h2{font-size:15px;color:var(--soft);padding:0 var(--m);margin:84px 0 -24px}
 .rw{display:grid;grid-template-columns:minmax(0,var(--lb)) minmax(0,1fr);column-gap:20px;padding-left:var(--m);margin-top:56px}
 .rw>a{display:flex;flex-direction:column;align-items:flex-start;height:var(--sh);font-size:14px;line-height:1.45;color:var(--soft)}
-.rw h3{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin-bottom:8px;color:var(--ink);transition:color .5s}.js .rw:not(.lit) h3{color:var(--soft)}.rw b{font-weight:400;color:var(--ink);font-size:15.5px}
+.rw h3{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin-bottom:8px;color:var(--ink)}.rw b{font-weight:400;color:var(--ink);font-size:15.5px}
 .rw .go{margin-top:auto;color:var(--ink);transition:opacity .35s}.js .rw:not(.lit) a:not(:focus-visible) .go{opacity:0}
 .rs{display:flex;gap:var(--sg);height:var(--sh);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-right:var(--m);overscroll-behavior-x:contain;cursor:pointer}.rs::-webkit-scrollbar{display:none}.rs:focus-visible{outline-offset:2px}
 .rs>*{flex:none;height:100%;width:calc(var(--sh)*var(--r));max-width:none;object-fit:cover;background:#e9e9e7;transition:filter .7s var(--e)}
@@ -182,8 +187,8 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 .mo li>*{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-top:1px solid var(--line);color:var(--soft);font-size:14px}.mo li:last-child>*{border-bottom:1px solid var(--line)}.mo b{font-weight:400;font-size:18px;letter-spacing:-.03em;color:var(--ink);transition:transform .5s var(--e)}.mo div b{color:var(--soft)}
 @media(hover:hover){.mo a:hover b{transform:translateX(.28em)}}
 .wp .bb{padding:84px var(--m) clamp(40px,4vw,56px) calc(var(--m) + var(--lb) + 20px)}
-@media(max-width:800px){.hm{--sh:min(40svh,350px);--sg:8px}.hm h1{font-size:33px;margin-top:36px}.now{font-size:14.5px;padding-top:10px}.strip{margin:32px 0 0}
-.res{display:block;padding:26px var(--m) 28px}.res li{border-top:1px solid var(--line)}.res a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0}.res b{font-size:16px;order:-1}.res .all{text-align:left}
-.wp{--sh:250px;--sg:8px}.wp h1{font-size:33px;margin-top:36px}.wp h2{margin:64px 0 -14px}.rw{display:block;padding:0;margin-top:44px}.rw>a{height:auto;padding:0 var(--m) 14px}.rw h3{margin-bottom:4px}.rw .go{display:none}.rs{padding:0 var(--m)}
+@media(max-width:800px){.hm{--sh:min(42svh,350px);--sg:8px}.hm h1{font-size:min(14.2vw,64px);line-height:.98;margin-top:20px}.hm h1 .l{display:block}
+.top{display:block;margin-top:16px}.now{padding:0}.res{margin-top:22px;column-gap:12px}.res a{font-size:12.5px;line-height:1.35}.res b{font-size:min(5vw,22px)}.strip{margin:26px 0 0}.all{padding:4px var(--m) 28px;font-size:16px}.all a{display:inline-block;padding:10px 0}
+.wp{--sh:250px;--sg:8px}.wp h1{font-size:min(14.2vw,64px);margin-top:20px}.wp h2{margin:64px 0 -14px}.rw{display:block;padding:0;margin-top:44px}.rw>a{height:auto;padding:0 var(--m) 14px}.rw h3{margin-bottom:4px}.rw .go{display:none}.rs{padding:0 var(--m)}
 .add{display:block;margin-top:64px}.wp .add h2{margin:0 0 14px;padding:0}.mo li>*{display:block}.mo b{display:block}.wp .bb{padding:64px var(--m) 40px}}
 @media(prefers-reduced-motion:reduce){.lit .push{transform:none}}
