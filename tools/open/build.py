@@ -223,7 +223,7 @@ page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer
 <p>I graduate from The Master’s University in May 2027 with a B.A. in Interdisciplinary Studies (Business Marketing and Biology). I speak <b>English and Korean</b>, am a NASM-certified trainer, and make house music in FL Studio.</p>
 <p class="abt__m"><button class="u" type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></p></div>
 <figure>{img("images/about-portrait-seoul.webp", "Daniel from behind in a white Acne Studios jacket, taking a mirror photo in a fitting room", True)}<figcaption class="s">Seoul, South Korea</figcaption></figure></div>
-<section class="trv" id="travel"><a href="../beyond/"><h2>travel</h2><p>I love seeing the world through other people’s eyes.</p></a></section></main>''', here="about")
+<section class="trv" id="travel"><a href="../beyond/"><h2>travel</h2><p>Seeing the world through others’ eyes!</p></a></section></main>''', here="about")
 
 # ---------- recommendations: the letters, word for word. […] marks the one paragraph Daniel cut from Dr. K's
 RECS = [
