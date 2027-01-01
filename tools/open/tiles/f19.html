@@ -1,22 +1,23 @@
-<!doctype html><meta charset="utf-8"><!-- Laid out like the club's own report. Only Daniel's row has real figures; every other name and number is filler under a blur, so nothing can be recovered. -->
+<!doctype html><meta charset="utf-8"><!-- Daniel's December report card as a spreadsheet. Only Daniel's row has real figures; every other name and number is filler under a blur, so nothing can be recovered. -->
 <style>
-@font-face{font-family:Heros;src:url(../../../fonts/heros-regular.woff2)}
-*{box-sizing:border-box;margin:0}body{width:720px;height:720px;background:#f4f4f5;color:#1a1a1c;font:400 25px/1.1 Inter,Heros;letter-spacing:-.02em;display:flex;flex-direction:column;overflow:hidden}
-.top{padding:28px 30px 20px;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:end}.top h1{font-size:33px;line-height:1.12;font-weight:700;letter-spacing:-.025em}
-.f{border:1.5px solid #cfcfd4;border-radius:7px;background:#fff;padding:9px 13px 10px;font-size:20px;white-space:nowrap}.f i{display:block;font-style:normal;color:#6a6a72;font-size:17px;margin-bottom:5px}
-.p{margin:0 18px;background:#0b2a9c;border-radius:11px;padding:0 9px 12px;flex:none}.p h2{color:#fff;text-align:center;font-size:24px;font-weight:600;padding:12px 0 13px}
-.r{display:grid;grid-template-columns:1fr 88px 104px 104px 166px;background:#fff;height:44px;align-items:stretch;border-bottom:1px solid #d3d3d8}.r>*{display:flex;align-items:center;justify-content:flex-end;padding:0 12px;border-left:1px solid #d9d9de}.r>:first-child{justify-content:flex-start;border:0}
-.r.r.hd{background:#000;color:#fff;height:62px;font-size:19px;font-weight:600;line-height:1.15;text-align:right;border:0}.hd>*{border-color:#000!important}
-.me{height:70px;font-size:31px;font-weight:600;letter-spacing:-.03em;background:#fff}.me>:first-child{font-size:27px}
-.o:nth-of-type(odd){background:#f1f1f3}.g{background:#a3de84}.y{background:#f4e23c}.d{background:#d8352f}.o{font-size:22px}.o b{font-weight:400;filter:blur(6px);color:#333}
-.r.r.ft{background:#000;color:#fff;border:0;height:50px;font-weight:600}.ft>*{border-color:#000!important}
-.n{margin:auto 30px;display:flex;justify-content:space-between;font-size:18px;color:#6a6a72}
+*{box-sizing:border-box;margin:0}body{width:720px;height:720px;background:#c8102e;color:#1b1b1d;font:400 23px/1.1 Inter,Arial,sans-serif;letter-spacing:-.02em;padding:58px 44px;display:flex}
+.x{background:#fff;border-radius:12px;overflow:hidden;width:100%;display:flex;flex-direction:column;box-shadow:0 26px 50px -18px #3a000a99}
+.t{background:#1d6f42;color:#fff;height:50px;display:flex;align-items:center;padding:0 18px;font-size:21px;font-weight:600;flex:none}
+.fx{height:42px;display:flex;align-items:center;border-bottom:1px solid #c9ccd1;font-size:19px;flex:none}.fx>*{padding:0 14px;height:100%;display:flex;align-items:center}.fx b{font-weight:400;border-right:1px solid #c9ccd1;width:86px}.fx i{color:#7c8087;font-family:Georgia,serif;padding-right:4px}
+.g{display:grid;grid-template-columns:40px 1fr 82px 88px 94px 140px;grid-template-rows:30px 62px 74px;grid-auto-rows:1fr;flex:1;min-height:0}
+.g>*{border-right:1px solid #d4d7dc;border-bottom:1px solid #d4d7dc;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;min-width:0;white-space:nowrap}
+.c,.n{background:#f0f1f3;color:#5c6068;font-size:17px;justify-content:center!important;padding:0!important}.on{background:#cfe5d8;color:#1d6f42;font-weight:600}
+.a{justify-content:flex-start!important}.h{font-weight:600;font-size:19px;background:#fbe9ec;line-height:1.16;text-align:right;white-space:normal!important}
+.m{font-size:31px;font-weight:600;letter-spacing:-.035em}.m.a{font-size:25px;position:relative;box-shadow:inset 0 0 0 3px #1d6f42}.m.a::after{content:"";position:absolute;right:-4px;bottom:-4px;width:9px;height:9px;background:#1d6f42;border:1.5px solid #fff;z-index:1}
+.o b{font-weight:400;filter:blur(6px);color:#3a3a3e}
+.s{height:44px;background:#f0f1f3;display:flex;align-items:stretch;font-size:17px;color:#5c6068;flex:none}.s b{background:#fff;color:#1d6f42;font-weight:600;padding:0 20px;display:flex;align-items:center;border-bottom:3px solid #1d6f42;margin-left:42px}.s span{margin-left:auto;display:flex;align-items:center;padding-right:16px}
 </style>
-<div class="top"><h1>Team Member<br>Report Card</h1><div class="f"><i>Club</i>Fitness 19, Dublin</div><div class="f"><i>Dates</i>12/1 – 12/31/2026</div></div>
-<div class="p"><h2>Membership Report Cards</h2>
-<div class="r hd"><span>Name</span><span>New<br>Joins</span><span>% of<br>Club</span><span>ALT<br>%</span><span>Commitment<br>%</span></div>
-<div class="r me"><span>Daniel Kang</span><span>35</span><span>25%</span><span class="g">90%</span><span>48%</span></div>
-<div id="o" style="display:contents"></div>
-<div class="r ft"><span>Club</span><span></span><span>100%</span><span></span><span>27%</span></div></div>
-<div class="n"><span>Redrawn from the club’s December report</span><span>Coworkers blurred</span></div>
-<script>document.getElementById('o').outerHTML=[['Xxxxxx Xxxxx','g'],['Xxxx Xxxxx','y'],['Xxxx Xxxxxx','d'],['Xxxxx Xxxxx','g'],['Xxxx Xxxxxx','y'],['Xxxxxx Xxxx','g']].map(([n,c])=>`<div class="r o"><span><b>${n}</b></span><span><b>00</b></span><span><b>00.0%</b></span><span class="${c}"><b>00.0%</b></span><span><b>00.0%</b></span></div>`).join('')</script>
+<div class="x"><div class="t">Membership report card</div><div class="fx"><b>A2</b><i>fx</i><span>Daniel Kang</span></div>
+<div class="g" id="g"></div><div class="s"><b>December 2026</b><span>Redrawn, coworkers blurred</span></div></div>
+<script>
+const R=[['Xxxxx Xxxxx'],['Xxxx Xxxxx'],['Xxxx Xxxxxx'],['Xxxxx Xxxx'],['Xxxx Xxxxx'],['Xxxxx Xxxxx']];
+let h='<span class="c"></span>'+'ABCDE'.split('').map((c,i)=>`<span class="c${i?'':' on'}">${c}</span>`).join('');
+h+='<span class="n">1</span><span class="h a">Name</span><span class="h">New Joins</span><span class="h">% of Club</span><span class="h">WS Booked</span><span class="h">Commitment %</span>';
+h+='<span class="n on">2</span><span class="m a">Daniel Kang</span><span class="m">35</span><span class="m">25%</span><span class="m">8</span><span class="m">48%</span>';
+R.forEach((r,i)=>h+=`<span class="n">${i+3}</span><span class="o a"><b>${r[0]}</b></span><span class="o"><b>00</b></span><span class="o"><b>00%</b></span><span class="o"><b>0</b></span><span class="o"><b>00%</b></span>`);
+document.getElementById('g').innerHTML=h;</script>

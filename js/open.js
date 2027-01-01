@@ -104,6 +104,72 @@
     try { posthog.capture('email_copied'); } catch (x) {}
   });
 
+  /* Beyond: an open space that wraps around. Drag, scroll or the arrow keys move through it; on its own it drifts a little. A tap brings a photo close, another lets it go. */
+  (function () {
+    var sea = $('.sea'); if (!sea || !window.PointerEvent) return;
+    var WIDE = [['life-olives', 'life-byodoin', 'film', 'life-nara-deer', 'sea-cafe', 'life-cafe-hopping'], ['life-han-river', 'life-ramallah', 'title', 0, 'life-seoul', 'about-portrait'], ['life-osaka-street', 'life-uji-bridge', 'sea-sunset', 'hero-portrait', 'life-yummy-matcha', 'about-portrait-seoul']],
+      TALL = [['life-seoul', 'life-byodoin', 'life-nara-deer'], ['title', 0, 'life-ramallah'], ['film', 'sea-sunset', 'life-cafe-hopping'], ['life-uji-bridge', 'about-portrait-seoul', 'life-osaka-street'], ['life-han-river', 'sea-cafe', 'hero-portrait'], ['about-portrait', 'life-olives', 'life-yummy-matcha']];
+    var F = [].slice.call(sea.querySelectorAll('[data-n]')), by = {}, W, H, ww, wh, x = 0, y = 0, vx = 0, vy = 0, tx = null, ty = null, last = 0, clock = 0, near = null, lit = null, at = null, down = null, moved = 0, rest = 0, lean = [0, 0];
+    F.forEach(function (e) { by[e.dataset.n] = e; }); sea.classList.add('adrift');
+    function size() {
+      W = sea.clientWidth; H = sea.clientHeight; var small = W <= 800, g = small ? TALL : WIDE, cols = g[0].length, rows = g.length;
+      var cw = small ? Math.max(W / 2, 176) : Math.max(W / 4.15, 250), ch = small ? Math.max(H / 2.9, 252) : Math.max(H / 2.05, 350), a = Math.min(cw * (small ? .76 : .66), (ch - 58) * .8);
+      ww = cw * cols; wh = ch * rows;
+      var drop = small ? [0, .12, -.05] : [.06, -.13, 0, 0, -.1, .12];
+      g.forEach(function (r, j) { r.forEach(function (n, i) { if (!n) return; var e = by[n], t = n === 'title', k = i + j * cols;
+        if (!t) { var q = +e.style.getPropertyValue('--r'), w = Math.min(a * Math.sqrt(q) * e.dataset.k, cw * .9, (ch - (small ? 104 : 64)) * q); e.style.setProperty('--w', w + 'px'); e._w = w; e._h = w / q + (small ? 40 : 0); } else { e._w = e.offsetWidth; e._h = e.offsetHeight - 40; }
+        e._x = cw * (i + (t ? 1 : .5)) + (t ? 0 : Math.sin(k * 2.3) * cw * .05); e._y = ch * (j + .5 + (t ? 0 : drop[i])) + (t ? 0 : Math.cos(k * 1.9) * ch * .035); e._k = k; }); });
+      if (!size.did) { size.did = 1; x = W / 2 - by.title._x; y = (small ? H * .46 : H / 2 + 16) - by.title._y; }
+      place();
+    }
+    var wrap = function (v, m) { return ((v % m) + m * 1.5) % m - m / 2; };
+    function place() { F.forEach(function (e) { var k = e._k, s = near ? 0 : 1, d = e === by.title ? 0 : 5;
+      e._u = wrap(e._x + x - W / 2, ww) + W / 2; e._v = wrap(e._y + y - H / 2, wh) + H / 2;
+      var dx = (Math.sin(clock / (3.1 + k % 4 * .5) + k * 2.4) * d + lean[0] * (4 + k % 5 * 3)) * s, dy = (Math.cos(clock / (3.6 + k % 3 * .6) + k * 1.7) * (d + 2) + lean[1] * (4 + k % 5 * 3)) * s;
+      e.style.transform = 'translate3d(' + (e._u - e._w / 2 + dx) + 'px,' + (e._v - e._h / 2 + dy) + 'px,0)'; }); }
+    function light(e) { if (e === lit) return; if (lit) lit.classList.remove('lit'); lit = e; if (e) e.classList.add('lit'); }
+    function go(e) { tx = x + W / 2 - e._u; ty = y + H / 2 + 14 - e._v; vx = vy = 0; if (calm) { x = tx; y = ty; tx = null; place(); } }
+    var vid = $('video', sea);
+    function open(e) {
+      if (e) seen(); if (near) { near.classList.remove('near'); if (near === by.film) { vid.pause(); } }
+      near = e; sea.classList.toggle('close', !!e); if (!e) return;
+      var z = Math.min((H - 150) / (e._h + 24), (W - 40) / e._w, W <= 800 ? 2.6 : 2.1); e.style.setProperty('--z', Math.max(1, z).toFixed(3)); e.classList.add('near'); light(e); go(e);
+      if (e === by.film) { vid.preload = 'auto'; vid.muted = false; var p = vid.play(); if (p) p.catch(function () { vid.muted = true; vid.play().catch(function () {}); }); }
+      try { posthog.capture('beyond_photo', { photo: e.dataset.n }); } catch (q) {}
+    }
+    function seen() { sea.classList.add('seen'); }
+    sea.addEventListener('pointerdown', function (e) { if (e.button) return; down = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId, on: e.target.closest('.fl') }; moved = 0; vx = vy = 0; tx = null; });
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse') at = { x: e.clientX, y: e.clientY };
+      if (!down || e.pointerId !== down.id) return;
+      var dx = e.clientX - down.x, dy = e.clientY - down.y, dt = Math.max(8, e.timeStamp - down.t); moved += Math.abs(dx) + Math.abs(dy);
+      if (moved < 7) return; if (near) open(null); sea.classList.add('held'); seen();
+      x += dx; y += dy; vx = vx * .6 + dx / dt * 400; vy = vy * .6 + dy / dt * 400; down.x = e.clientX; down.y = e.clientY; down.t = e.timeStamp; if (calm) place();
+    }, { passive: true });
+    var up = function (e) { if (!down || e.pointerId !== down.id) return; if (e.timeStamp - down.t > 90 || calm) vx = vy = 0; down = null; sea.classList.remove('held'); rest = 1.2; };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    sea.addEventListener('click', function (e) { if (moved >= 7) { moved = 0; return; } var f = e.target.closest('.fl'); open(f && f !== near ? f : null); });
+    sea.addEventListener('wheel', function (e) { if (e.ctrlKey) return; e.preventDefault(); if (near) open(null); seen(); tx = null; var m = e.deltaMode ? 30 : 1; x -= (e.shiftKey ? e.deltaY : e.deltaX) * m; y -= (e.shiftKey ? 0 : e.deltaY) * m; rest = 1.2; if (calm) place(); }, { passive: false });
+    addEventListener('keydown', function (e) { var s = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (e.key === 'Escape' && near) return open(null); if (!s || $('.mn[open]')) return; e.preventDefault(); if (near) open(null); seen(); tx = (tx === null ? x : tx) + s[0] * 180; ty = (ty === null || tx === null ? y : ty) + s[1] * 180; if (calm) { x = tx; y = ty; tx = ty = null; place(); } });
+    sea.addEventListener('focusin', function (e) { var f = e.target.closest('.fl'); if (f && e.target.matches(':focus-visible')) { sea.scrollTop = sea.scrollLeft = 0; if (near && near !== f) open(null); if (!near) go(f); light(f); } });
+    R.addEventListener('pointerleave', function () { at = null; });
+    function frame(t) {
+      var d = Math.min(50, t - last) / 1000; last = t;
+      if (!D.hidden) {
+        clock += d; rest = Math.max(0, rest - d); var key = $('.fl :focus-visible', sea);
+        if (tx !== null) { var q = 1 - Math.pow(.0025, d); x += (tx - x) * q; y += (ty - y) * q; if (Math.abs(tx - x) + Math.abs(ty - y) < .5) { x = tx; y = ty; tx = ty = null; } }
+        else if (!down) { x += vx * d; y += vy * d; var f = Math.pow(.08, d); vx *= f; vy *= f; if (!near && !key && !rest && !(lit && at)) { x -= 9 * d; y -= 4 * d; } }
+        var lx = at && !down ? at.x / W * -2 + 1 : 0, ly = at && !down ? at.y / H * -2 + 1 : 0, l = 1 - Math.pow(.06, d); lean[0] += (lx - lean[0]) * l; lean[1] += (ly - lean[1]) * l;
+        place();
+        if (!near && !key && !down) { if (at && mouse.matches) { var o = D.elementFromPoint(at.x, at.y); light(o && o.closest('.fl')); } else if (mouse.matches) light(null); }
+      }
+      requestAnimationFrame(frame);
+    }
+    size(); addEventListener('resize', function () { if (near) open(null); size(); }); if (D.fonts) D.fonts.ready.then(size);
+    sea.addEventListener('scroll', function () { sea.scrollTop = sea.scrollLeft = 0; });
+    if (calm) sea.addEventListener('pointerover', function (e) { light(e.target.closest('.fl')); }); else requestAnimationFrame(function (t) { last = t; frame(t); });
+  })();
+
   /* clips: they play while on screen. A tap on the clip or on its button pauses and plays. With reduced motion they show their first frame and wait for a tap. */
   var clips = D.querySelectorAll('video:not([controls]):not(.fm__v):not(.fr video)'), start = function (v) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); };
   var io = window.IntersectionObserver && new IntersectionObserver(function (es) { es.forEach(function (x) { var v = x.target; v._in = x.isIntersecting; if (v._in && !calm && !v._off) start(v); else if (!v._in) v.pause(); }); }, { rootMargin: '10%' });

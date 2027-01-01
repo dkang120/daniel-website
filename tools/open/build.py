@@ -215,7 +215,7 @@ case("video-research", "AI Video Research Pipeline", "The most-viewed videos wer
  ("JC in Me", "../jc-in-me/"), "A study of 166 TikToks and Reels: none of the 20 most-viewed were in the top 20 by comment rate. How I sampled, measured and would use it.", "images/og-vr.jpg", title="Video Research")
 
 # ---------- about
-page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can sell: #1 in club membership sales, 155K+ organic views in 90 days, and a campus LinkedIn group grown from 0 to 1,000+ members.", f'''<main class="w pg qu" id="main" tabindex="-1"><div class="abt"><h1 class="pg__h">i’m daniel!</h1><div class="abt__x t">
+page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can sell: #1 in club membership sales, 155K+ organic views in 90 days, and a campus LinkedIn group grown from 0 to 1,000+ members.", f'''<main class="w pg qu ab" id="main" tabindex="-1"><div class="abt"><h1 class="pg__h">i’m daniel!</h1><div class="abt__x t">
 <p>I’m a <b>social media marketer, closer, and travel enthusiast</b> living in the Bay Area, California. Everything I do comes down to solving two questions: <b>what draws people in</b>, and <b>what makes them say yes</b> once they’re there.</p>
 <p>Right now, I’m the <b>Growth Marketing Intern at Mai Pilates</b>, a startup for Pilates grip socks. I work alongside the owner on the launch, from product sourcing to end-to-end social media management.</p>
 <p>I also ran the Instagram for <a class="u" href="../work/jc-in-me/">JC in Me</a>, a boutique in Santa Clarita, and co-founded the <a class="u" href="../work/tmu-business-network/">TMU Business Network</a> with two classmates. We grew it to <b>over 80% of the student population</b>.</p>
@@ -270,10 +270,31 @@ for i, k in enumerate(ks):
     page(f"writing/{k}/index.html", e["title"], e["desc"], f'''<main class="w pg" id="main" tabindex="-1"><div class="ar"><article><h1 class="pg__h">{e["h"]}</h1><p class="s ar__m">{e["sub"][0].upper() + e["sub"][1:]}<br>{e["meta"][0]}, {e["meta"][1]}</p><div class="ar__b">{body}</div></article>
 <a class="nx" href="../{n}/"><span class="s">next</span><span class="h go">{ES[n]["h"]}</span></a></div></main>''', here="essays")
 
-# ---------- beyond
-life = [("ramallah", "Two people talking in the shade of a workshop on a Ramallah side street", "Neighborhood work, Ramallah", "Serving alongside local families and shop owners on a community service trip."), ("olives", "Walking in Jerusalem at sunset", "Mount of Olives, Jerusalem", "Walking through the old city at sunset on a service trip."), ("byodoin", "Daniel and a friend at Byodo-in temple in Uji", "Byodo-in, Uji", "The temple on Japan’s 10 yen coin."), ("uji-bridge", "Daniel on a bridge in Uji", "Uji Bridge, Japan", "The river town that made Japan’s matcha famous."), ("nara-deer", "Feeding deer in Nara", "Feeding the deer, Nara", "Over a thousand deer roam Nara Park, protected as a national natural monument."), ("cafe-hopping", "Matcha from Wabicha café", "Wabicha, Osaka", "Following matcha from its source to a modern Osaka tea bar."), ("yummy-matcha", "Daniel and friends with matcha and soft serve", "Soft serve, Palo Alto", "Field research on the matcha craze."), ("seoul", "Daniel and friends reflected in a round street mirror in Seoul at night", "Seoul, South Korea", "Friends in a street mirror.")]
-L = [cell(f"images/life-{n}.webp", a, f"<b>{t}</b><span>{x}</span>", r=.75, eager=i < 4) for i, (n, a, t, x) in enumerate(life)]
-page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><div class="by"><h1 class="pg__h">beyond</h1><p class="t">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p>{row(*L[:4], cls="")}{row(*L[4:], cls="")}<figure class="by__f"><video src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" width="1080" height="1920" controls playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video><figcaption class="s"><b>Last Train</b><span>A 15-second film I made. Best with sound.</span></figcaption></figure></div></main>', here="beyond")
+# ---------- beyond: one open space, bigger than the window. Photos float in it; drag to look around (js/open.js). Without JavaScript it is a plain wall of photos.
+# name in images/, width / height, size (1 = usual), what is in it, caption, small line
+SEA = [("life-ramallah", .75, 1.14, "Two people talking in the shade of a workshop on a Ramallah side street", "Ramallah, Palestine", "Volunteering with kids and families"),
+  ("life-byodoin", .75, 1.1, "Daniel and a friend at Byodo-in temple in Uji", "Byodo-in, Uji", "The temple on the 10 yen coin"),
+  ("life-nara-deer", .75, 1.16, "Daniel and a friend feeding deer in Nara", "Nara, Japan", "Feeding the famous deer"),
+  ("life-seoul", .75, 1.08, "Daniel and friends reflected in a round street mirror at night", "Seoul, South Korea", "Friends in a street mirror"),
+  ("life-uji-bridge", .564, .96, "Daniel on a bridge in Uji", "Uji Bridge, Japan", "The river town known for matcha"),
+  ("sea-sunset", 1.333, 1.06, "Daniel and three friends with a city behind them at sunset", "Golden hour", "With friends"),
+  ("life-han-river", .75, .94, "Daniel and a friend by the Han River at night", "Han River, Seoul", "At night with a friend"),
+  ("life-cafe-hopping", .75, .98, "An iced matcha held up outside Wabicha", "Wabicha, Osaka", "Iced matcha"),
+  ("life-olives", .667, .9, "Walking past the old city wall at sunset", "Mount of Olives, Jerusalem", "The walk down at sunset"),
+  ("life-osaka-street", 2.2, .84, "Daniel and a friend eating on a busy street", "Osaka, Japan", "Street food with a friend"),
+  ("sea-cafe", 1.333, .94, "Daniel and a friend at a café table", "Café stop", "With a friend"),
+  ("hero-portrait", .979, .92, "Daniel holding a camera up to one eye", "Behind the camera", "Same café"),
+  ("life-yummy-matcha", .667, .92, "Daniel and friends with matcha and soft serve", "Soft serve, Palo Alto", "Field research on matcha"),
+  ("about-portrait", .75, .9, "Daniel mid-swing at a golf range at dusk", "Driving range", "At dusk"),
+  ("about-portrait-seoul", .75, .94, "Daniel from behind in a white Acne Studios jacket, taking a mirror photo", "Acne Studios, Seoul", "Fitting room")]
+def sea(n, r, k, alt, name, line):
+    return f'<li class="fl" style="--r:{r}" data-k="{k}" data-n="{n}"><button type="button"><span class="fr"><img class="on" src="{{}}images/{n}.webp?v={v(f"images/{n}.webp")}" alt="{alt}" decoding="async" draggable="false"></span><span class="cap"><b>{name}</b><i>{line}</i></span></button></li>'
+film = f'<li class="fl" style="--r:.5625" data-k="1" data-n="film"><button type="button"><span class="fr"><video class="on" src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" loop playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video></span><span class="cap"><b>Last Train</b><i>A 15-second film I made. Tap for sound</i></span></button></li>'
+page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara, Seoul and the Bay Area.", f'''<main class="sea" id="main" tabindex="-1">
+<div class="sea__t" data-n="title"><h1>beyond</h1><p>The <b>places and communities</b> that shape how I see people, brands and what makes something worth showing up for.</p></div>
+<ul class="sea__l">{"".join(sea(*x) for x in SEA)}{film}</ul>
+<p class="foot sea__f"><span>Drag to look around</span><span>Tap a photo to bring it closer</span></p>
+</main>''', here="beyond", foot=False)
 page("404.html", "Page not found — Daniel Kang", "This page moved or never existed.", f'<main class="w pg nf" id="main" tabindex="-1"><h1 class="pg__h">this page moved or never existed.</h1><p class="me__l"><a class="u" href="/work/">see the work</a><a class="u" href="/{CV}" target="_blank" rel="noopener">résumé</a><a class="u" href="/">home</a></p></main>')
 # [solidcore] and Fieldnote are hand-made pages that link the résumé too: keep its number the same as CV
 for p in ("work/solidcore/index.html", "work/fieldnote/index.html"):
