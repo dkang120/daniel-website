@@ -60,7 +60,7 @@ def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, hea
 </head>
 <body>
 {first}<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><p class="hd__n"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><span class="hd__r">Growth Marketing Intern at Mai Mai</span></p><nav aria-label="Primary"><details class="mn"><summary aria-label="Menu"><i></i></summary><div class="mn__d"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><ul class="mn__c"><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li>San Ramon, CA</li></ul></div></details></nav></header>
+<header class="hd"><p class="hd__n"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><span class="hd__r">Growth Marketing Intern at Mai Pilates</span></p><nav aria-label="Primary"><details class="mn"><summary aria-label="Menu"><i></i></summary><div class="mn__d"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><ul class="mn__c"><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li>San Ramon, CA</li></ul></div></details></nav></header>
 {main.replace("{}", up)}
 {f if foot else ""}
 </body>
@@ -78,7 +78,7 @@ swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-positi
 
 # ---------- home: one line in the middle, pictures of work and life circling it
 JS = '<script>document.documentElement.classList.add("js")</script>\n'   # the quiet filter waits for the script that lifts it
-# A moving picture: the first name shows, js/open.js cuts through the rest under the pointer. Names are files in images/ without .webp; CLIP is Mai Mai's clip.
+# A moving picture: the first name shows, js/open.js cuts through the rest under the pointer. Names are files in images/ without .webp; CLIP is Mai Pilates's clip.
 def frame(pics, eager=True):
     f = lambda n: f'{{}}images/{n}.webp?v={v(f"images/{n}.webp")}'
     if pics == "CLIP":
@@ -102,7 +102,7 @@ RING = [
     ("st-bl1 st-bl2 st-bl3", .8, "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
     ("st-f191", 1.52, "Fitness 19", "#1 in the club, 35 memberships in December", "work/fitness-19/", "case study"),
     ("st-nara1", .75, "Nara, Japan", "The famous deer", "about/#travel", ""),
-    ("CLIP", 1, "Mai Mai", "Growth marketing intern, in progress", "", ""),
+    ("CLIP", 1, "Mai Pilates", "Growth marketing intern, in progress", "", ""),
     ("st-sw1", 1.5, "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
     ("st-jc1 st-jc2 st-jc3", .8, "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/", "case study"),
 ]
@@ -127,7 +127,7 @@ GRID = [
     ("p-bloom", "sq-bl1 sq-bl2 sq-bl3", "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
     ("p-paid", "sq-ml1 sq-ml2 sq-ml3", "ModelLab", "Five Meta ads, $23 test", "work/paid-social/", "case study"),
     ("p-fieldnote", "sq-fn1 sq-fn2 sq-fn3", "Fieldnote", "Brand concept", "work/fieldnote/", "see it"),
-    ("p-maimai", "CLIP", "Mai Mai", "Growth strategy, in progress", "", ""),
+    ("p-maimai", "CLIP", "Mai Pilates", "Growth strategy, in progress", "", ""),
     ("p-video", "NUM #141414|top videos by views that were also top by comment rate|0 of 20", "AI Video Research", "What makes people comment", "work/video-research/", "case study"),
     ("p-email", "sq-em1 sq-em2", "ModelLab email", "13-week email series in Klaviyo", "work/email/", "case study"),
     ("p-stillwater", "sq-sw1", "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
@@ -224,7 +224,7 @@ case("video-research", "AI Video Research Pipeline", "The most-viewed videos wer
  ("JC in Me", "../jc-in-me/"), "A study of 166 TikToks and Reels: none of the 20 most-viewed were in the top 20 by comment rate. How I sampled, measured and would use it.", "images/og-vr.jpg", title="Video Research")
 
 # ---------- about
-jobs = [("Growth Marketing Intern", "Mai Mai", "Planning a 6-month launch across 6 channels", "Dec 2026 – now", ""), ("Founder", "ModelLab", "Investing library + AI text buddy", "Nov 2026 – now", "../work/paid-social/"), ("Lead Service Specialist", "Fitness 19", "35 sold in December, #1 in club", "Sep 2026 – now", "../work/fitness-19/"), ("Social Media Manager", "JC in Me", "155K+ organic views", "Sep 2025 – Jun 2026", "../work/jc-in-me/"), ("Co-founder &amp; Director of Marketing", "TMU Business Network", "0 to 1,000+ in LinkedIn group", "Sep 2025 – May 2026", "../work/tmu-business-network/"), ("Student Recruitment Associate", "The Master’s University", "1,000+ calls to leads for early enrollment sign-ups", "Jan – Apr 2026", "")]
+jobs = [("Growth Marketing Intern", "Mai Pilates", "Planning a 6-month launch across 6 channels", "Dec 2026 – now", ""), ("Founder", "ModelLab", "Investing library + AI text buddy", "Nov 2026 – now", "../work/paid-social/"), ("Lead Service Specialist", "Fitness 19", "35 sold in December, #1 in club", "Sep 2026 – now", "../work/fitness-19/"), ("Social Media Manager", "JC in Me", "155K+ organic views", "Sep 2025 – Jun 2026", "../work/jc-in-me/"), ("Co-founder &amp; Director of Marketing", "TMU Business Network", "0 to 1,000+ in LinkedIn group", "Sep 2025 – May 2026", "../work/tmu-business-network/"), ("Student Recruitment Associate", "The Master’s University", "1,000+ calls to leads for early enrollment sign-ups", "Jan – Apr 2026", "")]
 def job(r, c, k, d, h):
     t, e = (f'a href="{h}"', "a") if h else ("div", "div")
     return f"<li><{t}><b>{c}<em>{r}</em></b><span>{k}</span><i>{d}</i></{e}></li>"
@@ -232,7 +232,7 @@ skills = [("Marketing", "Social media strategy, short-form video, community mana
 page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can sell: #1 in club membership sales, 155K+ organic views in 90 days, and a campus LinkedIn group grown from 0 to 1,000+ members.", f'''<main class="w pg qu" id="main" tabindex="-1"><h1 class="pg__h">i’m daniel!</h1>
 <div class="abt"><div class="abt__x t">
 <p>I’m a <b>social media marketer, closer, and travel enthusiast</b> living in the Bay Area, California. Everything I do comes down to solving two questions: <b>what draws people in</b>, and <b>what makes them say yes</b> once they’re there.</p>
-<p>Right now, I’m the <b>Growth Marketing Intern at Mai Mai</b>, a startup for Pilates grip socks. I work alongside the owner on the launch, from product sourcing to end-to-end social media management.</p>
+<p>Right now, I’m the <b>Growth Marketing Intern at Mai Pilates</b>, a startup for Pilates grip socks. I work alongside the owner on the launch, from product sourcing to end-to-end social media management.</p>
 <p>I also ran the Instagram for <a class="u" href="../work/jc-in-me/">JC in Me</a>, a boutique in Santa Clarita, and co-founded the <a class="u" href="../work/tmu-business-network/">TMU Business Network</a> with two classmates. We grew it to <b>over 80% of the student population</b>.</p>
 <p>I’ve worked the other end too. At <a class="u" href="../work/fitness-19/">Fitness 19</a>, I <b>led my club in membership sales</b> in December, up from #2 in November. I always begin with discovery and end by matching product to needs.</p>
 <p>I graduate from The Master’s University in May 2027 with a B.A. in Interdisciplinary Studies (Business Marketing and Biology). I speak <b>English and Korean</b>, am a NASM-certified trainer, and make house music in FL Studio.</p>
@@ -243,33 +243,32 @@ page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer
 <section class="sc" id="kind-words"><h2>Kind words</h2><div class="kw"><blockquote><p class="h">“Daniel is remarkably creative, but equally practical.”</p><cite class="s">Leslie Bess, owner of JC in Me</cite></blockquote><blockquote><p class="h">“Daniel’s main professional strength is his ability to take initiative.”</p><cite class="s">Dr. K, owner of HK Animal Hospital, where I interned</cite></blockquote><p><a class="u" href="../recommendations/">Read the recommendations</a></p></div></section>
 <section class="sc" id="travel"><h2>Travel</h2><div><p>I love seeing the world through other people’s eyes.</p></div><div class="full full--c">{swipe}</div></section></main>''', here="about")
 
-# ---------- recommendations: add a person by adding an entry. The words are theirs, never edited; "whole" says whether the text under the quote is the full letter
+# ---------- recommendations: the full letters, word for word
 RECS = [
- {"name": "Leslie Bess", "role": "Owner, JC in Me", "quote": "Daniel is remarkably creative, but equally practical.", "whole": True, "text": [
+ {"name": "Leslie Bess", "role": "Owner, JC in Me", "close": "Love JC in Me &amp; Sincerely,", "text": [
   "I had the pleasure of working with Daniel as our Social Media Manager at JC in Me, where he handled everything end-to-end: strategy, content creation, design, and posting.",
   "What makes Daniel truly stand out is that he works like an owner. He doesn’t wait to be told what to do - he brings fresh ideas, takes feedback quickly, and continuously refines his work until it’s right. He understood our brand voice and target audience rapidly, and every piece of content he created felt completely true to who we are.",
   "Daniel is remarkably creative, but equally practical. He focuses on what will genuinely connect with people and drive action, not just what looks good visually. Beyond his technical skills, he is a clear communicator, highly dependable, and an absolute pleasure to work with.",
   "If you are hiring for a marketing, social media, or brand role, Daniel will bring energy, initiative, and genuine care for results. I recommend him without hesitation."]},
- {"name": "Dr. K", "role": "Owner, HK Animal Hospital", "quote": "Daniel’s main professional strength is his ability to take initiative.", "whole": False, "text": [
+ {"name": "Dr. K", "role": "Owner, HK Animal Hospital", "close": "Sincerely,", "text": [
+  "This letter confirms that Daniel Kang completed 120 hours as a Veterinary Intern with HK Animal Hospital from May to July. As the on-site supervisor, I am pleased to give the following performance appraisal for Daniel and his faculty advisor.",
   "Daniel’s main professional strength is his ability to take initiative. He did not wait to be told what to do next. He looked for ways to improve our processes and brought forward ideas that were practical and well thought out. His communication skills are strong in both written and verbal settings, and he adjusted his tone easily whether he was speaking with team members, clients, or customers. He also showed a good understanding of how decisions connect to business outcomes, which is uncommon for an intern at his stage.",
+  "In terms of areas for growth, Daniel sometimes takes on more responsibilities at once than he can comfortably manage, which on occasion stretched his timelines on lower-priority tasks. He would benefit from setting priorities earlier in a project and checking in sooner when a deadline is at risk. He is also very detail-driven in his own work and could continue developing his confidence in delegating and trusting collaborative input. These are normal areas of development for a young professional, and Daniel was receptive to feedback each time it was given.",
   "Daniel was consistently reliable throughout his internship. He arrived on time, met his commitments, and followed through on assigned tasks without needing repeated reminders. When issues arose, he communicated them directly rather than allowing them to go unaddressed. I was able to trust him with independent work and with representing our organization professionally in front of others.",
   "Furthermore, Daniel demonstrated a strong interest in communicating with clients and building positive relationships with customers. He interacted with clients easily and professionally, listened attentively, and communicated information clearly and respectfully. His strong interpersonal and customer communication skills were a valuable asset to our organization.",
   "Daniel’s professional character is excellent. He is respectful, humble, and coachable, and he treated everyone he worked with courteously. He showed integrity in his work, took ownership of his mistakes, and kept a positive attitude even during busy periods. He was a valued member of our team, and I am confident he will be successful in his future career."]},
 ]
-# One centered column, after getcoleman.com/cv: what people say, where I've worked, what kind of work, LinkedIn. SAID picks the lines, word for word: a number points to the letter in RECS, text is the signature
-SAID = [("I recommend him without hesitation.", 0), ("Daniel’s main professional strength is his ability to take initiative.", 1), ("What makes Daniel truly stand out is that he works like an owner.", 0), ("It’s almost as if this guy never catches a break especially with the amount of units he takes per semester.", "A friend, on LinkedIn")]
-WHERE = [("Mai Mai", "Dec 2026 – Present"), ("ModelLab", "Nov 2026 – Present"), ("Fitness 19", "Sep 2026 – Present"), ("JC in Me", "Sep 2025 – Jun 2026"), ("TMU Business Network", "Sep 2025 – May 2026"), ("The Master’s University", "Jan 2026 – Apr 2026")]
-KINDS = [("Social media", "JC in Me, Mai Mai, TMU Business Network"), ("Paid ads and email", "ModelLab"), ("Campaign concepts", "[solidcore], Bloom Nutrition, Fieldnote"), ("Sales", "Fitness 19, The Master’s University")]
+# One centered column, after getcoleman.com/cv: what people say, what kind of work and for whom, LinkedIn. SAID picks the lines, word for word: a number points to the letter in RECS (the line opens it), text is the signature
+SAID = [("I recommend him without hesitation.", 0), ("Daniel’s main professional strength is his ability to take initiative.", 1), ("It’s almost as if this guy never catches a break especially with the amount of units he takes per semester.", "From a peer")]
+KINDS = [("Social media", "JC in Me, Mai Pilates, TMU Business Network"), ("Paid ads and email", "ModelLab"), ("Campaign concepts", "[solidcore], Bloom Nutrition, Fieldnote"), ("Sales", "Fitness 19, The Master’s University")]
 for q, k in SAID: assert isinstance(k, str) or any(q in x for x in RECS[k]["text"]), q
-def letter(r):
-    body = "".join(f"<p>{x}</p>" for x in r["text"])
-    if not r["whole"]: body = body.replace("</p><p>", " […]</p><p>", 1)   # one part of the letter is left out here
-    return f'<li><details class="rc__l"><summary>{r["name"]}’s letter{"" if r["whole"] else ", in part"}</summary><blockquote>{body}</blockquote></details></li>'
+def said(q, k):
+    if isinstance(k, str): return f'<li><blockquote>“{q}”</blockquote><p>{k}</p></li>'
+    r = RECS[k]; body = "".join(f"<p>{x}</p>" for x in ["To Whom It May Concern,"] + r["text"] + [f'{r["close"]}<br>{r["name"]}'])
+    return f'<li><details class="rc__l"><summary><span class="rc__q">“{q}”</span><span class="rc__b">{r["name"]} – {r["role"]}</span><span class="vh">Read the full letter</span></summary><blockquote>{body}</blockquote></details></li>'
 IN = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-.95 1.84-1.95 3.78-1.95 4.04 0 4.79 2.5 4.79 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.84 0-2.12 1.35-2.12 2.75V21h-4z"/></svg>'
 page("recommendations/index.html", "Recommendations — Daniel Kang", "What the people I’ve worked for say about working with me.", f'''<main class="w pg qu rc" id="main" tabindex="-1"><h1 class="pg__h">recommendations</h1>
-<ul class="rc__c">{"".join(f'<li><blockquote>“{q}”</blockquote><p>{k if isinstance(k, str) else RECS[k]["name"] + " – " + RECS[k]["role"]}</p></li>' for q, k in SAID)}</ul>
-<ul class="rc__c rc__ls">{"".join(map(letter, RECS))}</ul>
-<dl class="rc__c">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in WHERE)}</dl>
+<ul class="rc__c">{"".join(said(*x) for x in SAID)}</ul>
 <dl class="rc__c">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in KINDS)}</dl>
 <p class="rc__in"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener" aria-label="LinkedIn">{IN}</a></p></main>''', here="recommendations")
 
