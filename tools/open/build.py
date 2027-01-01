@@ -34,7 +34,7 @@ def row(*cells, cls="row--s sw", tag="div", label=""):
 def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, head="", first=""):
     up = "../" * (path.count("/")) if path != "404.html" else "/"
     url = "https://hidanielkang.com/" + path.replace("index.html", "")
-    nav = [("work", up + "work/"), ("about", up + "about/"), ("essays", up + "writing/"), ("beyond", up + "beyond/")]
+    nav = [("work", up + "work/"), ("recommendations", up + "recommendations/"), ("about", up + "about/"), ("essays", up + "writing/"), ("beyond", up + "beyond/")]
     li = "".join(f'<li><a href="{h}"{" aria-current=page" if n == here else ""}>{n}</a></li>' for n, h in nav)
     home = up or "./"
     # ways to reach Daniel first, then the pages in the header's order
@@ -110,7 +110,7 @@ RES = [("155K+", "organic views", "work/jc-in-me/"), ("#1", "in club membership 
 home = f'''<main class="hm" id="main" tabindex="-1">
 <div class="mid"><h1><span class="vh">Daniel Kang, </span><span class="l">social media </span><span class="l">marketer </span><span class="l">who can sell.</span></h1>
 <ul class="res">{"".join(f'<li><a href="{{}}{u}"><b>{a}</b> {b}</a></li>' for a, b, u in RES)}</ul>
-<ul class="go2"><li><a href="{{}}work/">work</a></li><li><a href="{{}}about/">about</a></li><li><a href="{{}}writing/">essays</a></li><li><a href="{{}}beyond/">beyond</a></li><li><a href="{{}}{CV}" target="_blank" rel="noopener">résumé</a></li></ul></div>
+<ul class="go2"><li><a href="{{}}work/">work</a></li><li><a href="{{}}recommendations/">recommendations</a></li><li><a href="{{}}about/">about</a></li><li><a href="{{}}writing/">essays</a></li><li><a href="{{}}beyond/">beyond</a></li><li><a href="{{}}{CV}" target="_blank" rel="noopener">résumé</a></li></ul></div>
 <div class="ring" role="group" aria-label="Work and life">{"".join(still(*x) for x in RING)}</div>
 <p class="foot"><span>Bay Area</span><span>open to social media marketing roles</span></p>
 </main>'''
@@ -240,8 +240,38 @@ page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer
 <figure>{img("images/about-portrait-seoul.webp", "Daniel from behind in a white Acne Studios jacket, taking a mirror photo in a fitting room", True)}<figcaption class="s">Seoul, South Korea</figcaption></figure></div>
 <section class="sc" id="experience"><h2>Experience</h2><div><ol class="xp">{"".join(job(*j) for j in jobs)}</ol></div></section>
 <section class="sc" id="skills"><h2>Skills</h2><div><dl class="sk">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in skills)}</dl></div></section>
-<section class="sc" id="kind-words"><h2>Kind words</h2><div class="kw"><blockquote><p class="h">“Daniel is remarkably creative, but equally practical.”</p><cite class="s">Leslie Bess, owner of JC in Me</cite></blockquote><blockquote><p class="h">“Daniel’s main professional strength is his ability to take initiative.”</p><cite class="s">Dr. K, owner of HK Animal Hospital, where I interned</cite></blockquote></div></section>
+<section class="sc" id="kind-words"><h2>Kind words</h2><div class="kw"><blockquote><p class="h">“Daniel is remarkably creative, but equally practical.”</p><cite class="s">Leslie Bess, owner of JC in Me</cite></blockquote><blockquote><p class="h">“Daniel’s main professional strength is his ability to take initiative.”</p><cite class="s">Dr. K, owner of HK Animal Hospital, where I interned</cite></blockquote><p><a class="u" href="../recommendations/">Read the recommendations</a></p></div></section>
 <section class="sc" id="travel"><h2>Travel</h2><div><p>I love seeing the world through other people’s eyes.</p></div><div class="full full--c">{swipe}</div></section></main>''', here="about")
+
+# ---------- recommendations: add a person by adding an entry. The words are theirs, never edited; "whole" says whether the text under the quote is the full letter
+RECS = [
+ {"name": "Leslie Bess", "role": "Owner, JC in Me", "quote": "Daniel is remarkably creative, but equally practical.", "whole": True, "text": [
+  "I had the pleasure of working with Daniel as our Social Media Manager at JC in Me, where he handled everything end-to-end: strategy, content creation, design, and posting.",
+  "What makes Daniel truly stand out is that he works like an owner. He doesn’t wait to be told what to do - he brings fresh ideas, takes feedback quickly, and continuously refines his work until it’s right. He understood our brand voice and target audience rapidly, and every piece of content he created felt completely true to who we are.",
+  "Daniel is remarkably creative, but equally practical. He focuses on what will genuinely connect with people and drive action, not just what looks good visually. Beyond his technical skills, he is a clear communicator, highly dependable, and an absolute pleasure to work with.",
+  "If you are hiring for a marketing, social media, or brand role, Daniel will bring energy, initiative, and genuine care for results. I recommend him without hesitation."]},
+ {"name": "Dr. K", "role": "Owner, HK Animal Hospital", "quote": "Daniel’s main professional strength is his ability to take initiative.", "whole": False, "text": [
+  "Daniel’s main professional strength is his ability to take initiative. He did not wait to be told what to do next. He looked for ways to improve our processes and brought forward ideas that were practical and well thought out. His communication skills are strong in both written and verbal settings, and he adjusted his tone easily whether he was speaking with team members, clients, or customers. He also showed a good understanding of how decisions connect to business outcomes, which is uncommon for an intern at his stage.",
+  "Daniel was consistently reliable throughout his internship. He arrived on time, met his commitments, and followed through on assigned tasks without needing repeated reminders. When issues arose, he communicated them directly rather than allowing them to go unaddressed. I was able to trust him with independent work and with representing our organization professionally in front of others.",
+  "Furthermore, Daniel demonstrated a strong interest in communicating with clients and building positive relationships with customers. He interacted with clients easily and professionally, listened attentively, and communicated information clearly and respectfully. His strong interpersonal and customer communication skills were a valuable asset to our organization.",
+  "Daniel’s professional character is excellent. He is respectful, humble, and coachable, and he treated everyone he worked with courteously. He showed integrity in his work, took ownership of his mistakes, and kept a positive attitude even during busy periods. He was a valued member of our team, and I am confident he will be successful in his future career."]},
+]
+# One centered column, after getcoleman.com/cv: what people say, where I've worked, what kind of work, LinkedIn. SAID picks the lines, word for word: a number points to the letter in RECS, text is the signature
+SAID = [("I recommend him without hesitation.", 0), ("Daniel’s main professional strength is his ability to take initiative.", 1), ("What makes Daniel truly stand out is that he works like an owner.", 0), ("It’s almost as if this guy never catches a break especially with the amount of units he takes per semester.", "A friend, on LinkedIn")]
+WHERE = [("Mai Mai", "Dec 2026 – Present"), ("ModelLab", "Nov 2026 – Present"), ("Fitness 19", "Sep 2026 – Present"), ("JC in Me", "Sep 2025 – Jun 2026"), ("TMU Business Network", "Sep 2025 – May 2026"), ("The Master’s University", "Jan 2026 – Apr 2026")]
+KINDS = [("Social media", "JC in Me, Mai Mai, TMU Business Network"), ("Paid ads and email", "ModelLab"), ("Campaign concepts", "[solidcore], Bloom Nutrition, Fieldnote"), ("Sales", "Fitness 19, The Master’s University")]
+for q, k in SAID: assert isinstance(k, str) or any(q in x for x in RECS[k]["text"]), q
+def letter(r):
+    body = "".join(f"<p>{x}</p>" for x in r["text"])
+    if not r["whole"]: body = body.replace("</p><p>", " […]</p><p>", 1)   # one part of the letter is left out here
+    return f'<li><details class="rc__l"><summary>{r["name"]}’s letter{"" if r["whole"] else ", in part"}</summary><blockquote>{body}</blockquote></details></li>'
+IN = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-.95 1.84-1.95 3.78-1.95 4.04 0 4.79 2.5 4.79 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.84 0-2.12 1.35-2.12 2.75V21h-4z"/></svg>'
+page("recommendations/index.html", "Recommendations — Daniel Kang", "What the people I’ve worked for say about working with me.", f'''<main class="w pg qu rc" id="main" tabindex="-1"><h1 class="pg__h">recommendations</h1>
+<ul class="rc__c">{"".join(f'<li><blockquote>“{q}”</blockquote><p>{k if isinstance(k, str) else RECS[k]["name"] + " – " + RECS[k]["role"]}</p></li>' for q, k in SAID)}</ul>
+<ul class="rc__c rc__ls">{"".join(map(letter, RECS))}</ul>
+<dl class="rc__c">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in WHERE)}</dl>
+<dl class="rc__c">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in KINDS)}</dl>
+<p class="rc__in"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener" aria-label="LinkedIn">{IN}</a></p></main>''', here="recommendations")
 
 # ---------- essays
 def lede(e, most=330):   # whole sentences only, so a preview never stops mid-word
