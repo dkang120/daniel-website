@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Work thumbnails in full color
+- The quiet filter is off the work page (Daniel). Home and Beyond keep it.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Beyond is an open space
 - Fifteen photos and the film float in a space bigger than the window. Drag, scroll or use the arrow keys to move through it; it wraps around. A tap brings a photo close, and the film plays with sound.
 - Same type as Home. Photos, captions and sizes are the SEA list in tools/open/build.py; where each one sits is WIDE and TALL in js/open.js.
