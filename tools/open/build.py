@@ -92,7 +92,7 @@ def frame(pics, eager=True):
 more = lambda k, f: f' data-more="{" ".join(map(f, k))}"' if k else ""
 def still(pics, r, name, line, href, go):
     t = f'a href="{{}}{href}"' if href else "span"
-    return f'<{t} class="st" style="--r:{r}">{frame(pics)}<span class="cap">{name}<i>{line}</i>{f"""<span class="go">{go}</span>""" if go else ""}</span></{t.split()[0]}>'
+    return f'<{t} class="st" style="--r:{r}">{frame(pics)}<span class="cap"><b>{name}</b><i>{line}</i>{f"""<span class="go">{go}</span>""" if go else ""}</span></{t.split()[0]}>'
 # pictures, width to height, name, line, link, word for the link, in the order they circle. The first one starts at the bottom, in the middle.
 RING = [
     ("st-ram1", .75, "Ramallah, Palestine", "Volunteering with kids and families", "beyond/", ""),

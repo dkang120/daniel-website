@@ -21,10 +21,10 @@
     var LAP = 75, S = [].slice.call(hm.querySelectorAll('.st')), n = S.length, lit = null, at = null, turn = 0, last = 0, cut = 0, path = [], box = [], cx, cy;
     hm.classList.add('run'); S.forEach(function (s) { s.draggable = false; });
     function size() {
-      var W = hm.clientWidth, H = hm.clientHeight, small = phone.matches, a = small ? Math.min(W * .2, H * .135) : Math.max(92, Math.min(W * .11, H * .19, 210)), room = small ? 92 : 58, tall = a * 1.155;
+      var W = hm.clientWidth, H = hm.clientHeight, small = phone.matches, a = small ? Math.min(W * .2, H * .135) : Math.max(92, Math.min(W * .11, H * .19, 210)), room = small ? 92 : W < 1000 ? 80 : 62, tall = a * 1.155;
       var ry = (H - room - 6 - tall) / 2, rx = small ? W / 2 - 8 : Math.min(W / 2 - 24 - a * .62, ry * 2.45);
       cx = W / 2; cy = 6 + tall / 2 + ry; hm.style.setProperty('--cy', cy + 'px');
-      box = S.map(function (s) { var r = +s.style.getPropertyValue('--r'), w = a * Math.sqrt(r); s.style.setProperty('--w', w + 'px'); return [w, w / r]; });
+      box = S.map(function (s) { var r = +s.style.getPropertyValue('--r'), w = a * Math.sqrt(r); s.style.setProperty('--w', w + 'px'); return [w, w / r, $('.cap', s).offsetWidth / 2 + 12]; });
       /* an ellipse with fuller corners, to keep clear of the words; the same distance between pictures everywhere, so they keep one speed */
       var full = function (c) { return Math.sign(c) * Math.pow(Math.abs(c), .8); };
       var i, pts = [], len = [0], N = 720; for (i = 0; i <= N; i++) { var t = i / N * 2 * Math.PI + Math.PI / 2; pts.push([full(Math.cos(t)) * rx, full(Math.sin(t)) * ry]); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); }
@@ -32,7 +32,9 @@
       place();
     }
     function spot(i) { var q = (((i / n + turn) % 1) + 1) % 1 * 720, a = Math.floor(q), f = q - a, p = path[a], r = path[a + 1]; return [p[0] + (r[0] - p[0]) * f, p[1] + (r[1] - p[1]) * f]; }
-    function place() { S.forEach(function (s, i) { var p = spot(i); s._y = p[1]; s.style.transform = 'translate3d(' + (cx + p[0] - box[i][0] / 2) + 'px,' + (cy + p[1] - box[i][1] / 2) + 'px,0)'; }); }
+    function place() { S.forEach(function (s, i) { var p = spot(i); s._y = p[1]; if (s !== lit) s.classList.toggle('up', mouse.matches && p[1] < 0);   /* captions sit outside the circle, clear of the words */
+      var h = box[i][2], x = cx + p[0], o = Math.round(Math.max(h - x, 0) + Math.min(2 * cx - h - x, 0)); if (o !== s._o) s.style.setProperty('--x', (s._o = o) + 'px');   /* a caption near the edge slides back onto the screen */
+      s.style.transform = 'translate3d(' + (cx + p[0] - box[i][0] / 2) + 'px,' + (cy + p[1] - box[i][1] / 2) + 'px,0)'; }); }
     function under() {
       var key = $('.st:focus-visible', hm); if (key) return key;
       if (!mouse.matches) return S.reduce(function (a, b) { return a._y >= b._y ? a : b; });
@@ -48,7 +50,7 @@
     }
     addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') at = { x: e.clientX, y: e.clientY }; }, { passive: true });
     R.addEventListener('pointerleave', function () { at = null; });
-    size(); addEventListener('resize', size); clipsIn(hm); requestAnimationFrame(function (t) { last = t; frame(t); });
+    size(); addEventListener('resize', size); if (D.fonts) D.fonts.ready.then(size); clipsIn(hm); requestAnimationFrame(function (t) { last = t; frame(t); });
     var all = function () { S.forEach(more); }; if (D.readyState === 'complete') all(); else addEventListener('load', all);
   })();
 
