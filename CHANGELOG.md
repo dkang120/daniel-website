@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 — Recommendations: peer quote in regular weight, even spacing kept
+- The LinkedIn peer quote is no longer heavier; the two letters' quotes and the kinds of work still are (Daniel).
+- The LinkedIn icon has the same gap as everything else again.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: LinkedIn icon back where it was
 - The icon has its earlier, bigger gap above it again (Daniel). The list keeps its even spacing.
 - To undo: `git revert` this commit.
