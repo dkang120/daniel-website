@@ -68,13 +68,7 @@ def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, hea
 '''
     out = R / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s)
 
-# ---------- travel photos, on About
-photos = [("images/hero-2-2000.webp", "Daniel and a friend at Byodo-in temple in Uji, Japan", "Uji, Japan", "58% 50%"),
-          ("images/hero-1-2000.webp", "Daniel and a friend with the deer in Nara, Japan", "Nara, Japan", "30% 50%"),
-          ("images/life-ramallah.webp", "Two people talking in the shade of a workshop on a Ramallah side street", "Ramallah, Palestine", "50% 60%"),
-          ("images/hero-6-2000.webp", "A Seoul street reflected in a convex mirror", "Seoul, South Korea", "50% 50%")]
-# travel photos: a row on desktop, a swipe on phones. They sit on About since Dec 31 2026 (Home got shorter).
-swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-position:{o}" ', 1) for p, a, c, o in photos], label="Travel photos", cls="sw")
+
 
 # ---------- home: one line in the middle, pictures of work and life circling it
 JS = '<script>document.documentElement.classList.add("js")</script>\n'   # the quiet filter waits for the script that lifts it
@@ -95,10 +89,10 @@ RING = [
     ("st-ram1", .75, "Ramallah, Palestine", "Volunteering with kids and families", "beyond/", ""),
     ("sq-sc2 sq-sc3 sq-sc1", 1, "[solidcore]", "Campaign concept", "work/solidcore/", "see it"),
     ("st-tm1 st-tm2 st-tm3", 1.5, "TMU Business Network", "0 to 1,000+ members in nine months", "work/tmu-business-network/", "case study"),
-    ("st-uji1", .75, "Uji, Japan", "Byodo-in, the temple on the 10 yen coin", "about/#travel", ""),
+    ("st-uji1", .75, "Uji, Japan", "Byodo-in, the temple on the 10 yen coin", "beyond/", ""),
     ("st-bl1 st-bl2 st-bl3", .8, "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
     ("st-f191", 1.52, "Fitness 19", "#1 in the club, 35 memberships in December", "work/fitness-19/", "case study"),
-    ("st-nara1", .75, "Nara, Japan", "The famous deer", "about/#travel", ""),
+    ("st-nara1", .75, "Nara, Japan", "The famous deer", "beyond/", ""),
     ("CLIP", 1, "Mai Pilates", "Growth marketing intern, in progress", "", ""),
     ("st-sw1", 1.5, "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
     ("st-jc1 st-jc2 st-jc3", .8, "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/", "case study"),
@@ -221,13 +215,7 @@ case("video-research", "AI Video Research Pipeline", "The most-viewed videos wer
  ("JC in Me", "../jc-in-me/"), "A study of 166 TikToks and Reels: none of the 20 most-viewed were in the top 20 by comment rate. How I sampled, measured and would use it.", "images/og-vr.jpg", title="Video Research")
 
 # ---------- about
-jobs = [("Growth Marketing Intern", "Mai Pilates", "Planning a 6-month launch across 6 channels", "Dec 2026 – now", ""), ("Founder", "ModelLab", "Investing library + AI text buddy", "Nov 2026 – now", "../work/paid-social/"), ("Lead Service Specialist", "Fitness 19", "35 sold in December, #1 in club", "Sep 2026 – now", "../work/fitness-19/"), ("Social Media Manager", "JC in Me", "155K+ organic views", "Sep 2025 – Jun 2026", "../work/jc-in-me/"), ("Co-founder &amp; Director of Marketing", "TMU Business Network", "0 to 1,000+ in LinkedIn group", "Sep 2025 – May 2026", "../work/tmu-business-network/"), ("Student Recruitment Associate", "The Master’s University", "1,000+ calls to leads for early enrollment sign-ups", "Jan – Apr 2026", "")]
-def job(r, c, k, d, h):
-    t, e = (f'a href="{h}"', "a") if h else ("div", "div")
-    return f"<li><{t}><b>{c}<em>{r}</em></b><span>{k}</span><i>{d}</i></{e}></li>"
-skills = [("Marketing", "Social media strategy, short-form video, community management, creator seeding, reporting"), ("Sales", "Outbound calling, lead qualification, cold outreach, consultative selling"), ("Tools", "Meta Ads Manager, Klaviyo, HubSpot, Figma, Canva, CapCut, Excel"), ("AI", "Claude, ChatGPT, Gemini video analysis, Gamma"), ("Certifications", "Google Ads Search, HubSpot Inbound Marketing, HubSpot Social Media Marketing, NASM CPT"), ("Languages", "English, Korean")]
-page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can sell: #1 in club membership sales, 155K+ organic views in 90 days, and a campus LinkedIn group grown from 0 to 1,000+ members.", f'''<main class="w pg qu" id="main" tabindex="-1"><h1 class="pg__h">i’m daniel!</h1>
-<div class="abt"><div class="abt__x t">
+page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can sell: #1 in club membership sales, 155K+ organic views in 90 days, and a campus LinkedIn group grown from 0 to 1,000+ members.", f'''<main class="w pg qu" id="main" tabindex="-1"><div class="abt"><h1 class="pg__h">i’m daniel!</h1><div class="abt__x t">
 <p>I’m a <b>social media marketer, closer, and travel enthusiast</b> living in the Bay Area, California. Everything I do comes down to solving two questions: <b>what draws people in</b>, and <b>what makes them say yes</b> once they’re there.</p>
 <p>Right now, I’m the <b>Growth Marketing Intern at Mai Pilates</b>, a startup for Pilates grip socks. I work alongside the owner on the launch, from product sourcing to end-to-end social media management.</p>
 <p>I also ran the Instagram for <a class="u" href="../work/jc-in-me/">JC in Me</a>, a boutique in Santa Clarita, and co-founded the <a class="u" href="../work/tmu-business-network/">TMU Business Network</a> with two classmates. We grew it to <b>over 80% of the student population</b>.</p>
@@ -235,10 +223,7 @@ page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer
 <p>I graduate from The Master’s University in May 2027 with a B.A. in Interdisciplinary Studies (Business Marketing and Biology). I speak <b>English and Korean</b>, am a NASM-certified trainer, and make house music in FL Studio.</p>
 <p class="abt__m"><button class="u" type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></p></div>
 <figure>{img("images/about-portrait-seoul.webp", "Daniel from behind in a white Acne Studios jacket, taking a mirror photo in a fitting room", True)}<figcaption class="s">Seoul, South Korea</figcaption></figure></div>
-<section class="sc" id="experience"><h2>Experience</h2><div><ol class="xp">{"".join(job(*j) for j in jobs)}</ol></div></section>
-<section class="sc" id="skills"><h2>Skills</h2><div><dl class="sk">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in skills)}</dl></div></section>
-<section class="sc" id="kind-words"><h2>Kind words</h2><div class="kw"><blockquote><p class="h">“Daniel is remarkably creative, but equally practical.”</p><cite class="s">Leslie Bess, owner of JC in Me</cite></blockquote><blockquote><p class="h">“Daniel’s main professional strength is his ability to take initiative.”</p><cite class="s">Dr. K, owner of HK Animal Hospital, where I interned</cite></blockquote><p><a class="u" href="../recommendations/">Read the recommendations</a></p></div></section>
-<section class="sc" id="travel"><h2>Travel</h2><div><p>I love seeing the world through other people’s eyes.</p></div><div class="full full--c">{swipe}</div></section></main>''', here="about")
+<section class="trv" id="travel"><a href="../beyond/"><h2>travel</h2><p>I love seeing the world through other people’s eyes.</p></a></section></main>''', here="about")
 
 # ---------- recommendations: the letters, word for word. […] marks the one paragraph Daniel cut from Dr. K's
 RECS = [
@@ -286,9 +271,9 @@ for i, k in enumerate(ks):
 <a class="nx" href="../{n}/"><span class="s">next</span><span class="h go">{ES[n]["h"]}</span></a></div></main>''', here="essays")
 
 # ---------- beyond
-life = [("ramallah", "Two people talking in the shade of a workshop on a Ramallah side street", "Neighborhood work, Ramallah", "Serving alongside local families and shop owners on a community service trip."), ("olives", "Walking in Jerusalem at sunset", "Mount of Olives, Jerusalem", "Walking through the old city at sunset on a service trip."), ("uji-bridge", "Daniel on a bridge in Uji", "Uji Bridge, Japan", "The river town that made Japan’s matcha famous."), ("cafe-hopping", "Matcha from Wabicha café", "Wabicha, Osaka", "Following matcha from its source to a modern Osaka tea bar."), ("yummy-matcha", "Daniel and friends with matcha and soft serve", "Soft serve, Palo Alto", "Field research on the matcha craze."), ("nara-deer", "Feeding deer in Nara", "Feeding the deer, Nara", "Over a thousand deer roam Nara Park, protected as a national natural monument.")]
-L = [cell(f"images/life-{n}.webp", a, f"<b>{t}</b><span>{x}</span>", eager=i < 2) for i, (n, a, t, x) in enumerate(life)]
-page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><div class="by"><h1 class="pg__h">beyond</h1><p class="t">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p>{row(*L[:3], cls="")}{row(*L[3:], cls="")}<figure class="by__f"><video src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" width="1080" height="1920" controls playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video><figcaption class="s"><b>Last Train</b><span>A 15-second film I made. Best with sound.</span></figcaption></figure></div></main>', here="beyond")
+life = [("ramallah", "Two people talking in the shade of a workshop on a Ramallah side street", "Neighborhood work, Ramallah", "Serving alongside local families and shop owners on a community service trip."), ("olives", "Walking in Jerusalem at sunset", "Mount of Olives, Jerusalem", "Walking through the old city at sunset on a service trip."), ("byodoin", "Daniel and a friend at Byodo-in temple in Uji", "Byodo-in, Uji", "The temple on Japan’s 10 yen coin."), ("uji-bridge", "Daniel on a bridge in Uji", "Uji Bridge, Japan", "The river town that made Japan’s matcha famous."), ("nara-deer", "Feeding deer in Nara", "Feeding the deer, Nara", "Over a thousand deer roam Nara Park, protected as a national natural monument."), ("cafe-hopping", "Matcha from Wabicha café", "Wabicha, Osaka", "Following matcha from its source to a modern Osaka tea bar."), ("yummy-matcha", "Daniel and friends with matcha and soft serve", "Soft serve, Palo Alto", "Field research on the matcha craze."), ("seoul", "Daniel and friends reflected in a round street mirror in Seoul at night", "Seoul, South Korea", "Friends in a street mirror.")]
+L = [cell(f"images/life-{n}.webp", a, f"<b>{t}</b><span>{x}</span>", r=.75, eager=i < 4) for i, (n, a, t, x) in enumerate(life)]
+page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><div class="by"><h1 class="pg__h">beyond</h1><p class="t">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p>{row(*L[:4], cls="")}{row(*L[4:], cls="")}<figure class="by__f"><video src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" width="1080" height="1920" controls playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video><figcaption class="s"><b>Last Train</b><span>A 15-second film I made. Best with sound.</span></figcaption></figure></div></main>', here="beyond")
 page("404.html", "Page not found — Daniel Kang", "This page moved or never existed.", f'<main class="w pg nf" id="main" tabindex="-1"><h1 class="pg__h">this page moved or never existed.</h1><p class="me__l"><a class="u" href="/work/">see the work</a><a class="u" href="/{CV}" target="_blank" rel="noopener">résumé</a><a class="u" href="/">home</a></p></main>')
 # [solidcore] and Fieldnote are hand-made pages that link the résumé too: keep its number the same as CV
 for p in ("work/solidcore/index.html", "work/fieldnote/index.html"):
