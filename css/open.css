@@ -3,7 +3,7 @@
    Home and Work are strips that run off the screen; every other page keeps whole pictures.
    Phone: one column; every set of pictures is a swipe, every set of numbers is a short table. */
 @font-face{font-family:Heros;src:url(../fonts/heros-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--m:max(40px,calc((100vw - var(--sb,0px) - 1360px)/2));--g:20px;--hd:64px;--paper:#fcfcfb;--ink:#0f0f0f;--soft:#66666c;--line:#dededc;
+:root{--m:max(40px,calc((100vw - var(--sb,0px) - 1360px)/2));--g:20px;--hd:64px;--paper:#fcfcfb;--ink:#000;--soft:#66666c;--line:#dededc;
 --d:clamp(56px,5.7vw,92px);--h1:clamp(32px,3vw,46px);--h:clamp(22px,1.75vw,27px);--t:17px;--b:15.5px;--s:13.5px;--gap:clamp(80px,7.4vw,120px);--e:cubic-bezier(.2,.7,.1,1)}
 @media(max-width:1000px){:root{--m:32px}}
 @media(max-width:800px){:root{--m:20px;--g:12px;--hd:56px;--d:clamp(40px,13.2vw,84px);--h1:clamp(28px,7.9vw,40px);--h:22px;--t:17px;--b:15.5px;--gap:68px}}
@@ -20,13 +20,16 @@ img,video,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g)}
 @media(min-width:801px){.ph{display:none!important}}@media(max-width:800px){.ph{display:block}.dt{display:none!important}.g{display:block}}
 
-/* header */
+/* header: name and what I do on the left, the menu on the right. The menu is a panel from the right edge: pages on top, contact small at the bottom. */
 .hd{position:sticky;top:0;z-index:30;height:var(--hd);padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;background:var(--paper)}
-.hd a{padding:12px 0}.hd__l{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.035em}.hd__l svg{width:23px;height:23px;flex:none}
-.hd nav>ul{align-items:baseline}.hd .ct{font-size:12.5px;letter-spacing:-.01em}.hd .ct button{padding:12px 0}.hd .ct:not(.ct+.ct){margin-left:16px}.hd ul{display:flex;gap:26px;font-size:15px;letter-spacing:-.02em}.hd li :is(a,button){color:var(--soft);transition:color .2s}.hd li :is(a,button):hover,.hd [aria-current]{color:var(--ink)}
-.mn{display:none}
-@media(max-width:800px){.hd nav>ul{display:none}.mn{display:block}.mn summary{list-style:none;cursor:pointer;padding:12px 0 12px 24px;font-size:16px;letter-spacing:-.02em}.mn summary::-webkit-details-marker{display:none}.mn summary::after{content:"menu"}.mn[open] summary::after{content:"close"}
-.mn>ul{position:fixed;inset:var(--hd) 0 0;background:var(--paper);display:block;padding:20px var(--m);overflow:auto}.mn li a,.mn li button{display:block;width:100%;text-align:left;padding:13px 0;font-size:28px;line-height:1.2;letter-spacing:-.04em;color:var(--ink)}.mn li.sm{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.mn li.sm~li.sm{border:0;margin:0;padding:0}.mn li.sm>*{font-size:17px;letter-spacing:-.02em;padding:10px 0}}
+.hd__n{display:flex;align-items:center;gap:14px;min-width:0}.hd__l{display:flex;align-items:center;gap:8px;padding:12px 0;font-size:16px;letter-spacing:-.03em}.hd__l svg{width:22px;height:22px;flex:none}.hd__r{font-size:13.5px;color:#77777c;white-space:nowrap}
+.mn summary{list-style:none;cursor:pointer;position:relative;z-index:2;width:48px;height:48px;margin-right:-12px;display:grid;place-items:center}.mn summary::-webkit-details-marker{display:none}
+.mn summary i{display:block;position:relative;width:24px;height:15px}.mn summary i::before,.mn summary i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .35s var(--e),top .35s var(--e)}.mn summary i::before{top:0;box-shadow:0 6.75px var(--ink)}.mn summary i::after{top:13.5px}
+.mn[open] summary i::before{top:7px;transform:rotate(45deg);box-shadow:none}.mn[open] summary i::after{top:7px;transform:rotate(-45deg)}
+.mn__d{position:fixed;top:0;right:0;bottom:0;width:max(300px,21vw);background:var(--paper);border-left:1px solid var(--line);padding:84px 24px 32px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:auto;overscroll-behavior:contain;animation:mn .45s var(--e)}@keyframes mn{from{transform:translateX(100%)}}
+.mn li :is(a,button){display:inline-block;padding:9px 12px;font-size:19px;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}.mn li :is(a,button):hover,.mn [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.mn .mn__c li,.mn .mn__c li :is(a,button){font-size:13px;letter-spacing:-.005em;color:var(--soft)}.mn .mn__c li :is(a,button){padding:5px 10px}
+@media(max-width:800px){.hd__r{display:none}.mn__d{width:100%;border:0;padding-top:96px}.mn li :is(a,button){font-size:28px;padding:10px 16px}.mn .mn__c li,.mn .mn__c li :is(a,button){font-size:15px}.mn .mn__c li :is(a,button){padding:10px}}
 
 /* rows: pictures keep their shape and share one height */
 .row{display:flex;gap:var(--g)}.row>*{flex:var(--r) 1 0;min-width:0}.row img,.row video,.row .pn{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;background:#ecece9}
@@ -149,41 +152,33 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 
-/* Home: one line, one strip, three results. One screen on desktop, under two on a phone.
-   The strip drifts by itself; the picture in the middle (or under the pointer) is in colour with its caption, the rest wait in black and white. js/open.js runs it (.run); without it the strip is a plain sideways scroll with every caption showing. */
-.hm{--sh:clamp(240px,37vh,400px);--sg:10px;display:flex;flex-direction:column}
-.hm h1{font-size:clamp(30px,2.9vw,46px);line-height:1.1;letter-spacing:-.045em;color:#8a8a8f;padding:0 var(--m);margin-top:auto}.hm h1 b{font-weight:400;color:var(--ink)}
-.now{padding:12px var(--m) 0;color:var(--soft);font-size:15px}
-.strip{margin:44px 0 auto;min-height:calc(var(--sh) + 66px);overflow-x:auto}
-.strip.run{height:calc(var(--sh) + 66px);overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.strip.drag{cursor:grabbing}
-.track{display:flex;gap:var(--sg);width:max-content}.run .track{will-change:transform}
-.st{display:block;flex:none;width:calc(var(--sh)*var(--r));position:relative}.st:focus-visible{outline:0}.st:focus-visible .fr{outline:2px solid var(--ink);outline-offset:-5px;box-shadow:inset 0 0 0 7px var(--paper)}
-.fr{display:block;height:var(--sh);overflow:hidden;position:relative;background:#e9e9e7}
-.fr :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:filter .7s var(--e),transform 7s linear}.fr .on{opacity:1}
-.js :is(.st,.rw) :is(img,video,.nu){filter:grayscale(1) contrast(.94) brightness(1.04)}.js .lit :is(img,video,.nu){filter:none}.lit .push{transform:scale(1.05)}
-.cap{display:block;position:relative;padding-top:12px;width:max-content;max-width:330px;font-size:14px;line-height:1.4}.cap i{font-style:normal;display:block;color:var(--soft)}
-.run .cap{opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .5s var(--e)}.run .lit .cap{opacity:1;transform:none}
-.res{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;padding:0 var(--m) 32px}
-.res a{display:block;color:var(--soft);font-size:13.5px;transition:color .25s}.res b{display:block;font-weight:400;font-size:19px;line-height:1.25;letter-spacing:-.03em;color:var(--ink)}
-.res .all{text-align:right;align-self:end}.res .all a:hover{color:var(--ink)}
-@media(hover:hover){.res li{transition:opacity .35s}.res:has(a:hover) li:not(:hover){opacity:.35}}
+/* A picture that waits under one quiet filter (--q) and gets its full colour back when it is lit. Shared by Home's circle and the work grid. */
+:root{--q:saturate(.68) sepia(.08) contrast(.88) brightness(1.08)}
+.fr{display:block;overflow:hidden;position:relative;background:#e9e9e7}
+.fr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:filter .45s var(--e)}.fr .on{opacity:1}
+.js .fr>*{filter:var(--q)}.js .lit .fr>*{filter:none}
+.nu{color:#fff;padding:7cqw 6cqw 8cqw;display:flex;flex-direction:column;justify-content:space-between;font-size:max(13px,5cqw);line-height:1.25;letter-spacing:-.02em}.fr:has(.nu){container-type:inline-size}.nu b{font-weight:400;font-size:var(--c);line-height:.8;letter-spacing:-.07em;margin-left:-.05em;white-space:nowrap}
+.cap{display:block;font-size:13.5px;line-height:1.4}.cap :is(i,.go){font-style:normal;display:block;font-size:13px}.cap i{color:var(--soft)}.cap b{font-weight:400}
 
-/* Work: everything. One row per project, words left, its pictures in a strip that runs off the right edge. The row being read is in colour. */
-.wp{--sh:clamp(210px,30vh,300px);--sg:10px;--lb:290px}
-.wp h1{font-size:clamp(30px,2.9vw,46px);line-height:1.1;letter-spacing:-.045em;padding:0 var(--m);margin-top:clamp(36px,5vw,72px)}.wp h2{font-size:15px;color:var(--soft);padding:0 var(--m);margin:84px 0 -24px}
-.rw{display:grid;grid-template-columns:minmax(0,var(--lb)) minmax(0,1fr);column-gap:20px;padding-left:var(--m);margin-top:56px}
-.rw>a{display:flex;flex-direction:column;align-items:flex-start;height:var(--sh);font-size:14px;line-height:1.45;color:var(--soft)}
-.rw h3{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin-bottom:8px;color:var(--ink);transition:color .5s}.js .rw:not(.lit) h3{color:var(--soft)}.rw b{font-weight:400;color:var(--ink);font-size:15.5px}
-.rw .go{margin-top:auto;color:var(--ink);transition:opacity .35s}.js .rw:not(.lit) a:not(:focus-visible) .go{opacity:0}
-.rs{display:flex;gap:var(--sg);height:var(--sh);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-right:var(--m);overscroll-behavior-x:contain;cursor:pointer}.rs::-webkit-scrollbar{display:none}.rs:focus-visible{outline-offset:2px}
-.rs>*{flex:none;height:100%;width:calc(var(--sh)*var(--r));max-width:none;object-fit:cover;background:#e9e9e7;transition:filter .7s var(--e)}
-.rs .nu{background:#c8102e;color:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px}.nu b{color:#fff;font-size:calc(var(--sh)*.52);line-height:.8;letter-spacing:-.07em}
-.add{display:grid;grid-template-columns:var(--lb) minmax(0,1fr);column-gap:20px;padding:0 var(--m);margin-top:84px}.wp .add h2{margin:0;padding:13px 0 0}
-.mo li>*{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-top:1px solid var(--line);color:var(--soft);font-size:14px}.mo li:last-child>*{border-bottom:1px solid var(--line)}.mo b{font-weight:400;font-size:18px;letter-spacing:-.03em;color:var(--ink);transition:transform .5s var(--e)}.mo div b{color:var(--soft)}
-@media(hover:hover){.mo a:hover b{transform:translateX(.28em)}}
-.wp .bb{padding:84px var(--m) clamp(40px,4vw,56px) calc(var(--m) + var(--lb) + 20px)}
-@media(max-width:800px){.hm{--sh:min(40svh,350px);--sg:8px}.hm h1{font-size:33px;margin-top:36px}.now{font-size:14.5px;padding-top:10px}.strip{margin:32px 0 0}
-.res{display:block;padding:26px var(--m) 28px}.res li{border-top:1px solid var(--line)}.res a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0}.res b{font-size:16px;order:-1}.res .all{text-align:left}
-.wp{--sh:250px;--sg:8px}.wp h1{font-size:33px;margin-top:36px}.wp h2{margin:64px 0 -14px}.rw{display:block;padding:0;margin-top:44px}.rw>a{height:auto;padding:0 var(--m) 14px}.rw h3{margin-bottom:4px}.rw .go{display:none}.rs{padding:0 var(--m)}
-.add{display:block;margin-top:64px}.wp .add h2{margin:0 0 14px;padding:0}.mo li>*{display:block}.mo b{display:block}.wp .bb{padding:64px var(--m) 40px}}
-@media(prefers-reduced-motion:reduce){.lit .push{transform:none}}
+/* Home: one line in the middle, the menu under it, and pictures circling both. One screen, desktop and phone. js/open.js moves the circle (.run); without it the pictures sit in rows under the line. */
+.hm{position:relative;text-align:center;padding:0 var(--m) 56px}
+.mid{position:relative;z-index:2}.hm h1{font-size:min(5.4vw,8.2vh,92px);line-height:1;letter-spacing:-.055em}.hm h1 .l:last-child{display:block}
+.res{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:22px;font-size:14px;color:var(--soft)}.res b{font-weight:400;color:var(--ink)}.res a{transition:color .25s}.res a:hover{color:var(--ink)}
+.go2{display:flex;justify-content:center;gap:26px;margin-top:18px;font-size:15px;letter-spacing:-.015em}.go2 a{display:block;padding:8px 0}.go2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.ring{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 16px;padding-top:48px}.st{display:block;width:calc(150px*var(--r));max-width:100%}.st .fr{aspect-ratio:var(--r)}.st .cap{padding-top:8px}
+.foot{position:absolute;left:var(--m);right:var(--m);bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.hm.run{overflow:hidden;overflow:clip visible;padding:0;min-height:540px}.run .mid{position:absolute;left:50%;top:var(--cy);transform:translate(-50%,-47%);width:max-content}
+.run .ring{display:block;padding:0}.run .st{position:absolute;left:0;top:0;width:var(--w);max-width:none;will-change:transform}.run .st .fr{transition:transform .6s var(--e)}
+.run .st .cap{position:absolute;left:calc(50% + var(--x,0px));top:100%;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;gap:0 10px;width:max-content;transform:translateX(-50%);padding-top:7px;opacity:0;pointer-events:none;transition:opacity .25s,transform .6s var(--e)}
+.run .lit{z-index:3}.run .lit .fr{transform:scale(1.14)}.run .lit .cap{opacity:1;transform:translate(-50%,calc(var(--w)/var(--r)*.07))}.run .up .cap{top:auto;bottom:100%;padding:0 0 7px}.run .lit.up .cap{transform:translate(-50%,calc(var(--w)/var(--r)*-.07))}.run .cap :is(i,b:not(:has(~.go))){grid-column:1/3}.run .cap .go{grid-area:1/2;justify-self:start}.run .cap b:has(~.go){justify-self:end}
+body:has(.run) .hd:not(:has([open])){z-index:2}@media(hover:hover){.hd__r,.foot{transition:opacity .25s}body:has(.run .lit.up) .hd__r,.run:has(.lit:not(.up)) .foot{opacity:0}}   /* the small gray lines step back while a caption is beside them */
+@media(min-width:801px) and (max-width:1000px){.run .st .cap{max-width:166px}}@media(min-width:801px) and (max-height:660px){.hm h1{font-size:min(5.4vw,7.5vh)}}.st:focus-visible{outline:0}.st:focus-visible .fr{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Work: everything, as squares, edge to edge. Four across, two on a phone. */
+.gd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;padding:8px 16px 72px}.gd>li{scroll-margin-top:calc(var(--hd) + 8px)}.tl{display:block}.tl .fr{aspect-ratio:1}.gd .cap{padding:10px 0 0;position:relative}.gd .cap b{font-size:15.5px;letter-spacing:-.02em}
+.gd .go{position:absolute;right:0;top:11px}
+.gd .bb{padding:0}.gd .bb__b{--x:775;--y:70;aspect-ratio:1}
+@media(hover:hover){.gd .go{opacity:0;transition:opacity .3s}.tl:is(:hover,:focus-visible) .go{opacity:1}}
+@media(hover:none){.js .tl .fr>*{filter:none}}
+@media(max-width:800px){.hm h1{font-size:min(9.2vw,6vh,64px)}.hm h1 .l{display:block}.res{display:block;margin-top:12px;font-size:12.5px;line-height:1.5}.go2{margin-top:6px;font-size:14px}.go2 li:not(:first-child){display:none}.go2 li a::after{content:" →"}.foot{bottom:16px;font-size:12.5px}
+.gd{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;padding:4px 10px 56px}.gd .cap b{font-size:15px}.gd .go{position:static}}

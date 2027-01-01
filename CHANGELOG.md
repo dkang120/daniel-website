@@ -1,5 +1,19 @@
 # Changelog
 
+## 2027-01-01 — Home as a circle, work as a grid, menu in a panel
+Daniel's notes on the one-strip Home, then: "make the layout of the page like coleman/s and have the homepage be designed like copy clare's with the gallery circling around center text". References: getcoleman.com and copyclare.com.
+- **Home** (Clare): the line in the middle in black, the three results and the pages under it, and ten pictures circling them. One screen on desktop and phone. The path is a true oval, a lap is two minutes (LAP in js/open.js), and each picture drifts a few pixels off the line so they don't look like they run on a track. Nothing a visitor does moves it.
+- **Pictures**: all in color under one quiet filter (--q in css/open.css). The one under the pointer gets its full color, grows a little, runs through its project's pictures, and shows its caption with "case study" or "see it" when it has a page. Captions sit on the outside of the circle, and the small gray lines step back while one shows. On phones the picture at the bottom does this. Order, captions and links are the RING list in tools/open/build.py.
+- **Every page** (Coleman): name on the left with the current role beside it, a three-line menu on the right. The menu is a panel from the right edge: pages on top, contact small at the bottom. Escape or a click beside it closes it.
+- **Work** (Coleman's portfolio): twelve squares, edge to edge, four across and two on a phone, each with its name and result. The last one is the billboard (still names the ?for= company and copies the email). The list is GRID in tools/open/build.py; the squares come from tools/open/squares.py.
+- **About**: the picture is the Acne Studios fitting-room photo (was the Uji bridge).
+- Black is #000 on every page that uses css/open.css (was #0f0f0f).
+- The Uji picture no longer cuts to the bridge photo, because the caption names the temple.
+- A keyboard holds the circle still on the focused picture. Reduced motion never starts it. Without the script the pictures sit in rows under the line.
+- Gone: the strip on Home, the rows on Work, and their pictures (images/wk-*).
+- Not tested in Safari.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — New Home (one strip) and a work page
 Daniel's direction: Home is a polished gallery of at most two screens, and everything else has its own work page. He saw both as a mockup first ("great lets push it").
 - **Home**: the line "social media marketer who can sell.", one drifting strip, and three results. One screen on desktop, about one and a quarter on a phone. The strip mixes results, campaign concepts and travel photos in black and white. The picture in the middle, or under the pointer, turns to color, shows its caption and cuts between its project's pictures. It drifts by itself, waits under the pointer, and can be dragged, swiped or scrolled sideways. Hovering a result brings that project over.
