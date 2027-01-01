@@ -181,12 +181,12 @@ body:has(.run) .hd:not(:has([open])){z-index:2}@media(hover:hover){.hd__r,.foot{
 @media(max-width:800px){.qu .pg__h{font-size:min(10.6vw,54px);margin-bottom:20px}.qu .abt figure{padding-top:0}.qu .abt{row-gap:0}.trv a{flex-direction:column}.trv h2{font-size:30px}.trv p{margin:0}}
 
 /* Recommendations: one narrow centered column in Home's type, after getcoleman.com/cv. Black for the name or the words, gray for what goes with it. */
-.rc{text-align:center}.rc h1+.rc__c{margin-top:clamp(16px,3.2vw,46px)}.rc__c{display:grid;gap:18px;max-width:500px!important;margin-top:clamp(36px,4.4vw,64px)}.rc__c+.rc__c{margin-top:40px}
+.rc{text-align:center}.rc h1+.rc__c{margin-top:clamp(16px,3.2vw,46px)}.rc__c{display:grid;gap:26px;max-width:500px!important;margin-top:clamp(36px,4.4vw,64px)}.rc .rc__c+.rc__c{margin-top:26px}
 .rc__c :is(blockquote,dt){text-wrap:balance}.rc__c :is(li>p,dd){color:var(--soft);text-wrap:balance}
 .rc__l summary{list-style:none;cursor:pointer}.rc__l summary::-webkit-details-marker{display:none}.rc__l summary>span:not(.vh){display:block;text-wrap:balance}.rc__b{color:var(--soft)}
 .rc__q{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:#0f0f0f55;transition:text-decoration-color .2s}.rc__l summary:hover .rc__q{text-decoration-color:var(--ink)}
 .rc__l blockquote{text-align:left;padding:18px 0 26px}.rc__l p{color:var(--soft);text-wrap:pretty}.rc__l p+p{margin-top:.85em}
-.rc__in{margin-top:34px}.rc__in a{display:inline-grid;place-items:center;width:48px;height:48px}
+.rc__in{margin-top:12px}.rc__in a{display:inline-grid;place-items:center;width:48px;height:48px}
 @media(max-width:800px){.rc__c{margin-top:32px}}
 
 /* Beyond: an open space. js/open.js places the photos, moves them and wraps the space around; .sea.adrift is the moving one, without it the photos sit in rows */

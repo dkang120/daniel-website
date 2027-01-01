@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Recommendations: even spacing
+- Every quote, kind of work and the LinkedIn icon now has the same gap above it. Before, the gap was bigger between the two groups.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: "From a peer on LinkedIn"
 - The last quote's signature now says where it came from (Daniel).
 - To undo: `git revert` this commit.
