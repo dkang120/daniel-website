@@ -137,7 +137,7 @@ def tile(i, id, pics, name, line, href, go):
     return f'<li id="{id}"><{t} class="tl">{frame(pics, i < 8)}<span class="cap"><b>{name}</b><i>{line}</i>{f"""<span class="go">{go}</span>""" if go else ""}</span></{t.split()[0]}></li>'
 page("work/index.html", "Work — Daniel Kang", "Work by Daniel Kang: an Instagram at 155K+ organic views in 90 days, #1 in club membership sales, a LinkedIn group from 0 to 1,000+ members, Meta ads, and campaign concepts for [solidcore] and Bloom Nutrition.", f'''<main class="wp" id="main" tabindex="-1"><h1 class="vh">Work</h1>
 <ul class="gd">{"".join(tile(i, *x) for i, x in enumerate(GRID))}
-<li class="bb" id="contact"><button class="bb__b" type="button" data-mail aria-label="Hiring? Say hi. Copy Daniel’s email"><span class="bb__in">{img("images/board-day.webp", "")}<span class="bb__f"><span class="bb__h"><span>hiring?</span><br>say hi.</span></span></span></button><p class="cap" aria-hidden="true"><b>Hiring?</b><i>Copies my email</i></p><p class="vh" id="bb-say" role="status"></p></li></ul>
+<li class="bb" id="contact"><a class="bb__b" href="mailto:{MAIL}" aria-label="Hiring? Say hi. Email Daniel"><span class="bb__in">{img("images/board-day.webp", "")}<span class="bb__f"><span class="bb__h"><span>hiring?</span><br>say hi.</span></span></span></a><p class="cap" aria-hidden="true"><b>Hiring?</b></p></li></ul>
 </main>''', here="work", head=JS)
 
 # ---------- cases
@@ -267,7 +267,7 @@ def said(q, k):
     r = RECS[k]; body = "".join(f"<p>{x}</p>" for x in ["To Whom It May Concern,"] + r["text"] + [f'{r["close"]}<br>{r["name"]}'])
     return f'<li><details class="rc__l"><summary><span class="rc__q">“{q}”</span><span class="rc__b">{r["name"]} – {r["role"]}</span><span class="vh">Read the full letter</span></summary><blockquote>{body}</blockquote></details></li>'
 IN = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-.95 1.84-1.95 3.78-1.95 4.04 0 4.79 2.5 4.79 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.84 0-2.12 1.35-2.12 2.75V21h-4z"/></svg>'
-page("recommendations/index.html", "Recommendations — Daniel Kang", "What the people I’ve worked for say about working with me.", f'''<main class="w pg qu rc" id="main" tabindex="-1"><h1 class="pg__h">recommendations</h1>
+page("recommendations/index.html", "Recommendations — Daniel Kang", "What the people I’ve worked for say about working with me.", f'''<main class="w pg qu rc" id="main" tabindex="-1"><h1 class="vh">Recommendations</h1>
 <ul class="rc__c">{"".join(said(*x) for x in SAID)}</ul>
 <dl class="rc__c">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in KINDS)}</dl>
 <p class="rc__in"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener" aria-label="LinkedIn">{IN}</a></p></main>''', here="recommendations")

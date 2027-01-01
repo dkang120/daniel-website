@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 — Recommendations without a title, hiring square opens an email
+- The recommendations page starts on the first quote (Daniel picked "no title"). The heading is still there for screen readers.
+- The hiring square on the work page is now a link that opens an email to Daniel. The line "Copies my email" is gone.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Dr. K's letter: one paragraph cut
 - The paragraph on areas for growth is out (Daniel: "sure cut it"); "[…]" marks the place.
 - To undo: `git revert` this commit.

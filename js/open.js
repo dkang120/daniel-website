@@ -96,15 +96,9 @@
     addEventListener('pagehide', function () { mn.open = false; R.style.overflow = ''; });   /* leaving by the logo: Back must not bring the menu back open */
   }
 
+  D.addEventListener('click', function (e) { if (e.target.closest('a.bb__b')) try { posthog.capture('email_opened', { from: 'billboard' }); } catch (x) {} });   /* the billboard is a mailto link */
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-mail]'); if (!b) return;
-    if (b.classList.contains('bb__b')) {                      /* the billboard answers on the board itself */
-      var h = $('.bb__h', b), tell = $('#bb-say'), sign = function (m, said) { if (!h._was) { h._was = h.innerHTML; h._fs = h.style.fontSize; } h.innerHTML = m; h.style.fontSize = ''; if (h.offsetWidth > 1500) h.style.fontSize = Math.floor(350 * 1500 / h.offsetWidth) + 'px'; tell.textContent = said; clearTimeout(b._t); b._t = setTimeout(function () { h.innerHTML = h._was; h.style.fontSize = h._fs; h._was = ''; tell.textContent = ''; }, 2600); };
-      var fail = function () { sign('kangd4u<br>@gmail.com', 'kangd4u@gmail.com'); };
-      if (navigator.clipboard) navigator.clipboard.writeText('kangd4u@gmail.com').then(function () { sign('email<br>copied.', 'Email copied'); }, fail); else fail();
-      try { posthog.capture('email_copied', { from: 'billboard' }); } catch (x) {}
-      return;
-    }
     var say = function (x) { var was = b.dataset.t || (b.dataset.t = b.textContent), name = b.dataset.n || (b.dataset.n = b.getAttribute('aria-label') || ''); if (!b.style.minWidth && !b.closest('.mn')) b.style.minWidth = b.offsetWidth + 'px'; b.textContent = x; if (name) b.setAttribute('aria-label', x === 'copied' ? 'Email address copied' : name); clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = was; if (name) b.setAttribute('aria-label', name); }, 2200); };
     if (navigator.clipboard) navigator.clipboard.writeText('kangd4u@gmail.com').then(function () { say('copied'); }, function () { say('kangd4u@gmail.com'); }); else say('kangd4u@gmail.com');
     try { posthog.capture('email_copied'); } catch (x) {}
