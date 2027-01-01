@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 — Recommendations: the quotes open the letters
+- Three lines instead of four: Leslie's second one is gone. Leslie's and Dr. K's lines are now links that open their full letters, so the two separate letter links are gone. Dr. K's letter is complete again. The LinkedIn line has a new signature.
+- The list of jobs and dates is gone from that page; the kinds of work stay.
+- Mai Mai is now Mai Pilates on every page (Daniel: "its mai pilates"). The résumé still says Mai Mai.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — About in Daniel's words, slower circle
 - The text on About is Daniel's own new version, with spelling, punctuation and a little wording fixed. "Over 80% of the student population" (TMU Business Network) is Daniel's number, chosen over the résumé's "0 to 1,000+ members". The ModelLab paragraph is gone; ModelLab stays in the Experience list.
 - About uses Home's type: the same big line, 15px text in gray with the important words in black.
