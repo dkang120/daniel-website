@@ -7,7 +7,7 @@ I = pathlib.Path(__file__).resolve().parent.parent.parent / "images"
 S = [("jc1", "case-jc-3", .5, 1, 1), ("jc2", "case-jc-2", .5, .6, 1), ("jc3", "case-jc-6", .5, .5, 1), ("f191", "tile-f19-desk", .5, .5, 1),
      ("tm1", "case-tmu-4", .6, .5, 1), ("tm2", "case-tmu-1", .5, .5, 1), ("tm3", "case-tmu-2", .6, .5, 1),
      ("ml1", "tile-ml-buddy-still", .5, .5, 1), ("ml2", "case-paid-redday", .5, 0, 1), ("ml3", "case-paid-blackfriday", .5, 0, 1),
-     ("sc1", "sc8-post1", .5, .3, .84), ("sc2", "sc8-post2", .5, .43, .84), ("sc3", "sc8-post3", .5, .43, .84),
+     ("sc1", "sc8-post1", .5, .3, .84), ("sc2", "sc8-post2", .5, .423, .84), ("sc3", "sc8-post3", .5, .423, .84),
      ("bl1", "bloom-pool", .5, .25, 1), ("bl2", "bloom-cherry", .5, .5, 1), ("bl3", "bloom-plus", .5, .25, 1),
      ("fn1", "fn2-three", .5, .5, 1), ("fn2", "fn2-set", .5, .6, 1), ("fn3", "fn2-label", .5, .7, 1),
      ("em1", "case-email-welcome", .5, 0, 1), ("em2", "case-email-drop", .5, .5, 1)]

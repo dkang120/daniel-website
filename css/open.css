@@ -169,7 +169,7 @@ body:has(.run) .hd:not(:has([open])){z-index:2}@media(hover:hover){.hd__r,.foot{
 .gd .go{position:absolute;right:0;top:11px}
 .gd .bb{padding:0}.gd .bb__b{--x:775;--y:70;aspect-ratio:1}
 @media(hover:hover){.gd .go{opacity:0;transition:opacity .3s}.tl:is(:hover,:focus-visible) .go{opacity:1}}
-@media(hover:none){.js .tl .fr>*{filter:none}}
+.js .tl .fr>*{filter:none}   /* full color here; the quiet filter is for Home and Beyond */
 @media(max-width:800px){.hm h1{font-size:min(9.2vw,6vh,64px)}.hm h1 .l{display:block}.res{display:block;margin-top:12px;font-size:12.5px;line-height:1.5}.go2{margin-top:6px;font-size:14px}.go2 li:not(:first-child){display:none}.go2 li a::after{content:" →"}.foot{bottom:16px;font-size:12.5px}
 .gd{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;padding:4px 10px 56px}.gd .cap b{font-size:15px}.gd .go{position:static}}
 
