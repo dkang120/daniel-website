@@ -162,7 +162,7 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 
 /* Home: one line in the middle, the menu under it, and pictures circling both. One screen, desktop and phone. js/open.js moves the circle (.run); without it the pictures sit in rows under the line. */
 .hm{position:relative;text-align:center;padding:0 var(--m) 56px}
-.mid{position:relative;z-index:2}.hm h1{font-size:min(5.4vw,8.3vh,92px);line-height:1;letter-spacing:-.055em}.hm h1 .l:last-child{display:block}
+.mid{position:relative;z-index:2}.hm h1{font-size:min(5.4vw,8.2vh,92px);line-height:1;letter-spacing:-.055em}.hm h1 .l:last-child{display:block}
 .res{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:22px;font-size:14px;color:var(--soft)}.res b{font-weight:400;color:var(--ink)}.res a{transition:color .25s}.res a:hover{color:var(--ink)}
 .go2{display:flex;justify-content:center;gap:26px;margin-top:18px;font-size:15px;letter-spacing:-.015em}.go2 a{display:block;padding:8px 0}.go2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .ring{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 16px;padding-top:48px}.st{display:block;width:calc(150px*var(--r));max-width:100%}.st .fr{aspect-ratio:var(--r)}.st .cap{padding-top:8px}
@@ -172,7 +172,7 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 .run .st .cap{position:absolute;left:calc(50% + var(--x,0px));top:100%;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;gap:0 10px;width:max-content;transform:translateX(-50%);padding-top:7px;opacity:0;pointer-events:none;transition:opacity .25s,transform .6s var(--e)}
 .run .lit{z-index:3}.run .lit .fr{transform:scale(1.14)}.run .lit .cap{opacity:1;transform:translate(-50%,calc(var(--w)/var(--r)*.07))}.run .up .cap{top:auto;bottom:100%;padding:0 0 7px}.run .lit.up .cap{transform:translate(-50%,calc(var(--w)/var(--r)*-.07))}.run .cap :is(i,b:not(:has(~.go))){grid-column:1/3}.run .cap .go{grid-area:1/2;justify-self:start}.run .cap b:has(~.go){justify-self:end}
 body:has(.run) .hd:not(:has([open])){z-index:2}@media(hover:hover){.hd__r,.foot{transition:opacity .25s}body:has(.run .lit.up) .hd__r,.run:has(.lit:not(.up)) .foot{opacity:0}}   /* the small gray lines step back while a caption is beside them */
-@media(min-width:801px) and (max-width:1000px){.run .st .cap{max-width:190px}}.st:focus-visible{outline:0}.st:focus-visible .fr{outline:2px solid var(--ink);outline-offset:3px}
+@media(min-width:801px) and (max-width:1000px){.run .st .cap{max-width:166px}}@media(min-width:801px) and (max-height:660px){.hm h1{font-size:min(5.4vw,7.5vh)}}.st:focus-visible{outline:0}.st:focus-visible .fr{outline:2px solid var(--ink);outline-offset:3px}
 
 /* Work: everything, as squares, edge to edge. Four across, two on a phone. */
 .gd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;padding:8px 16px 72px}.gd>li{scroll-margin-top:calc(var(--hd) + 8px)}.tl{display:block}.tl .fr{aspect-ratio:1}.gd .cap{padding:10px 0 0;position:relative}.gd .cap b{font-size:15.5px;letter-spacing:-.02em}
@@ -180,5 +180,5 @@ body:has(.run) .hd:not(:has([open])){z-index:2}@media(hover:hover){.hd__r,.foot{
 .gd .bb{padding:0}.gd .bb__b{--x:775;--y:70;aspect-ratio:1}
 @media(hover:hover){.gd .go{opacity:0;transition:opacity .3s}.tl:is(:hover,:focus-visible) .go{opacity:1}}
 @media(hover:none){.js .tl .fr>*{filter:none}}
-@media(max-width:800px){.hm h1{font-size:min(9.4vw,6.2vh,64px)}.hm h1 .l{display:block}.res{display:block;margin-top:12px;font-size:12.5px;line-height:1.5}.go2{margin-top:6px;font-size:14px}.go2 li:not(:first-child){display:none}.go2 li a::after{content:" →"}.foot{bottom:16px;font-size:12.5px}
+@media(max-width:800px){.hm h1{font-size:min(9.2vw,6vh,64px)}.hm h1 .l{display:block}.res{display:block;margin-top:12px;font-size:12.5px;line-height:1.5}.go2{margin-top:6px;font-size:14px}.go2 li:not(:first-child){display:none}.go2 li a::after{content:" →"}.foot{bottom:16px;font-size:12.5px}
 .gd{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;padding:4px 10px 56px}.gd .cap b{font-size:15px}.gd .go{position:static}}
