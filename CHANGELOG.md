@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Header: name only
+- "Growth Marketing Intern at Mai Pilates" is off the top left of every page (Daniel). About still says it.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: even spacing
 - Every quote, kind of work and the LinkedIn icon now has the same gap above it. Before, the gap was bigger between the two groups.
 - To undo: `git revert` this commit.

@@ -61,7 +61,7 @@ def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, hea
 </head>
 <body>
 {first}<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><p class="hd__n"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><span class="hd__r">Growth Marketing Intern at Mai Pilates</span></p><nav aria-label="Primary"><details class="mn"><summary aria-label="Menu"><i></i></summary><div class="mn__d"><ul>{li}</ul><ul class="mn__c"><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li>San Ramon, CA</li></ul></div></details></nav></header>
+<header class="hd"><p class="hd__n"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a></p><nav aria-label="Primary"><details class="mn"><summary aria-label="Menu"><i></i></summary><div class="mn__d"><ul>{li}</ul><ul class="mn__c"><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li>San Ramon, CA</li></ul></div></details></nav></header>
 {main.replace("{}", up)}
 {f if foot else ""}
 </body>
