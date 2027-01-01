@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2027-01-01 — About in Daniel's words, slower circle
-- The text on About is Daniel's own new version, with spelling, punctuation and a little wording fixed. "Over 80% of the student population" reads "0 to 1,000+ members", the résumé's number. The ModelLab paragraph is gone; ModelLab stays in the Experience list.
+- The text on About is Daniel's own new version, with spelling, punctuation and a little wording fixed. "Over 80% of the student population" (TMU Business Network) is Daniel's number, chosen over the résumé's "0 to 1,000+ members". The ModelLab paragraph is gone; ModelLab stays in the Experience list.
 - About uses Home's type: the same big line, 15px text in gray with the important words in black.
 - Every page: the header and footer sit 2% of the window from its edges (29px at 1440, measured on copyclare.com), at every width. They used to stop at a 1360px column on wide screens. The page column is now 1400px.
 - **Recommendations** is a new page, second in the menu: one narrow centered column after getcoleman.com/cv (lines people wrote, where Daniel worked, kinds of work, LinkedIn) in Home's type. The lines are word for word, from the two letters and one from a friend on LinkedIn; the letters open under the lines. Dr. K's is marked "in part" because one paragraph is left out. Lists: RECS, SAID, WHERE and KINDS in tools/open/build.py. The old /recommendation/ address leads here. About keeps its two quotes and links here.
