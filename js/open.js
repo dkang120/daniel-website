@@ -16,12 +16,12 @@
   };
 
   /* Home: the pictures circle the line slowly. Nothing a visitor does moves them; a keyboard holds them still while a picture is focused, and reduced motion never starts them.
-     The picture under the pointer (on a phone, the one at the bottom) is lit: full colour, a little bigger, its caption, and a cut between its own pictures. */
+     The picture under the pointer (on a phone, the one at the bottom) is lit: full colour, a little bigger, its caption (not on a phone), and a cut between its own pictures. */
   var hm = $('.hm'); if (hm) (function () {
     var LAP = 200, S = [].slice.call(hm.querySelectorAll('.st')), n = S.length, lit = null, at = null, turn = 0, last = 0, cut = 0, path = [], box = [], sway = 0, cx, cy;
     hm.classList.add('run'); S.forEach(function (s) { s.draggable = false; });
     function size() {
-      var W = hm.clientWidth, H = hm.clientHeight, small = phone.matches, a = small ? Math.min(W * .19, H * .125) : Math.max(84, Math.min(W * .106, H * .176, 200)), room = small ? 92 : W < 1000 ? 84 : 66, tall = a * 1.155;
+      var W = hm.clientWidth, H = hm.clientHeight, small = phone.matches, a = small ? Math.min(W * .19, H * .125) : Math.max(84, Math.min(W * .106, H * .176, 200)), room = small ? 26 : W < 1000 ? 84 : 66, tall = a * 1.155;
       var ry = (H - room - 6 - tall) / 2, rx = small ? W / 2 - 8 : Math.min(W / 2 - 24 - a * .62, ry * 2.45);
       cx = W / 2; cy = 6 + tall / 2 + ry; hm.style.setProperty('--cy', cy + 'px');
       box = S.map(function (s) { var r = +s.style.getPropertyValue('--r'), w = a * Math.sqrt(r); s.style.setProperty('--w', w + 'px'); return [w, w / r, $('.cap', s).offsetWidth / 2 + 12]; });
