@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Dr. K's letter: one paragraph cut
+- The paragraph on areas for growth is out (Daniel: "sure cut it"); "[…]" marks the place.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: the quotes open the letters
 - Three lines instead of four: Leslie's second one is gone. Leslie's and Dr. K's lines are now links that open their full letters, so the two separate letter links are gone. Dr. K's letter is complete again. The last line is signed "From a peer".
 - The list of jobs and dates is gone from that page; the kinds of work stay.
