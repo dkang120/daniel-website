@@ -126,7 +126,7 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 .me__l{gap:0 24px;margin:-10px 0}.me__l>*,.abt__m button{display:inline-flex;align-items:center;min-height:44px}.abt__m{margin:-10px 0}
 .ins{margin-top:24px;width:min(100%,260px)}
 .tw{height:auto;aspect-ratio:1.6;gap:4px}.tw b{font-size:25vw}.tw p{font-size:16px}
-.ft{flex-direction:column;align-items:flex-start;gap:0;font-size:16px;padding-top:16px;padding-bottom:24px}.ft ul{flex-wrap:wrap;gap:0 22px}.ft p{order:3;padding-top:12px;font-size:14px}
+.ft{display:none}.pg{padding-bottom:56px}   /* no footer on phones: the menu has every page, the email and LinkedIn */
 .pg__k{margin-bottom:10px;font-size:var(--b)}.mt{display:block;margin:18px 0 28px;font-size:14.5px}.mt span{display:block}
 .nt{margin-top:16px}.nb,.nb--2{display:block;padding-top:20px}.nb div{display:grid;grid-template-columns:7.6rem 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.nb div:last-child{border-bottom:1px solid var(--line)}.nb dt{font-size:32px}.nb dd{margin:0;font-size:14.5px;line-height:1.35}
 .sc{display:block}.sc>h2{margin-bottom:10px;font-size:var(--h);padding:0}.sc .row,.sc .bx,.sc .tb,.sc .bars,.sc .full{margin-top:24px}.sc .full>*{margin-top:0}.sc .full .nt{margin-top:22px}

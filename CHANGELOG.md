@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — No footer on phones
+- Every page on a phone ends with its own content; the menu still has every page, the email and LinkedIn (Daniel). Desktop keeps the footer.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: a different line from Leslie's letter
 - "He understood our brand voice..." replaces "I recommend him without hesitation." It opens the same full letter (Daniel).
 - To undo: `git revert` this commit.
