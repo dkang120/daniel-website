@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-31 — Home: shorter, with two rows of pictures (option B)
+Daniel picked option B of the Home trim ("B go"). Desktop Home is 3,127 px tall at 1440 wide (was 6,559): about three and a half screens instead of seven.
+- **Home on desktop**: JC in Me leads at full width, with its name on the left, "155K+ organic views in 90 days" on the right at the same size, and the role under the name. The owner's quote stays. Fitness 19 (the red 35), TMU Business Network and ModelLab share one row of pictures, and [solidcore], Bloom Nutrition and Fieldnote share a second row. Each picture keeps its own shape and the row shares one height. Captions give the name, the result and the role.
+- The three spec pictures still open once as they come on screen (brackets part, the pool fills, the light comes up). With reduced motion or no script they sit open.
+- Off desktop Home: the bio, the travel photos, the sentence under each project, the "#1 in the club" tile and the second ModelLab ad. The case pages and About still have all of it.
+- **Home on phones**: same layout. The bio is two sentences and the travel photos are gone.
+- **About**: new last section, "Travel", with the line "I love seeing the world through other people's eyes." and the four travel photos (a row on desktop, a swipe on phones).
+- Fieldnote's picture in the desktop row is the bottle close-up from the current brand (fn2-label.webp).
+- js/open.js no longer moves the bio after the work or runs the photo click-through, since both are gone from Home.
+- Not tested in Safari.
+- To undo: `git revert` this commit.
+
 ## 2026-12-31 — Site: edits from the independent audit
 Daniel: "make all changes", "push once done". The full list with reasons is section 17 of the audit report.
 - **JC in Me**: role line names the work (strategy, filming, editing, captions, community, reporting). New sentences on the weekly series, the tools, replies and the monthly report. The chart note gives the dates (March to June 2026) and links the Insights screenshot, which also sits under the numbers. "+401%" says what it is measured against (about 31,000 views in the 90 days before). The closing quote is a different line from the owner's letter, so Home's quote isn't repeated. Reel captions add likes and comments and "made on a return visit". The two posts sit in frames. Clips have a play and pause button and wait for a tap when motion is reduced.

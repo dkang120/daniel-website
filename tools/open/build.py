@@ -85,14 +85,31 @@ photos = [("images/hero-2-2000.webp", "Daniel and a friend at Byodo-in temple in
           ("images/hero-1-2000.webp", "Daniel and a friend with the deer in Nara, Japan", "Nara, Japan", "30% 50%"),
           ("images/life-ramallah.webp", "Two people talking in the shade of a workshop on a Ramallah side street", "Ramallah, Palestine", "50% 60%"),
           ("images/hero-6-2000.webp", "A Seoul street reflected in a convex mirror", "Seoul, South Korea", "50% 50%")]
-gal = "".join(f'<img {"class=on " if i == 0 else "aria-hidden=true data-"}src="{{}}{p}?v={v(p)}" alt="{a}" data-place="{c}" style="object-position:{o}" loading="lazy" decoding="async">' for i, (p, a, c, o) in enumerate(photos))
-
-swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-position:{o}" ', 1) for p, a, c, o in photos], label="Travel photos", cls="sw ph")
+# travel photos: a row on desktop, a swipe on phones. They sit on About since Dec 31 2026 (Home got shorter).
+swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-position:{o}" ', 1) for p, a, c, o in photos], label="Travel photos", cls="sw")
 ADP = [("images/case-paid-blackfriday.webp", "Black Friday ad: a lock screen on Friday with a ModelLab text, everyone’s spending today. we’re just setting up ur plan"), ("images/case-paid-redday.webp", "Market dip ad: a lock screen on Monday with a ModelLab text, market’s down 10% today, totally normal. don’t touch anything")]
-ADS = [cell(p, a) for p, a in ADP]
 tile = lambda *im: f'<div class="pj__m ph">{"".join(img(p, a) for p, a in im)}</div>'
-def proj(id, name, line, href, r, after="", ph=""):
-    return f'<article class="pj" id="{id}"><a class="pj__a" href="{href}"><div class="pj__c"><h3 class="h">{name}</h3><p>{line}<span class="go">case study</span></p></div>{f"<div class=dt>{r}</div>{ph}" if ph else r}</a>{after}</article>'
+# A project block. JC in Me leads at full width on both sizes; with lab, desktop reads name left, result right, role under.
+# The other three are blocks on phones only (cls="pj ph"): on desktop they share one row of pictures (pic, below).
+def proj(id, name, line, href, media, after="", lab="", cls="pj"):
+    return f'<article class="{cls}" id="{id}"><a class="pj__a" href="{href}"><div class="pj__c"><h3 class="h">{name}</h3><p{" class=ph" if lab else ""}>{line}<span class="go">case study</span></p>{lab}</div>{media}</a>{after}</article>'
+def label(result, role):
+    return f'<p class="pj__r dt">{result}</p><p class="pj__w dt">{role}</p><p class="pj__g dt"><span class="go">case study</span></p>'
+# One picture in a desktop row: it keeps its own shape (r) and the row shares one height. lines = result, then role.
+def pic(href, media, name, lines, r, kind="", attr="", on=False, tag="b"):
+    cap = "".join(f"<span{' class=k' if i == 0 and len(lines) > 1 else ''}>{t}</span>" for i, t in enumerate(lines))
+    return f'<li{" class=on" if on else ""} style="--r:{r}"><a href="{href}"><div class="sp__p{kind}"{attr}>{media}</div><div class="sp__c"><{tag}>{name}</{tag}>{cap}</div></a></li>'
+TMU = ("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")
+results = "".join([
+    pic("{}work/fitness-19/", "<i>sold in December</i><b>35</b>", "Fitness 19", ["#1 in club membership sales", "Lead Service Specialist"], 0.8, " sp__p--n", ' role="img" aria-label="35 memberships sold in December"', tag="h3"),
+    pic("{}work/tmu-business-network/", img(*TMU), "TMU Business Network", ["0 to 1,000+ in LinkedIn group", "Co-founder &amp; Director of Marketing"], ratio(TMU[0]), tag="h3"),
+    pic("{}work/paid-social/", img(*ADP[0]), "ModelLab", ["five Meta ads, $23 test", "Founder"], ratio(ADP[0][0]), tag="h3"),
+])
+specs = "".join([
+    pic("{}work/solidcore/", img("images/sc8-tile.webp", "[solidcore] poster: Your legs have class at 7:30") + "<i></i><i></i>", "[solidcore]", ["campaign concept"], ratio("images/sc8-tile.webp"), " sp__p--sc", on=True),
+    pic("{}work/bloom-spec/", img("images/bloom-above.webp", "A round hotel pool from above, filled with pink Shirley Temple, with two giant cherries and a striped straw"), "Bloom Nutrition", ["campaign concept"], ratio("images/bloom-above.webp"), " sp__p--bl", on=True),
+    pic("{}work/fieldnote/", img("images/fn2-label.webp", "A Fieldnote perfume bottle up close, labeled with a name, a city and a date") + "<i></i>", "Fieldnote", ["brand concept"], ratio("images/fn2-label.webp"), " sp__p--fn", on=True),
+])
 home = f'''<main class="hm" id="main" tabindex="-1">
 <section class="op" aria-label="Social media marketer who can close"><div class="op__st">
 <h1 class="vh">Daniel Kang, social media marketer who can close.</h1>
@@ -100,18 +117,21 @@ home = f'''<main class="hm" id="main" tabindex="-1">
 <div class="op__s"><ul class="op__r sw">{strip}</ul></div>
 <div class="op__b"><p class="op__n"><span>Growth Marketing Intern at Mai Mai.</span><span>Open to social media marketing roles.</span><span>Based in the Bay Area.</span></p><p class="d" aria-hidden="true"><span class="l">who can </span><span class="l">close.</span></p></div>
 </div></section>
-<section class="w me" aria-labelledby="me-h"><div class="me__x"><h2 class="h" id="me-h">i’m daniel!</h2>
-<p class="t">I’m a social media marketer with a sales background, based in the Bay Area and open to social media marketing roles. I love seeing the world through other people’s eyes. Right now I’m the Growth Marketing Intern at Mai Mai and building <a class="u" href="https://modellab.hidanielkang.com/" target="_blank" rel="noopener">ModelLab</a>. I graduate from The Master’s University in May 2027.</p>
-<p class="me__l"><a class="u" href="{{}}{CV}" target="_blank" rel="noopener">résumé</a><button class="u" type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button><a class="u" href="{{}}about/">more about me</a></p></div>
-{swipe}<div class="me__p dt"><button class="gal" type="button" aria-label="Next photo of Daniel">{gal}</button><p class="s" aria-live="polite"><span id="gal-p">Uji, Japan</span><span id="gal-n">1 / 4</span></p></div></section>
+<section class="w me ph" aria-labelledby="me-h"><div class="me__x"><h2 class="h" id="me-h">i’m daniel!</h2>
+<p class="t">Right now I’m the Growth Marketing Intern at Mai Mai, based in the Bay Area and open to social media marketing roles. I graduate from The Master’s University in May 2027.</p>
+<p class="me__l"><a class="u" href="{{}}{CV}" target="_blank" rel="noopener">résumé</a><button class="u" type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button><a class="u" href="{{}}about/">more about me</a></p></div></section>
 <section class="w wk" id="work" aria-labelledby="wk-h"><h2 class="vh" id="wk-h">Work</h2>
-{proj("p-jc", "JC in Me", "A local gift shop’s Instagram, grown to 155K+ organic views in 90 days.", "{}work/jc-in-me/", row(cell("images/case-jc-hero.webp", "More than lip balm post for JC in Me, printed and laid on linen with lemons")),
- '<figure class="qt"><blockquote>“He understood our brand voice and target audience rapidly, and every piece of content he created felt <span class="mk" data-t="completely true to who we are.">completely true to who we are.</span>”</blockquote><figcaption class="s">Leslie Bess, owner</figcaption></figure>', tile(("images/case-jc-3.webp", "More than lip balm post"), ("images/case-jc-2.webp", "Meet Leslie post, introducing the owner outside the shop")))}
-{proj("p-fitness19", "Fitness 19", "35 memberships sold in December, about 1 in 4 at our district’s top club.", "{}work/fitness-19/", sold)}
-{proj("p-tmu", "TMU Business Network", "A student-professional network whose LinkedIn group went from zero to 1,000+ members in nine months.", "{}work/tmu-business-network/", row(cell("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")), ph=tile(("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")))}
-{proj("p-paid", "ModelLab", "Five Meta ads for my own product, on $23, to learn which worry gets the click and what happens after it.", "{}work/paid-social/", row(*ADS, cls="row--s ads"), ph=tile(*ADP))}
+{proj("p-jc", "JC in Me", "A local gift shop’s Instagram, grown to 155K+ organic views in 90 days.", "{}work/jc-in-me/",
+ "<div class=dt>" + row(cell("images/case-jc-hero.webp", "More than lip balm post for JC in Me, printed and laid on linen with lemons")) + "</div>" + tile(("images/case-jc-3.webp", "More than lip balm post"), ("images/case-jc-2.webp", "Meet Leslie post, introducing the owner outside the shop")),
+ '<figure class="qt"><blockquote>“He understood our brand voice and target audience rapidly, and every piece of content he created felt <span class="mk" data-t="completely true to who we are.">completely true to who we are.</span>”</blockquote><figcaption class="s">Leslie Bess, owner</figcaption></figure>',
+ label("155K+ organic views in 90 days", "Social Media Manager · a local gift shop’s Instagram"))}
+{proj("p-fitness19", "Fitness 19", "35 memberships sold in December, about 1 in 4 at our district’s top club.", "{}work/fitness-19/", sold, cls="pj ph")}
+{proj("p-tmu", "TMU Business Network", "A student-professional network whose LinkedIn group went from zero to 1,000+ members in nine months.", "{}work/tmu-business-network/", tile(TMU), cls="pj ph")}
+{proj("p-paid", "ModelLab", "Five Meta ads for my own product, on $23, to learn which worry gets the click and what happens after it.", "{}work/paid-social/", tile(*ADP), cls="pj ph")}
+<ul class="sp sp--w dt">{results}</ul>
 </section>
-<section class="w ls" aria-label="More work"><div class="ls__g"><h2 class="ls__k s">spec and concept work</h2><ul class="opens">
+<section class="w ls" aria-label="More work"><div class="ls__g dt"><h2 class="ls__k s">spec and concept work</h2><ul class="sp sp--o">{specs}</ul></div>
+<div class="ls__g ph"><h2 class="ls__k s">spec and concept work</h2><ul class="opens">
 <li class="on"><a href="{{}}work/solidcore/"><span class="h">[solidcore]</span><span class="s">campaign concept</span><span class="opn opn--sc">{img("images/open-solidcore.webp", "A subway station with a [solidcore] poster and a blue wall screen", extra=' style="object-position:36% 50%"')}<i></i><i></i></span></a></li>
 <li class="on"><a href="{{}}work/bloom-spec/"><span class="h">Bloom Nutrition</span><span class="s">campaign concept</span><span class="opn opn--bl">{img("images/open-bloom.webp", "A pink hotel pool with two giant cherries and a striped straw", extra=' style="object-position:32% 50%"')}</span></a></li>
 <li class="on"><a href="{{}}work/fieldnote/"><span class="h">Fieldnote</span><span class="s">brand concept</span><span class="opn opn--fn">{img("images/open-fieldnote.webp", "A Fieldnote perfume bottle in low sun", extra=' style="object-position:62% 50%"')}<i></i></span></a></li></ul></div>
@@ -227,7 +247,8 @@ page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer
 <figure>{img("images/about-uji.webp", "Daniel on a bridge in Uji, Japan", True)}<figcaption class="s">Uji, Japan</figcaption></figure></div>
 <section class="sc" id="experience"><h2>Experience</h2><div><ol class="xp">{"".join(job(*j) for j in jobs)}</ol></div></section>
 <section class="sc" id="skills"><h2>Skills</h2><div><dl class="sk">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in skills)}</dl></div></section>
-<section class="sc" id="kind-words"><h2>Kind words</h2><div class="kw"><blockquote><p class="h">“Daniel is remarkably creative, but equally practical.”</p><cite class="s">Leslie Bess, owner of JC in Me</cite></blockquote><blockquote><p class="h">“Daniel’s main professional strength is his ability to take initiative.”</p><cite class="s">Dr. K, owner of HK Animal Hospital, where I interned</cite></blockquote></div></section></main>''', here="about")
+<section class="sc" id="kind-words"><h2>Kind words</h2><div class="kw"><blockquote><p class="h">“Daniel is remarkably creative, but equally practical.”</p><cite class="s">Leslie Bess, owner of JC in Me</cite></blockquote><blockquote><p class="h">“Daniel’s main professional strength is his ability to take initiative.”</p><cite class="s">Dr. K, owner of HK Animal Hospital, where I interned</cite></blockquote></div></section>
+<section class="sc" id="travel"><h2>Travel</h2><div><p>I love seeing the world through other people’s eyes.</p></div><div class="full full--c">{swipe}</div></section></main>''', here="about")
 
 # ---------- essays
 def lede(e, most=330):   # whole sentences only, so a preview never stops mid-word

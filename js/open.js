@@ -1,13 +1,9 @@
-/* Opening, campaign rows, closing billboard, gallery, swipe dots, phone menu, email copy, video play and pause, reading order on Home. No layout depends on this file: without it the opening sits still and open. */
+/* Opening, campaign pictures, closing billboard, swipe dots, phone menu, email copy, video play and pause. No layout depends on this file: without it the opening sits still and open. */
 (function () {
   var D = document, R = D.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, p) { return (p || D).querySelector(s); }, clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   function sb() { R.style.setProperty('--sb', innerWidth - R.clientWidth + 'px'); }
-
-  /* Home on desktop shows the work before the bio (css order). Put the page in that order too, so Tab and screen readers follow what is on screen. Phones keep the bio first. */
-  var hm = $('.hm'), me = hm && $('.me', hm), wk = hm && $('.wk', hm), end = hm && $('.bb', hm);
-  if (me && wk && end) { var wide = matchMedia('(min-width:801px)'), place = function () { hm.insertBefore(me, wide.matches ? end : wk); }; place(); wide.addEventListener('change', place); }
 
   /* opening. Desktop: two lines part, the strip between them grows, then runs sideways as you scroll. Phone: the lines part once around a swipe. */
   var op = $('.op'), O = op && { st: $('.op__st'), a: $('.op__a'), b: $('.op__b'), s: $('.op__s'), r: $('.op__r'), hd: $('.hd') }, shut = 0, phone = matchMedia('(max-width:800px)'), still = true;
@@ -59,25 +55,16 @@
     fit(); addEventListener('resize', fit); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit);
   }
 
-  /* campaign rows: all three pictures show; each plays its opening once, as it comes on screen */
-  var os = $('.opens'); if (os && !calm && window.IntersectionObserver) {
-    var rows = [].slice.call(os.children), pool = $('.opn--bl'), hide = 'inset(100% 0 0)';
+  /* campaign pictures: all three show, and each plays its opening once as it comes on screen. Phones have three rows (.opens), desktop one row of pictures (.sp--o); the set that is not shown waits. */
+  if (!calm && window.IntersectionObserver) D.querySelectorAll('.opens,.sp--o').forEach(function (os) {
+    var pool = $('.opn--bl,.sp__p--bl', os), hide = 'inset(100% 0 0)';
     var wave = function (l, p) { var a = [], n = 36, i; for (i = 0; i <= n; i++) a.push((i / n * 100).toFixed(1) + '% ' + (l + Math.sin(i / 3.4 + p) * 3 + Math.sin(i / 1.5 - p * 1.4) * 1.3).toFixed(2) + '%'); return 'polygon(' + a.join() + ',100% 101%,0 101%)'; };
     var rise = function () { var t0 = 0; requestAnimationFrame(function go(n) { t0 = t0 || n; var t = (n - t0) / 1000, l = function (s, d) { return 108 - 120 * (1 - Math.pow(1 - clamp((t - s) / d), 3)); };
       pool.style.setProperty('--w1', wave(l(.1, 1.5), t * 4)); pool.style.setProperty('--w2', wave(l(.5, 1.7), t * 3.4 + 1)); if (t < 2.3) requestAnimationFrame(go); else { pool.style.removeProperty('--w1'); pool.style.removeProperty('--w2'); } }); };
-    rows.forEach(function (li) { li.classList.remove('on'); }); pool.style.setProperty('--w1', hide); pool.style.setProperty('--w2', hide);
+    [].forEach.call(os.children, function (li) { li.classList.remove('on'); }); pool.style.setProperty('--w1', hide); pool.style.setProperty('--w2', hide);
     var early = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { early.disconnect(); os.querySelectorAll('img').forEach(function (x) { x.loading = 'eager'; }); } }, { rootMargin: '900px' }); early.observe(os);
-    var seen = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) return; seen.unobserve(x.target); var li = x.target.parentNode.parentNode; li.classList.add('on'); if (li.contains(pool)) rise(); }); }, { threshold: .25 });
-    os.querySelectorAll('.opn').forEach(function (x) { seen.observe(x); });
-  }
-
-  /* photos of daniel: click through */
-  var gal = $('.gal');
-  if (gal) gal.addEventListener('click', function () {
-    var im = [].slice.call(gal.children), i = im.findIndex(function (x) { return x.classList.contains('on'); }), n = im[(i + 1) % im.length], after = im[(i + 2) % im.length];
-    [n, after].forEach(function (x) { if (x.dataset.src) { x.src = x.dataset.src; x.removeAttribute('data-src'); } });
-    im[i].classList.remove('on'); n.classList.add('on'); im[i].setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden');
-    $('#gal-p').textContent = n.dataset.place; $('#gal-n').textContent = (i + 1) % im.length + 1 + ' / ' + im.length;
+    var seen = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) return; seen.unobserve(x.target); var li = x.target.closest('li'); li.classList.add('on'); if (li.contains(pool)) rise(); }); }, { threshold: .25 });
+    os.querySelectorAll('.opn,.sp__p').forEach(function (x) { seen.observe(x); });
   });
 
   /* phone: dots under every swipe */
