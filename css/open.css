@@ -186,6 +186,7 @@ body:has(.run) .hd:not(:has([open])){z-index:2}@media(hover:hover){.foot{transit
 .rc__l summary{list-style:none;cursor:pointer}.rc__l summary::-webkit-details-marker{display:none}.rc__l summary>span:not(.vh){display:block;text-wrap:balance}.rc__b{color:var(--soft)}
 .rc__q{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:#0f0f0f55;transition:text-decoration-color .2s}.rc__l summary:hover .rc__q{text-decoration-color:var(--ink)}
 .rc__l blockquote{text-align:left;padding:18px 0 26px}.rc__l p{color:var(--soft);text-wrap:pretty}.rc__l p+p{margin-top:.85em}
+.rc dt{-webkit-text-stroke:.35px}.rc :is(dd,.rc__b,li>p){color:#737379}   /* kinds of work a touch heavier, employers and signatures a touch lighter */
 .rc__in{margin-top:12px}.rc__in a{display:inline-grid;place-items:center;width:48px;height:48px}
 @media(max-width:800px){.rc__c{margin-top:32px}}
 

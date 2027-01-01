@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Recommendations: clearer kinds of work
+- The kinds of work are slightly heavier, and the employers and signatures slightly lighter (4.5:1 or better against the page).
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Header: name only
 - "Growth Marketing Intern at Mai Pilates" is off the top left of every page (Daniel). About still says it.
 - To undo: `git revert` this commit.
