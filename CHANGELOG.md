@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Recommendations: LinkedIn icon back where it was
+- The icon has its earlier, bigger gap above it again (Daniel). The list keeps its even spacing.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: quotes match the kinds of work
 - The quotes have the same slightly heavier black as the kinds of work under them (Daniel).
 - To undo: `git revert` this commit.
