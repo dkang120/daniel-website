@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Recommendations: quotes match the kinds of work
+- The quotes have the same slightly heavier black as the kinds of work under them (Daniel).
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: clearer kinds of work
 - The kinds of work are slightly heavier, and the employers and signatures slightly lighter (4.5:1 or better against the page).
 - To undo: `git revert` this commit.
