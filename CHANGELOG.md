@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Home on phones: no captions, no bottom line
+- On phones the pictures show no captions, and "Bay Area" and "open to social media marketing roles" are gone (Daniel). The circle uses the freed space. Desktop keeps both.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — About: slightly smaller text on desktop
 - About 18px on a laptop, was about 20px (Daniel). Phones keep 15px.
 - To undo: `git revert` this commit.
