@@ -200,7 +200,8 @@ body:has(.run) .hd:not(:has([open])){z-index:2}@media(hover:hover){.foot{transit
 .fl button:focus-visible{outline:0}.fl button:focus-visible .fr{outline:2px solid var(--ink);outline-offset:3px}body:has(.sea.adrift){overflow:hidden}body:has(.sea.adrift) .hd{position:relative;z-index:6}
 @media(max-width:800px){.sea h1{font-size:min(13vw,64px)}.sea__t p{font-size:14px;margin-top:12px}.fl .cap b{font-size:13px}.fl .cap i{font-size:11.5px}}
 
-/* About fills the window on desktop: title top left, the text in two columns along the bottom, the photo as tall as the space, travel across the foot */
+/* About on desktop: one column of text beside the photo, ending level with it, travel across the foot. The page always runs a little past the window, so there is something to scroll */
+@media(min-width:1001px){.pg.ab+.ft{margin-top:0}.pg.ab{min-height:calc(116svh - var(--hd) - 72px);display:flex;flex-direction:column}.pg.ab .trv{margin-top:auto!important}}
 @media(min-width:1001px){.pg.ab+.ft{margin-top:0}.pg.ab{padding:0 var(--ed)}.ab>*{max-width:none!important;width:100%;margin:0!important}
-.ab .abt{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:0 clamp(48px,6vw,110px);padding:24px 0 36px}.ab .abt .pg__h{grid-area:1/1}.ab .abt__x{grid-area:2/1;max-width:560px;padding:40px 0 27px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}.ab .abt__x>*{margin:0!important}
+.ab .abt{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:0 clamp(36px,4vw,72px);padding:24px 0 36px}.ab .abt .pg__h{grid-area:1/1}.ab .abt__x{grid-area:2/1;max-width:none;padding:clamp(20px,3.4svh,40px) 0 27px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}.ab .abt__x>*{margin:0!important;max-width:36em;font-size:clamp(15px,min(1.42vw,2.27svh),25px);line-height:1.46;letter-spacing:-.022em}
 .ab .abt figure{grid-area:1/2/3/3;padding:0}.ab .abt figure img{height:clamp(600px,calc(100svh - var(--hd) - 84px),900px);width:auto;max-width:50vw;aspect-ratio:3/4;object-fit:cover}.ab .trv a{padding:18px 0 22px}}

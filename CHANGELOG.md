@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — About: text closer to the photo
+- On desktop the text is larger and wider, sits closer to the photo and ends level with it, with less space between paragraphs. The page always scrolls a little past the window. The phone layout is unchanged.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: peer quote in regular weight, even spacing kept
 - The LinkedIn peer quote is no longer heavier; the two letters' quotes and the kinds of work still are (Daniel).
 - The LinkedIn icon has the same gap as everything else again.
