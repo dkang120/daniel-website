@@ -31,14 +31,15 @@ def row(*cells, cls="row--s sw", tag="div", label=""):
     if tag == "ul" and label: t = f' tabindex="0" aria-label="{label}"'
     return f'<{tag} class="row {cls}"{t}>{"".join(cells)}</{tag}>'
 
+NEW = ' target="_blank" rel="noopener"'
 def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, head="", first=""):
     up = "../" * (path.count("/")) if path != "404.html" else "/"
     url = "https://hidanielkang.com/" + path.replace("index.html", "")
-    nav = [("work", up + "work/"), ("recommendations", up + "recommendations/"), ("about", up + "about/"), ("essays", up + "writing/"), ("beyond", up + "beyond/")]
-    li = "".join(f'<li><a href="{h}"{" aria-current=page" if n == here else ""}>{n}</a></li>' for n, h in nav)
+    nav = [("work", up + "work/"), ("recommendations", up + "recommendations/"), ("résumé", up + CV), ("about", up + "about/"), ("beyond", up + "beyond/"), ("essays", up + "writing/")]
+    li = "".join(f'<li><a href="{h}"{" aria-current=page" if n == here else ""}{NEW if n == "résumé" else ""}>{n}</a></li>' for n, h in nav)
     home = up or "./"
     # ways to reach Daniel first, then the pages in the header's order
-    f = f'''<footer class="ft"><p>© 2026 daniel kang</p><ul><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul><ul><li><a href="{up}about/">about</a></li><li><a href="{up}writing/">essays</a></li><li><a href="{up}beyond/">beyond</a></li></ul></footer>'''
+    f = f'''<footer class="ft"><p>© 2026 daniel kang</p><ul><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul><ul><li><a href="{up}about/">about</a></li><li><a href="{up}beyond/">beyond</a></li><li><a href="{up}writing/">essays</a></li></ul></footer>'''
     robots = '<meta name="robots" content="noindex">' if path == "404.html" else f'<link rel="canonical" href="{url}">'
     s = f'''<!doctype html>
 <html lang="en">
@@ -60,7 +61,7 @@ def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, hea
 </head>
 <body>
 {first}<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><p class="hd__n"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><span class="hd__r">Growth Marketing Intern at Mai Pilates</span></p><nav aria-label="Primary"><details class="mn"><summary aria-label="Menu"><i></i></summary><div class="mn__d"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><ul class="mn__c"><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li>San Ramon, CA</li></ul></div></details></nav></header>
+<header class="hd"><p class="hd__n"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><span class="hd__r">Growth Marketing Intern at Mai Pilates</span></p><nav aria-label="Primary"><details class="mn"><summary aria-label="Menu"><i></i></summary><div class="mn__d"><ul>{li}</ul><ul class="mn__c"><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li>San Ramon, CA</li></ul></div></details></nav></header>
 {main.replace("{}", up)}
 {f if foot else ""}
 </body>
@@ -101,7 +102,7 @@ RES = [("155K+", "organic views", "work/jc-in-me/"), ("#1", "in club membership 
 home = f'''<main class="hm" id="main" tabindex="-1">
 <div class="mid"><h1><span class="vh">Daniel Kang, </span><span class="l">social media </span><span class="l">marketer </span><span class="l">who can sell.</span></h1>
 <ul class="res">{"".join(f'<li><a href="{{}}{u}"><b>{a}</b> {b}</a></li>' for a, b, u in RES)}</ul>
-<ul class="go2"><li><a href="{{}}work/">work</a></li><li><a href="{{}}recommendations/">recommendations</a></li><li><a href="{{}}about/">about</a></li><li><a href="{{}}writing/">essays</a></li><li><a href="{{}}beyond/">beyond</a></li><li><a href="{{}}{CV}" target="_blank" rel="noopener">résumé</a></li></ul></div>
+<ul class="go2"><li><a href="{{}}work/">work</a></li><li><a href="{{}}recommendations/">recommendations</a></li><li><a href="{{}}{CV}" target="_blank" rel="noopener">résumé</a></li><li><a href="{{}}about/">about</a></li><li><a href="{{}}beyond/">beyond</a></li><li><a href="{{}}writing/">essays</a></li></ul></div>
 <div class="ring" role="group" aria-label="Work and life">{"".join(still(*x) for x in RING)}</div>
 <p class="foot"><span>Bay Area</span><span>open to social media marketing roles</span></p>
 </main>'''

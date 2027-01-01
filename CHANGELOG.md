@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — New menu order
+- Menu and Home's links: work, recommendations, résumé, about, beyond, essays. The footer's pages follow the same order.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Work thumbnails in full color
 - The quiet filter is off the work page (Daniel). Home and Beyond keep it.
 - To undo: `git revert` this commit.
