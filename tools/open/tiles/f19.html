@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><!-- Daniel's December report card as a spreadsheet. Only Daniel's row has real figures; every other name and number is filler under a blur, so nothing can be recovered. -->
+<style>
+*{box-sizing:border-box;margin:0}body{width:720px;height:720px;background:#c8102e;color:#1b1b1d;font:400 23px/1.1 Inter,Arial,sans-serif;letter-spacing:-.02em;padding:58px 44px;display:flex}
+.x{background:#fff;border-radius:12px;overflow:hidden;width:100%;display:flex;flex-direction:column;box-shadow:0 26px 50px -18px #3a000a99}
+.t{background:#1d6f42;color:#fff;height:50px;display:flex;align-items:center;padding:0 18px;font-size:21px;font-weight:600;flex:none}
+.fx{height:42px;display:flex;align-items:center;border-bottom:1px solid #c9ccd1;font-size:19px;flex:none}.fx>*{padding:0 14px;height:100%;display:flex;align-items:center}.fx b{font-weight:400;border-right:1px solid #c9ccd1;width:86px}.fx i{color:#7c8087;font-family:Georgia,serif;padding-right:4px}
+.g{display:grid;grid-template-columns:40px 1fr 82px 88px 94px 140px;grid-template-rows:30px 62px 74px;grid-auto-rows:1fr;flex:1;min-height:0}
+.g>*{border-right:1px solid #d4d7dc;border-bottom:1px solid #d4d7dc;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;min-width:0;white-space:nowrap}
+.c,.n{background:#f0f1f3;color:#5c6068;font-size:17px;justify-content:center!important;padding:0!important}.on{background:#cfe5d8;color:#1d6f42;font-weight:600}
+.a{justify-content:flex-start!important}.h{font-weight:600;font-size:19px;background:#fbe9ec;line-height:1.16;text-align:right;white-space:normal!important}
+.m{font-size:31px;font-weight:600;letter-spacing:-.035em}.m.a{font-size:25px;position:relative;box-shadow:inset 0 0 0 3px #1d6f42}.m.a::after{content:"";position:absolute;right:-4px;bottom:-4px;width:9px;height:9px;background:#1d6f42;border:1.5px solid #fff;z-index:1}
+.o b{font-weight:400;filter:blur(6px);color:#3a3a3e}
+.s{height:44px;background:#f0f1f3;display:flex;align-items:stretch;font-size:17px;color:#5c6068;flex:none}.s b{background:#fff;color:#1d6f42;font-weight:600;padding:0 20px;display:flex;align-items:center;border-bottom:3px solid #1d6f42;margin-left:42px}.s span{margin-left:auto;display:flex;align-items:center;padding-right:16px}
+</style>
+<div class="x"><div class="t">Membership report card</div><div class="fx"><b>A2</b><i>fx</i><span>Daniel Kang</span></div>
+<div class="g" id="g"></div><div class="s"><b>December 2026</b><span>Redrawn, coworkers blurred</span></div></div>
+<script>
+const R=[['Xxxxx Xxxxx'],['Xxxx Xxxxx'],['Xxxx Xxxxxx'],['Xxxxx Xxxx'],['Xxxx Xxxxx'],['Xxxxx Xxxxx']];
+let h='<span class="c"></span>'+'ABCDE'.split('').map((c,i)=>`<span class="c${i?'':' on'}">${c}</span>`).join('');
+h+='<span class="n">1</span><span class="h a">Name</span><span class="h">New Joins</span><span class="h">% of Club</span><span class="h">WS Booked</span><span class="h">Commitment %</span>';
+h+='<span class="n on">2</span><span class="m a">Daniel Kang</span><span class="m">35</span><span class="m">25%</span><span class="m">8</span><span class="m">48%</span>';
+R.forEach((r,i)=>h+=`<span class="n">${i+3}</span><span class="o a"><b>${r[0]}</b></span><span class="o"><b>00</b></span><span class="o"><b>00%</b></span><span class="o"><b>0</b></span><span class="o"><b>00%</b></span>`);
+document.getElementById('g').innerHTML=h;</script>

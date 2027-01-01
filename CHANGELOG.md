@@ -1,5 +1,23 @@
 # Changelog
 
+## 2027-01-01 — Beyond is an open space
+- Fifteen photos and the film float in a space bigger than the window. Drag, scroll or use the arrow keys to move through it; it wraps around. A tap brings a photo close, and the film plays with sound.
+- Same type as Home. Photos, captions and sizes are the SEA list in tools/open/build.py; where each one sits is WIDE and TALL in js/open.js.
+- With reduced motion nothing drifts. Without JavaScript the photos sit in rows.
+- To undo: `git revert` this commit.
+
+## 2027-01-01 — About: shorter, with a way to Beyond
+- "i'm daniel!" is smaller, the text sits in two columns and the page fills the window; the photo runs the full height. Experience, skills, kind words and the travel photos are gone; a travel row at the bottom opens Beyond.
+- Home's Uji and Nara pictures open Beyond.
+- To undo: `git revert` this commit.
+
+## 2027-01-01 — Three new squares on the work page
+- Fitness 19: Daniel's December report card as a spreadsheet on red. Only Daniel's row is real; every coworker name and number is filler under a blur. 35, 25% and 48% match the case study; 8 WS booked is from the same report.
+- AI Video Research: two of the videos from the case study, with comments per 1,000 views drawn to scale.
+- Fieldnote: the three bottles from the current page, then the set and the label.
+- The two drawn pictures come from tools/open/tiles/ (`node make.js`).
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations without a title, hiring square opens an email
 - The recommendations page starts on the first quote (Daniel picked "no title"). The heading is still there for screen readers.
 - The hiring square on the work page is now a link that opens an email to Daniel. The line "Copies my email" is gone.
