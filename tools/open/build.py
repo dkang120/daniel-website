@@ -259,7 +259,7 @@ RECS = [
   "Daniel’s professional character is excellent. He is respectful, humble, and coachable, and he treated everyone he worked with courteously. He showed integrity in his work, took ownership of his mistakes, and kept a positive attitude even during busy periods. He was a valued member of our team, and I am confident he will be successful in his future career."]},
 ]
 # One centered column, after getcoleman.com/cv: what people say, what kind of work and for whom, LinkedIn. SAID picks the lines, word for word: a number points to the letter in RECS (the line opens it), text is the signature
-SAID = [("I recommend him without hesitation.", 0), ("Daniel’s main professional strength is his ability to take initiative.", 1), ("It’s almost as if this guy never catches a break especially with the amount of units he takes per semester.", "From a peer, on LinkedIn")]
+SAID = [("I recommend him without hesitation.", 0), ("Daniel’s main professional strength is his ability to take initiative.", 1), ("It’s almost as if this guy never catches a break especially with the amount of units he takes per semester.", "From a peer")]
 KINDS = [("Social media", "JC in Me, Mai Pilates, TMU Business Network"), ("Paid ads and email", "ModelLab"), ("Campaign concepts", "[solidcore], Bloom Nutrition, Fieldnote"), ("Sales", "Fitness 19, The Master’s University")]
 for q, k in SAID: assert isinstance(k, str) or any(q in x for x in RECS[k]["text"]), q
 def said(q, k):
