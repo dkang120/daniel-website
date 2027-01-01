@@ -1,14 +1,15 @@
 # Changelog
 
-## 2027-01-01 — Home, round 2: header, bigger line, color strip
-Daniel's notes on the new Home.
-- **Header on every page**: four columns, the same ones Home and Work stand on. Name, then work, about, essays and beyond in black, then résumé, email and LinkedIn in gray. One text size. The page you are on is underlined.
-- **Home**: the line is about 1.7 times bigger and fully black (three lines on a phone). The sentence under it is smaller. The three results moved from the bottom of the page to right under the line, number first.
-- **Strip**: runs by itself at about twice the speed (48 px a second, was 22) and nothing a visitor does moves it: no dragging, swiping, sideways scrolling or stopping under the pointer. All pictures are in color under one quiet filter (--q in css/open.css). The one under the pointer gets its full color back, with its caption and "case study" or "see it" when it has a page. Phones have no pointer, so the middle picture does this. Mai Mai's clip plays whenever it is on screen.
-- The Uji picture no longer cuts to the bridge photo, because the caption names the temple.
-- **Work**: same header columns, big title and quiet filter; project names are black.
+## 2027-01-01 — Home as a circle, work as a grid, menu in a panel
+Daniel's notes on the one-strip Home, then: "make the layout of the page like coleman/s and have the homepage be designed like copy clare's with the gallery circling around center text". References: getcoleman.com and copyclare.com.
+- **Home** (Clare): the line in the middle in black, the three results and the pages under it, and ten pictures circling them. One screen on desktop and phone. The circle turns at one speed (a lap is 75 seconds, LAP in js/open.js) and nothing a visitor does moves it.
+- **Pictures**: all in color under one quiet filter (--q in css/open.css). The one under the pointer gets its full color, grows a little, runs through its project's pictures, and shows its caption with "case study" or "see it" when it has a page. On phones the picture at the bottom does this. Order, captions and links are the RING list in tools/open/build.py.
+- **Every page** (Coleman): name on the left with the current role beside it, a three-line menu on the right. The menu is a panel from the right edge: pages on top, contact small at the bottom. Escape or a click beside it closes it.
+- **Work** (Coleman's portfolio): twelve squares, edge to edge, four across and two on a phone, each with its name and result. The last one is the billboard (still names the ?for= company and copies the email). The list is GRID in tools/open/build.py; the squares come from tools/open/squares.py.
 - Black is #000 on every page that uses css/open.css (was #0f0f0f).
-- A keyboard still stops the strip on the focused picture, and reduced motion still gets a plain sideways scroll.
+- The Uji picture no longer cuts to the bridge photo, because the caption names the temple.
+- A keyboard holds the circle still on the focused picture. Reduced motion never starts it. Without the script the pictures sit in rows under the line.
+- Gone: the strip on Home, the rows on Work, and their pictures (images/wk-*).
 - Not tested in Safari.
 - To undo: `git revert` this commit.
 

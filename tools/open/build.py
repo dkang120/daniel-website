@@ -60,7 +60,7 @@ def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, hea
 </head>
 <body>
 {first}<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><nav aria-label="Primary"><ul>{li}</ul><ul class="ct"><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">email</button></li><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul><details class="mn"><summary aria-label="Menu"></summary><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="sm"><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li class="sm"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul></details></nav></header>
+<header class="hd"><p class="hd__n"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><span class="hd__r">Growth Marketing Intern at Mai Mai</span></p><nav aria-label="Primary"><details class="mn"><summary aria-label="Menu"><i></i></summary><div class="mn__d"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><ul class="mn__c"><li><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li><li><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li>San Ramon, CA</li></ul></div></details></nav></header>
 {main.replace("{}", up)}
 {f if foot else ""}
 </body>
@@ -76,68 +76,68 @@ photos = [("images/hero-2-2000.webp", "Daniel and a friend at Byodo-in temple in
 # travel photos: a row on desktop, a swipe on phones. They sit on About since Dec 31 2026 (Home got shorter).
 swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-position:{o}" ', 1) for p, a, c, o in photos], label="Travel photos", cls="sw")
 
-# ---------- home: one line, three results, one strip of work and life
+# ---------- home: one line in the middle, pictures of work and life circling it
 JS = '<script>document.documentElement.classList.add("js")</script>\n'   # the quiet filter waits for the script that lifts it
-# pictures (the first shows, js/open.js cuts through the rest), width to height, name, line, link, word for the link. All are 760 px tall copies of pictures in images/.
-STRIP = [
-    ("jc1 jc2 jc3", .8, "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/", "case study"),
-    ("ram1", .75, "Ramallah, Palestine", "Volunteering with kids and families", "beyond/", ""),
-    ("sc1 sc2 sc3", 1.776, "[solidcore]", "Campaign concept", "work/solidcore/", "see it"),
-    ("uji1", .75, "Uji, Japan", "Byodo-in, the temple on the 10 yen coin", "about/#travel", ""),
-    ("bl1 bl2 bl3", .8, "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
-    ("sw1", 1.779, "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
-    ("tm1 tm2 tm3", 1.5, "TMU Business Network", "0 to 1,000+ members in nine months", "work/tmu-business-network/", "case study"),
-    ("nara1", .75, "Nara, Japan", "The famous deer", "about/#travel", ""),
-    ("f191", 1.52, "Fitness 19", "#1 in the club, 35 memberships in December", "work/fitness-19/", "case study"),
-    ("MAI", .8, "Mai Mai", "Growth marketing intern, in progress", "", ""),
-]
+# A moving picture: the first name shows, js/open.js cuts through the rest under the pointer. Names are files in images/ without .webp; CLIP is Mai Mai's clip.
+def frame(pics, eager=True):
+    f = lambda n: f'{{}}images/{n}.webp?v={v(f"images/{n}.webp")}'
+    if pics == "CLIP":
+        c = "media/tile-mai-studio.mp4"
+        return f'<span class="fr"><video class="on" src="{{}}{c}?v={v(c)}" poster="{f("st-mai")}" muted loop playsinline preload="none" aria-hidden="true"></video></span>'
+    if pics.startswith("NUM"):   # a number drawn as a picture: NUM color|small line|number, then any pictures
+        col, small, big, *k = pics[4:].split("|")
+        return f'<span class="fr"{more(k, f)}><span class="nu on" style="background:{col}">{small}<b style="--c:{min(52, 200 // len(big))}cqw">{big}</b></span></span>'
+    k = pics.split()
+    return f'<span class="fr"{more(k[1:], f)}><img class="on" src="{f(k[0])}" alt="" decoding="async"{"" if eager else " loading=lazy"}></span>'
+more = lambda k, f: f' data-more="{" ".join(map(f, k))}"' if k else ""
 def still(pics, r, name, line, href, go):
-    st = lambda n: f'{{}}images/st-{n}.webp?v={v(f"images/st-{n}.webp")}'
-    k, more = pics.split(), ""
-    if pics == "MAI":
-        clip = "media/tile-mai-studio.mp4"
-        m = f'<video class="on" src="{{}}{clip}?v={v(clip)}" poster="{st("mai")}" muted loop playsinline preload="none" aria-hidden="true"></video>'
-    else:
-        m = f'<img class="on{"" if k[1:] else " push"}" src="{st(k[0])}" alt="" decoding="async"{" fetchpriority=high" if k[0] == "ram1" else ""}>'
-        if k[1:]: more = f' data-more="{" ".join(map(st, k[1:]))}"'
     t = f'a href="{{}}{href}"' if href else "span"
-    return f'<{t} class="st" style="--r:{r}"><span class="fr"{more}>{m}</span><span class="cap">{name}<i>{line}</i>{f"""<span class="go">{go}</span>""" if go else ""}</span></{t.split()[0]}>'
-RES = [("155K+", "organic views in 90 days", "JC in Me", "work/jc-in-me/"), ("#1", "in club membership sales", "Fitness 19", "work/fitness-19/"), ("0 to 1,000+", "members in nine months", "TMU Business Network", "work/tmu-business-network/")]
+    return f'<{t} class="st" style="--r:{r}">{frame(pics)}<span class="cap">{name}<i>{line}</i>{f"""<span class="go">{go}</span>""" if go else ""}</span></{t.split()[0]}>'
+# pictures, width to height, name, line, link, word for the link, in the order they circle. The first one starts at the bottom, in the middle.
+RING = [
+    ("st-ram1", .75, "Ramallah, Palestine", "Volunteering with kids and families", "beyond/", ""),
+    ("sq-sc2 sq-sc3 sq-sc1", 1, "[solidcore]", "Campaign concept", "work/solidcore/", "see it"),
+    ("st-tm1 st-tm2 st-tm3", 1.5, "TMU Business Network", "0 to 1,000+ members in nine months", "work/tmu-business-network/", "case study"),
+    ("st-uji1", .75, "Uji, Japan", "Byodo-in, the temple on the 10 yen coin", "about/#travel", ""),
+    ("st-bl1 st-bl2 st-bl3", .8, "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
+    ("st-f191", 1.52, "Fitness 19", "#1 in the club, 35 memberships in December", "work/fitness-19/", "case study"),
+    ("st-nara1", .75, "Nara, Japan", "The famous deer", "about/#travel", ""),
+    ("CLIP", 1, "Mai Mai", "Growth marketing intern, in progress", "", ""),
+    ("st-sw1", 1.5, "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
+    ("st-jc1 st-jc2 st-jc3", .8, "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/", "case study"),
+]
+RES = [("155K+", "organic views", "work/jc-in-me/"), ("#1", "in club membership sales", "work/fitness-19/"), ("0 to 1,000+", "members", "work/tmu-business-network/")]
 home = f'''<main class="hm" id="main" tabindex="-1">
-<h1><span class="vh">Daniel Kang, </span><span class="l">social media </span><span class="l">marketer </span><span class="l">who can sell.</span></h1>
-<div class="top"><p class="now">Growth Marketing Intern at Mai Mai.<br>Bay Area, open to social media marketing roles.</p>
-<ul class="res">{"".join(f'<li><a href="{{}}{u}"><b>{a}</b>{b}<i>{c}</i></a></li>' for a, b, c, u in RES)}</ul></div>
-<section class="strip" aria-label="Work and life"><div class="track">{"".join(still(*x) for x in STRIP)}</div></section>
-<p class="all ph"><a class="go" href="{{}}work/">all work</a></p>
+<div class="mid"><h1><span class="vh">Daniel Kang, </span><span class="l">social media </span><span class="l">marketer </span><span class="l">who can sell.</span></h1>
+<ul class="res">{"".join(f'<li><a href="{{}}{u}"><b>{a}</b> {b}</a></li>' for a, b, u in RES)}</ul>
+<ul class="go2"><li><a href="{{}}work/">work</a></li><li><a href="{{}}about/">about</a></li><li><a href="{{}}writing/">essays</a></li><li><a href="{{}}beyond/">beyond</a></li><li><a href="{{}}{CV}" target="_blank" rel="noopener">résumé</a></li></ul></div>
+<div class="ring" role="group" aria-label="Work and life">{"".join(still(*x) for x in RING)}</div>
+<p class="foot"><span>Bay Area</span><span>open to social media marketing roles</span></p>
 </main>'''
 page("index.html", "Daniel Kang, social media marketer", "Daniel Kang: 155K+ organic views in 90 days, a LinkedIn group from 0 to 1,000+ members in 9 months, 35 gym memberships sold in December. Social media marketing and sales in San Ramon, CA.", home, foot=False,
      # until Jan 1 2027 the work sat on Home: old links to a project or to the billboard still find it
      head='<script>if(/^#(work$|contact$|p-)/.test(location.hash))location.replace("work/"+location.search+location.hash)</script>\n' + JS + (HERE / "person.html").read_text())
 
-# ---------- work: every project, one row each
-wk = lambda n, alt: (f"images/wk-{n}.webp", alt)
-N = lambda small, big, r: f'<div class="nu" style="--r:{r}">{small}<b>{big}</b></div>'
-ROWS = [
-    ("p-jc", "JC in Me", "155K+ organic views in 90 days", "Social Media Manager for a local gift shop", "jc-in-me", [wk("jh", "More than lip balm post for JC in Me, printed and laid on linen with lemons"), wk("j2", "Meet Leslie post, introducing the owner outside the shop"), wk("j8", "The JC in Me sign, a yellow heart, inside the shop"), wk("j10", "Chalkboard outside the shop: come see our secret garden"), wk("j6", "This is what a morning at JC in Me looks like post")]),
-    ("p-fitness19", "Fitness 19", "#1 in club membership sales", "Lead Service Specialist", "fitness-19", [N("in the club", "#1", .66), N("sold in December", "35", .8), wk("f1", "Front desk and gym floor at Fitness 19")]),
-    ("p-tmu", "TMU Business Network", "0 to 1,000+ LinkedIn group members in nine months", "Co-founder &amp; Director of Marketing", "tmu-business-network", [wk("t4", "Students in the library on a video call with a speaker"), wk("t1", "Students and professionals talking at a networking mixer"), wk("t2", "Students watching a presentation in a classroom"), wk("t3", "Students visiting a firm’s conference room")]),
-    ("p-paid", "ModelLab", "Five Meta ads, $23 test", "Founder", "paid-social", [wk("m1", "Black Friday ad: a lock screen on Friday with a ModelLab text, everyone’s spending today. we’re just setting up ur plan"), wk("m2", "Market dip ad: a lock screen on Monday with a ModelLab text, market’s down 10% today, totally normal. don’t touch anything"), wk("m3", "A text conversation with the ModelLab investing buddy about a market drop"), wk("m4", "The ModelLab website: your own investing buddy, just text it")]),
-    None,
-    ("p-solidcore", "[solidcore]", "Campaign concept", "", "solidcore", [wk("s1", "Rooftop billboard: Your core has class at 6:15"), wk("s2", "[solidcore] poster: Your legs have class at 7:30"), wk("s3", "A dark station with a [solidcore] poster and a blue wall screen"), wk("s4", "Three posters on a subway platform: Your arms have class at 9:30")]),
-    ("p-bloom", "Bloom Nutrition", "Campaign concept", "", "bloom-spec", [wk("b1", "A round hotel pool from above, filled with pink Shirley Temple, with two giant cherries and a striped straw"), wk("b2", "Poster: a Shirley Temple Bloom Pop can and two cherries in pink pool water. Shirley You Jest"), wk("b3", "The pink pool at eye level with two giant cherry floats, one printed Bloom"), wk("b4", "Bus stop ad: Shirley You Jest"), wk("b5", "Instagram post: Plus One, two loungers with Bloom towels beside the pink pool")]),
-    ("p-fieldnote", "Fieldnote", "Brand concept", "", "fieldnote", [wk("n1", "A Fieldnote perfume bottle in window light"), wk("n2", "The bottle up close, labeled with a name, a city and a date"), wk("n3", "Hands filling a frosted bottle with a glass dropper"), wk("n4", "Three Fieldnote bottles, clear, pale green and amber"), wk("n5", "The discovery set: six small vials in a paper box")]),
+# ---------- work: everything, twelve squares. Pictures come from tools/open/squares.py.
+GRID = [
+    ("p-jc", "sq-jc1 sq-jc2 sq-jc3", "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/", "case study"),
+    ("p-fitness19", "NUM #c8102e|sold in December|35|sq-f191", "Fitness 19", "#1 in club membership sales", "work/fitness-19/", "case study"),
+    ("p-tmu", "sq-tm1 sq-tm2 sq-tm3", "TMU Business Network", "0 to 1,000+ LinkedIn group members", "work/tmu-business-network/", "case study"),
+    ("p-solidcore", "sq-sc2 sq-sc3 sq-sc1", "[solidcore]", "Campaign concept", "work/solidcore/", "see it"),
+    ("p-bloom", "sq-bl1 sq-bl2 sq-bl3", "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
+    ("p-paid", "sq-ml1 sq-ml2 sq-ml3", "ModelLab", "Five Meta ads, $23 test", "work/paid-social/", "case study"),
+    ("p-fieldnote", "sq-fn1 sq-fn2 sq-fn3", "Fieldnote", "Brand concept", "work/fieldnote/", "see it"),
+    ("p-maimai", "CLIP", "Mai Mai", "Growth strategy, in progress", "", ""),
+    ("p-video", "NUM #141414|top videos by views that were also top by comment rate|0 of 20", "AI Video Research", "What makes people comment", "work/video-research/", "case study"),
+    ("p-email", "sq-em1 sq-em2", "ModelLab email", "13-week email series in Klaviyo", "work/email/", "case study"),
+    ("p-stillwater", "sq-sw1", "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
 ]
-def wrow(x, first):
-    if not x: return "<h2>spec and concept work</h2>"
-    id, name, result, role, slug, pics = x
-    m = "".join(p if isinstance(p, str) else img(*p).replace("<img ", f'<img style="--r:{ratio(p[0])}" ', 1).replace("loading=lazy ", "" if first else "loading=lazy ") for p in pics)
-    return f'''<article class="rw" id="{id}"><a href="{{}}work/{slug}/"><h3>{name}</h3><b>{result}</b>{f"<span>{role}</span>" if role else ""}<span class="go">{"case study" if role else "see it"}</span></a><div class="rs" tabindex="0" role="group" aria-label="{name} pictures">{m}</div></article>'''
-MORE = [("", "AI Video Research", "what makes people comment", "work/video-research/"), ("", "ModelLab email", "13-week email series in Klaviyo", "work/email/"), ("p-maimai", "Mai Mai", "growth strategy, in progress", ""), ("", "Still Water Camps", "pitch deck for a $20K ask", "")]
-more = "".join(f'<li{f" id={i}" if i else ""}><{f"""a href="{{}}{u}" """.strip() if u else "div"}><b>{n}</b><span>{t}</span></{"a" if u else "div"}></li>' for i, n, t, u in MORE)
-page("work/index.html", "Work — Daniel Kang", "Work by Daniel Kang: an Instagram at 155K+ organic views in 90 days, #1 in club membership sales, a LinkedIn group from 0 to 1,000+ members, Meta ads, and campaign concepts for [solidcore] and Bloom Nutrition.", f'''<main class="wp" id="main" tabindex="-1"><h1>work</h1>
-{"".join(wrow(x, i == 0) for i, x in enumerate(ROWS))}
-<section class="add"><h2>additional work</h2><ul class="mo">{more}</ul></section>
-<section class="bb w" id="contact" aria-label="Contact"><button class="bb__b" type="button" data-mail aria-label="Hiring? Say hi. Copy Daniel’s email"><span class="bb__in">{img("images/board-day.webp", "")}<span class="bb__f"><span class="bb__h"><span>hiring?</span><br>say hi.</span></span></span></button><p class="vh" id="bb-say" role="status"></p></section>
+def tile(i, id, pics, name, line, href, go):
+    t = f'a href="{{}}{href}"' if href else "div"
+    return f'<li id="{id}"><{t} class="tl">{frame(pics, i < 8)}<span class="cap"><b>{name}</b><i>{line}</i>{f"""<span class="go">{go}</span>""" if go else ""}</span></{t.split()[0]}></li>'
+page("work/index.html", "Work — Daniel Kang", "Work by Daniel Kang: an Instagram at 155K+ organic views in 90 days, #1 in club membership sales, a LinkedIn group from 0 to 1,000+ members, Meta ads, and campaign concepts for [solidcore] and Bloom Nutrition.", f'''<main class="wp" id="main" tabindex="-1"><h1 class="vh">Work</h1>
+<ul class="gd">{"".join(tile(i, *x) for i, x in enumerate(GRID))}
+<li class="bb" id="contact"><button class="bb__b" type="button" data-mail aria-label="Hiring? Say hi. Copy Daniel’s email"><span class="bb__in">{img("images/board-day.webp", "")}<span class="bb__f"><span class="bb__h"><span>hiring?</span><br>say hi.</span></span></span></button><p class="cap" aria-hidden="true"><b>Hiring?</b><i>Copies my email</i></p><p class="vh" id="bb-say" role="status"></p></li></ul>
 </main>''', here="work", head=JS)
 
 # ---------- cases
