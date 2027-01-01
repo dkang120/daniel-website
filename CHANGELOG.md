@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01 — About in Daniel's words, slower circle
+- The text on About is Daniel's own new version, with spelling, punctuation and a little wording fixed. "Over 80% of the student population" (TMU Business Network) is Daniel's number, chosen over the résumé's "0 to 1,000+ members". The ModelLab paragraph is gone; ModelLab stays in the Experience list.
+- About uses Home's type: the same big line, 15px text in gray with the important words in black.
+- Every page: the header and footer sit 2% of the window from its edges (29px at 1440, measured on copyclare.com), at every width. They used to stop at a 1360px column on wide screens. The page column is now 1400px.
+- **Recommendations** is a new page, second in the menu: one narrow centered column after getcoleman.com/cv (lines people wrote, where Daniel worked, kinds of work, LinkedIn) in Home's type. The lines are word for word, from the two letters and one from a friend on LinkedIn; the letters open under the lines. Dr. K's is marked "in part" because one paragraph is left out. Lists: RECS, SAID, WHERE and KINDS in tools/open/build.py. The old /recommendation/ address leads here. About keeps its two quotes and links here.
+- Home: a lap of the circle takes 200 seconds (was 120; LAP in js/open.js).
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Home as a circle, work as a grid, menu in a panel
 Daniel's notes on the one-strip Home, then: "make the layout of the page like coleman/s and have the homepage be designed like copy clare's with the gallery circling around center text". References: getcoleman.com and copyclare.com.
 - **Home** (Clare): the line in the middle in black, the three results and the pages under it, and ten pictures circling them. One screen on desktop and phone. The path is a true oval, a lap is two minutes (LAP in js/open.js), and each picture drifts a few pixels off the line so they don't look like they run on a track. Nothing a visitor does moves it.
