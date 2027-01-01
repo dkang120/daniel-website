@@ -18,7 +18,7 @@
   /* Home: the pictures circle the line slowly. Nothing a visitor does moves them; a keyboard holds them still while a picture is focused, and reduced motion never starts them.
      The picture under the pointer (on a phone, the one at the bottom) is lit: full colour, a little bigger, its caption, and a cut between its own pictures. */
   var hm = $('.hm'); if (hm) (function () {
-    var LAP = 120, S = [].slice.call(hm.querySelectorAll('.st')), n = S.length, lit = null, at = null, turn = 0, last = 0, cut = 0, path = [], box = [], sway = 0, cx, cy;
+    var LAP = 200, S = [].slice.call(hm.querySelectorAll('.st')), n = S.length, lit = null, at = null, turn = 0, last = 0, cut = 0, path = [], box = [], sway = 0, cx, cy;
     hm.classList.add('run'); S.forEach(function (s) { s.draggable = false; });
     function size() {
       var W = hm.clientWidth, H = hm.clientHeight, small = phone.matches, a = small ? Math.min(W * .19, H * .125) : Math.max(84, Math.min(W * .106, H * .176, 200)), room = small ? 92 : W < 1000 ? 84 : 66, tall = a * 1.155;
