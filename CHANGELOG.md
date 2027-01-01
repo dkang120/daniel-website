@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 — Three new squares on the work page
+- Fitness 19: a clean redraw of Daniel's December report card. Only Daniel's row has a name and numbers; coworkers are blank bars. 35, 48% and 27% match the case study.
+- AI Video Research: two of the videos from the case study, with comments per 1,000 views drawn to scale.
+- Fieldnote: the three bottles from the current page, then the set and the label.
+- The two drawn pictures come from tools/open/tiles/ (`node make.js`).
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations without a title, hiring square opens an email
 - The recommendations page starts on the first quote (Daniel picked "no title"). The heading is still there for screen readers.
 - The hiring square on the work page is now a link that opens an email to Daniel. The line "Copies my email" is gone.

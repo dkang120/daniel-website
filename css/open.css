@@ -157,7 +157,6 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 .fr{display:block;overflow:hidden;position:relative;background:#e9e9e7}
 .fr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:filter .45s var(--e)}.fr .on{opacity:1}
 .js .fr>*{filter:var(--q)}.js .lit .fr>*{filter:none}
-.nu{color:#fff;padding:7cqw 6cqw 8cqw;display:flex;flex-direction:column;justify-content:space-between;font-size:max(13px,5cqw);line-height:1.25;letter-spacing:-.02em}.fr:has(.nu){container-type:inline-size}.nu b{font-weight:400;font-size:var(--c);line-height:.8;letter-spacing:-.07em;margin-left:-.05em;white-space:nowrap}
 .cap{display:block;font-size:13.5px;line-height:1.4}.cap :is(i,.go){font-style:normal;display:block;font-size:13px}.cap i{color:var(--soft)}.cap b{font-weight:400}
 
 /* Home: one line in the middle, the menu under it, and pictures circling both. One screen, desktop and phone. js/open.js moves the circle (.run); without it the pictures sit in rows under the line. */

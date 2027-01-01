@@ -84,9 +84,6 @@ def frame(pics, eager=True):
     if pics == "CLIP":
         c = "media/tile-mai-studio.mp4"
         return f'<span class="fr"><video class="on" src="{{}}{c}?v={v(c)}" poster="{f("st-mai")}" muted loop playsinline preload="none" aria-hidden="true"></video></span>'
-    if pics.startswith("NUM"):   # a number drawn as a picture: NUM color|small line|number, then any pictures
-        col, small, big, *k = pics[4:].split("|")
-        return f'<span class="fr"{more(k, f)}><span class="nu on" style="background:{col}">{small}<b style="--c:{min(52, 200 // len(big))}cqw">{big}</b></span></span>'
     k = pics.split()
     return f'<span class="fr"{more(k[1:], f)}><img class="on" src="{f(k[0])}" alt="" decoding="async"{"" if eager else " loading=lazy"}></span>'
 more = lambda k, f: f' data-more="{" ".join(map(f, k))}"' if k else ""
@@ -121,14 +118,14 @@ page("index.html", "Daniel Kang, social media marketer", "Daniel Kang: 155K+ org
 # ---------- work: everything, twelve squares. Pictures come from tools/open/squares.py.
 GRID = [
     ("p-jc", "sq-jc1 sq-jc2 sq-jc3", "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/", "case study"),
-    ("p-fitness19", "NUM #c8102e|sold in December|35|sq-f191", "Fitness 19", "#1 in club membership sales", "work/fitness-19/", "case study"),
+    ("p-fitness19", "sq-f19card sq-f191", "Fitness 19", "#1 in club membership sales", "work/fitness-19/", "case study"),
     ("p-tmu", "sq-tm1 sq-tm2 sq-tm3", "TMU Business Network", "0 to 1,000+ LinkedIn group members", "work/tmu-business-network/", "case study"),
     ("p-solidcore", "sq-sc2 sq-sc3 sq-sc1", "[solidcore]", "Campaign concept", "work/solidcore/", "see it"),
     ("p-bloom", "sq-bl1 sq-bl2 sq-bl3", "Bloom Nutrition", "Campaign concept", "work/bloom-spec/", "see it"),
     ("p-paid", "sq-ml1 sq-ml2 sq-ml3", "ModelLab", "Five Meta ads, $23 test", "work/paid-social/", "case study"),
     ("p-fieldnote", "sq-fn1 sq-fn2 sq-fn3", "Fieldnote", "Brand concept", "work/fieldnote/", "see it"),
     ("p-maimai", "CLIP", "Mai Pilates", "Growth strategy, in progress", "", ""),
-    ("p-video", "NUM #141414|top videos by views that were also top by comment rate|0 of 20", "AI Video Research", "What makes people comment", "work/video-research/", "case study"),
+    ("p-video", "sq-research", "AI Video Research", "What makes people comment", "work/video-research/", "case study"),
     ("p-email", "sq-em1 sq-em2", "ModelLab email", "13-week email series in Klaviyo", "work/email/", "case study"),
     ("p-stillwater", "sq-sw1", "Still Water Camps", "Pitch deck for a $20K ask", "", ""),
 ]
