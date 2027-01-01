@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — About: slightly smaller text on desktop
+- About 18px on a laptop, was about 20px (Daniel). Phones keep 15px.
+- To undo: `git revert` this commit.
+
 ## 2027-01-01 — Recommendations: peer quote bold again
 - All three quotes and the kinds of work have the same slightly heavier black (Daniel).
 - To undo: `git revert` this commit.
