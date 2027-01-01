@@ -1,4 +1,4 @@
-"""Builds Home, About, Essays, Beyond, 404 and the six case pages from one place. Run: python3 tools/open/build.py
+"""Builds Home, Work, About, Essays, Beyond, 404 and the six case pages from one place. Run: python3 tools/open/build.py
 Needs only css/open.css and js/open.js. [solidcore], Fieldnote and Bloom are independent pages; only the résumé link on the first two is kept in step (last lines)."""
 import hashlib, json, pathlib, re, subprocess
 from PIL import Image
@@ -31,10 +31,10 @@ def row(*cells, cls="row--s sw", tag="div", label=""):
     if tag == "ul" and label: t = f' tabindex="0" aria-label="{label}"'
     return f'<{tag} class="row {cls}"{t}>{"".join(cells)}</{tag}>'
 
-def page(path, title, desc, main, og="images/og-v6.jpg", here="", foot=True, head="", first=""):
+def page(path, title, desc, main, og="images/og-v7.jpg", here="", foot=True, head="", first=""):
     up = "../" * (path.count("/")) if path != "404.html" else "/"
     url = "https://hidanielkang.com/" + path.replace("index.html", "")
-    nav = [("work", up + "#work" if path != "index.html" else "#work"), ("about", up + "about/"), ("essays", up + "writing/")]
+    nav = [("work", up + "work/"), ("about", up + "about/"), ("essays", up + "writing/")]
     li = "".join(f'<li><a href="{h}"{" aria-current=page" if n == here else ""}>{n}</a></li>' for n, h in nav)
     home = up or "./"
     # ways to reach Daniel first, then the pages in the header's order
@@ -60,7 +60,7 @@ def page(path, title, desc, main, og="images/og-v6.jpg", here="", foot=True, hea
 </head>
 <body>
 {first}<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><nav aria-label="Primary"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li></ul><details class="mn"><summary aria-label="Menu"></summary><ul>{li}<li><a href="{up}beyond/">beyond</a></li><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="sm"><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li class="sm"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul></details></nav></header>
+<header class="hd"><a class="hd__l" href="{home}" aria-label="Daniel Kang, home">{MEGA}<span>daniel kang</span></a><nav aria-label="Primary"><ul>{li}<li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="ct"><button type="button" data-mail aria-label="Copy email address {MAIL}">email</button></li><li class="ct"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul><details class="mn"><summary aria-label="Menu"></summary><ul>{li}<li><a href="{up}beyond/">beyond</a></li><li><a href="{up}{CV}" target="_blank" rel="noopener">résumé</a></li><li class="sm"><button type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button></li><li class="sm"><a href="https://www.linkedin.com/in/danielkanggg" target="_blank" rel="noopener">linkedin</a></li></ul></details></nav></header>
 {main.replace("{}", up)}
 {f if foot else ""}
 </body>
@@ -68,83 +68,76 @@ def page(path, title, desc, main, og="images/og-v6.jpg", here="", foot=True, hea
 '''
     out = R / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s)
 
-# ---------- home
-def film(p, alt, name, note, href, r=None, media=None):
-    m = media or img(p, alt, True).replace("fetchpriority=high", 'decoding="async"')
-    return f'<li><a href="{href}" style="--r:{r or ratio(p)}">{m}<span class="s"><b>{name}</b><span>{note}</span></span></a></li>'
-buddy = '<video src="{}media/tile-ml-buddy.mp4?v=5" poster="{}images/tile-ml-buddy-still.webp?v=3" width="1088" height="960" muted loop playsinline preload="none" aria-label="A text conversation with the ModelLab investing buddy"></video>'
-sold = '<div class="tw" role="img" aria-label="35 memberships sold in December, first in the club"><div style="--n:4"><p>in the club</p><b>#1</b></div><div class="on" style="--n:5"><p>sold in December</p><b>35</b></div></div>'
-strip = "".join([
-    film("images/tile-jc-narrow.webp", "More than lip balm post for JC in Me, printed and laid on linen with lemons", "JC in Me", "155K+ organic views", "{}work/jc-in-me/"),
-    film("images/case-tmu-1.webp", "Students and professionals talking at a TMU Business Network mixer", "TMU Business Network", "0 to 1,000+ in LinkedIn group", "{}work/tmu-business-network/"),
-    film("images/tile-f19-desk.webp", "Front desk and gym floor at Fitness 19", "Fitness 19", "#1 in club membership sales", "{}work/fitness-19/"),
-    film("images/tile-ml-buddy-still.webp", "A text conversation with the ModelLab investing buddy about a market drop", "ModelLab", "five Meta ads, $23 test", "{}work/paid-social/"),
-    film("images/sc8-tile.webp", "[solidcore] poster: Your legs have class at 7:30", "[solidcore]", "campaign concept", "{}work/solidcore/"),
-])
+# ---------- travel photos, on About
 photos = [("images/hero-2-2000.webp", "Daniel and a friend at Byodo-in temple in Uji, Japan", "Uji, Japan", "58% 50%"),
           ("images/hero-1-2000.webp", "Daniel and a friend with the deer in Nara, Japan", "Nara, Japan", "30% 50%"),
           ("images/life-ramallah.webp", "Two people talking in the shade of a workshop on a Ramallah side street", "Ramallah, Palestine", "50% 60%"),
           ("images/hero-6-2000.webp", "A Seoul street reflected in a convex mirror", "Seoul, South Korea", "50% 50%")]
 # travel photos: a row on desktop, a swipe on phones. They sit on About since Dec 31 2026 (Home got shorter).
 swipe = row(*[cell(p, a, c, r=0.75).replace("<img ", f'<img style="object-position:{o}" ', 1) for p, a, c, o in photos], label="Travel photos", cls="sw")
-ADP = [("images/case-paid-blackfriday.webp", "Black Friday ad: a lock screen on Friday with a ModelLab text, everyone’s spending today. we’re just setting up ur plan"), ("images/case-paid-redday.webp", "Market dip ad: a lock screen on Monday with a ModelLab text, market’s down 10% today, totally normal. don’t touch anything")]
-tile = lambda *im: f'<div class="pj__m ph">{"".join(img(p, a) for p, a in im)}</div>'
-# A project block. JC in Me leads at full width on both sizes; with lab, desktop reads name left, result right, role under.
-# The other three are blocks on phones only (cls="pj ph"): on desktop they share one row of pictures (pic, below).
-def proj(id, name, line, href, media, after="", lab="", cls="pj"):
-    return f'<article class="{cls}" id="{id}"><a class="pj__a" href="{href}"><div class="pj__c"><h3 class="h">{name}</h3><p{" class=ph" if lab else ""}>{line}<span class="go">case study</span></p>{lab}</div>{media}</a>{after}</article>'
-def label(result, role):
-    return f'<p class="pj__r dt">{result}</p><p class="pj__w dt">{role}</p><p class="pj__g dt"><span class="go">case study</span></p>'
-# One picture in a desktop row: it keeps its own shape (r) and the row shares one height. lines = result, then role.
-def pic(href, media, name, lines, r, kind="", attr="", on=False, tag="b"):
-    cap = "".join(f"<span{' class=k' if i == 0 and len(lines) > 1 else ''}>{t}</span>" for i, t in enumerate(lines))
-    return f'<li{" class=on" if on else ""} style="--r:{r}"><a href="{href}"><div class="sp__p{kind}"{attr}>{media}</div><div class="sp__c"><{tag}>{name}</{tag}>{cap}</div></a></li>'
-TMU = ("images/case-tmu-4.webp", "Students in the library on a video call with a speaker")
-results = "".join([
-    pic("{}work/fitness-19/", "<i>sold in December</i><b>35</b>", "Fitness 19", ["#1 in club membership sales", "Lead Service Specialist"], 0.8, " sp__p--n", ' role="img" aria-label="35 memberships sold in December"', tag="h3"),
-    pic("{}work/tmu-business-network/", img(*TMU), "TMU Business Network", ["0 to 1,000+ in LinkedIn group", "Co-founder &amp; Director of Marketing"], ratio(TMU[0]), tag="h3"),
-    pic("{}work/paid-social/", img(*ADP[0]), "ModelLab", ["five Meta ads, $23 test", "Founder"], ratio(ADP[0][0]), tag="h3"),
-])
-specs = "".join([
-    pic("{}work/solidcore/", img("images/sc8-tile.webp", "[solidcore] poster: Your legs have class at 7:30") + "<i></i><i></i>", "[solidcore]", ["campaign concept"], ratio("images/sc8-tile.webp"), " sp__p--sc", on=True),
-    pic("{}work/bloom-spec/", img("images/bloom-above.webp", "A round hotel pool from above, filled with pink Shirley Temple, with two giant cherries and a striped straw"), "Bloom Nutrition", ["campaign concept"], ratio("images/bloom-above.webp"), " sp__p--bl", on=True),
-    pic("{}work/fieldnote/", img("images/fn2-label.webp", "A Fieldnote perfume bottle up close, labeled with a name, a city and a date") + "<i></i>", "Fieldnote", ["brand concept"], ratio("images/fn2-label.webp"), " sp__p--fn", on=True),
-])
+
+# ---------- home: one line, one strip of work and life, three results
+JS = '<script>document.documentElement.classList.add("js")</script>\n'   # black and white waits for the script that brings the colour
+# pictures (the first shows, js/open.js cuts through the rest), width to height, name, line, link. All are 760 px tall copies of pictures in images/.
+STRIP = [
+    ("jc1 jc2 jc3", .8, "JC in Me", "155K+ organic views in 90 days", "work/jc-in-me/"),
+    ("ram1", .75, "Ramallah, Palestine", "Volunteering with kids and families", "beyond/"),
+    ("sc1 sc2 sc3", 1.776, "[solidcore]", "Campaign concept", "work/solidcore/"),
+    ("uji1 uji2", .75, "Uji, Japan", "Byodo-in, the temple on the 10 yen coin", "about/#travel"),
+    ("bl1 bl2 bl3", .8, "Bloom Nutrition", "Campaign concept", "work/bloom-spec/"),
+    ("sw1", 1.779, "Still Water Camps", "Pitch deck for a $20K ask", ""),
+    ("tm1 tm2 tm3", 1.5, "TMU Business Network", "0 to 1,000+ members in nine months", "work/tmu-business-network/"),
+    ("nara1", .75, "Nara, Japan", "The famous deer", "about/#travel"),
+    ("f191", 1.52, "Fitness 19", "#1 in the club, 35 memberships in December", "work/fitness-19/"),
+    ("MAI", .8, "Mai Mai", "Growth marketing intern, in progress", ""),
+]
+def still(pics, r, name, line, href):
+    st = lambda n: f'{{}}images/st-{n}.webp?v={v(f"images/st-{n}.webp")}'
+    k, more = pics.split(), ""
+    if pics == "MAI":
+        clip = "media/tile-mai-studio.mp4"
+        m = f'<video class="on" src="{{}}{clip}?v={v(clip)}" poster="{st("mai")}" muted loop playsinline preload="none" aria-hidden="true"></video>'
+    else:
+        m = f'<img class="on{"" if k[1:] else " push"}" src="{st(k[0])}" alt="" decoding="async"{" fetchpriority=high" if k[0] == "ram1" else ""}>'
+        if k[1:]: more = f' data-more="{" ".join(map(st, k[1:]))}"'
+    t = f'a href="{{}}{href}"' if href else "span"
+    return f'<{t} class="st" style="--r:{r}"><span class="fr"{more}>{m}</span><span class="cap">{name}<i>{line}</i></span></{t.split()[0]}>'
+RES = [(0, "155K+ organic views in 90 days", "JC in Me", "work/jc-in-me/"), (8, "#1 in club membership sales", "Fitness 19", "work/fitness-19/"), (6, "0 to 1,000+ members", "TMU Business Network", "work/tmu-business-network/")]
 home = f'''<main class="hm" id="main" tabindex="-1">
-<section class="op" aria-label="Social media marketer who can close"><div class="op__st">
-<h1 class="vh">Daniel Kang, social media marketer who can close.</h1>
-<p class="op__a d" aria-hidden="true"><span class="l">social media </span><span class="l">marketer</span></p>
-<div class="op__s"><ul class="op__r sw">{strip}</ul></div>
-<div class="op__b"><p class="op__n"><span>Growth Marketing Intern at Mai Mai.</span><span>Open to social media marketing roles.</span><span>Based in the Bay Area.</span></p><p class="d" aria-hidden="true"><span class="l">who can </span><span class="l">close.</span></p></div>
-</div></section>
-<section class="w me ph" aria-labelledby="me-h"><div class="me__x"><h2 class="h" id="me-h">i’m daniel!</h2>
-<p class="t">Right now I’m the Growth Marketing Intern at Mai Mai, based in the Bay Area and open to social media marketing roles. I graduate from The Master’s University in May 2027.</p>
-<p class="me__l"><a class="u" href="{{}}{CV}" target="_blank" rel="noopener">résumé</a><button class="u" type="button" data-mail aria-label="Copy email address {MAIL}">{MAIL}</button><a class="u" href="{{}}about/">more about me</a></p></div></section>
-<section class="w wk" id="work" aria-labelledby="wk-h"><h2 class="vh" id="wk-h">Work</h2>
-{proj("p-jc", "JC in Me", "A local gift shop’s Instagram, grown to 155K+ organic views in 90 days.", "{}work/jc-in-me/",
- "<div class=dt>" + row(cell("images/case-jc-hero.webp", "More than lip balm post for JC in Me, printed and laid on linen with lemons")) + "</div>" + tile(("images/case-jc-3.webp", "More than lip balm post"), ("images/case-jc-2.webp", "Meet Leslie post, introducing the owner outside the shop")),
- '<figure class="qt"><blockquote>“He understood our brand voice and target audience rapidly, and every piece of content he created felt <span class="mk" data-t="completely true to who we are.">completely true to who we are.</span>”</blockquote><figcaption class="s">Leslie Bess, owner</figcaption></figure>',
- label("155K+ organic views in 90 days", "Social Media Manager · a local gift shop’s Instagram"))}
-{proj("p-fitness19", "Fitness 19", "35 memberships sold in December, about 1 in 4 at our district’s top club.", "{}work/fitness-19/", sold, cls="pj ph")}
-{proj("p-tmu", "TMU Business Network", "A student-professional network whose LinkedIn group went from zero to 1,000+ members in nine months.", "{}work/tmu-business-network/", tile(TMU), cls="pj ph")}
-{proj("p-paid", "ModelLab", "Five Meta ads for my own product, on $23, to learn which worry gets the click and what happens after it.", "{}work/paid-social/", tile(*ADP), cls="pj ph")}
-<ul class="sp sp--w dt">{results}</ul>
-</section>
-<section class="w ls" aria-label="More work"><div class="ls__g dt"><h2 class="ls__k s">spec and concept work</h2><ul class="sp sp--o">{specs}</ul></div>
-<div class="ls__g ph"><h2 class="ls__k s">spec and concept work</h2><ul class="opens">
-<li class="on"><a href="{{}}work/solidcore/"><span class="h">[solidcore]</span><span class="s">campaign concept</span><span class="opn opn--sc">{img("images/open-solidcore.webp", "A subway station with a [solidcore] poster and a blue wall screen", extra=' style="object-position:36% 50%"')}<i></i><i></i></span></a></li>
-<li class="on"><a href="{{}}work/bloom-spec/"><span class="h">Bloom Nutrition</span><span class="s">campaign concept</span><span class="opn opn--bl">{img("images/open-bloom.webp", "A pink hotel pool with two giant cherries and a striped straw", extra=' style="object-position:32% 50%"')}</span></a></li>
-<li class="on"><a href="{{}}work/fieldnote/"><span class="h">Fieldnote</span><span class="s">brand concept</span><span class="opn opn--fn">{img("images/open-fieldnote.webp", "A Fieldnote perfume bottle in low sun", extra=' style="object-position:62% 50%"')}<i></i></span></a></li></ul></div>
-<div class="ls__g"><h2 class="ls__k s">additional work</h2><ul>
-<li><a href="{{}}work/video-research/"><span class="h">AI Video Research</span><span class="s">what makes people comment</span></a></li>
-<li id="p-maimai"><div class="off"><span class="h">Mai Mai</span><span class="s">growth strategy, in progress</span></div></li>
-<li><a href="{{}}work/email/"><span class="h">ModelLab email</span><span class="s">13-week email series in Klaviyo</span></a></li></ul></div></section>
-<section class="bb w" id="contact" aria-label="Contact"><button class="bb__b" type="button" data-mail aria-label="Hiring? Say hi. Copy Daniel’s email"><span class="bb__in">{img("images/board-day.webp", "")}<span class="bb__f"><span class="bb__h"><span>hiring?</span><br>say hi.</span></span></span></button><p class="vh" id="bb-say" role="status"></p></section>
+<h1><span class="vh">Daniel Kang, </span>social media marketer <b>who can sell.</b></h1>
+<p class="now">Growth Marketing Intern at Mai Mai. Bay Area, open to social media marketing roles.</p>
+<section class="strip" aria-label="Work and life"><div class="track">{"".join(still(*x) for x in STRIP)}</div></section>
+<ul class="res">{"".join(f'<li><a data-k="{k}" href="{{}}{u}"><b>{a}</b>{b}</a></li>' for k, a, b, u in RES)}<li class="all"><a href="{{}}work/">all work</a></li></ul>
 </main>'''
-page("index.html", "Daniel Kang, social media marketer", "Daniel Kang: 155K+ organic views in 90 days, a LinkedIn group from 0 to 1,000+ members in 9 months, 35 gym memberships sold in December. Social media marketing and sales in San Ramon, CA.", home, here="work",
-     head='<script>if(!location.hash){document.documentElement.classList.add("wait");setTimeout(function(){document.documentElement.classList.remove("wait")},2500)}\n'
-          '</script>\n'
-          + (HERE / "person.html").read_text())
+page("index.html", "Daniel Kang, social media marketer", "Daniel Kang: 155K+ organic views in 90 days, a LinkedIn group from 0 to 1,000+ members in 9 months, 35 gym memberships sold in December. Social media marketing and sales in San Ramon, CA.", home, foot=False,
+     # until Jan 1 2027 the work sat on Home: old links to a project or to the billboard still find it
+     head='<script>if(/^#(work$|contact$|p-)/.test(location.hash))location.replace("work/"+location.search+location.hash)</script>\n' + JS + (HERE / "person.html").read_text())
+
+# ---------- work: every project, one row each
+wk = lambda n, alt: (f"images/wk-{n}.webp", alt)
+N = lambda small, big, r: f'<div class="nu" style="--r:{r}">{small}<b>{big}</b></div>'
+ROWS = [
+    ("p-jc", "JC in Me", "155K+ organic views in 90 days", "Social Media Manager for a local gift shop", "jc-in-me", [wk("jh", "More than lip balm post for JC in Me, printed and laid on linen with lemons"), wk("j2", "Meet Leslie post, introducing the owner outside the shop"), wk("j8", "The JC in Me sign, a yellow heart, inside the shop"), wk("j10", "Chalkboard outside the shop: come see our secret garden"), wk("j6", "This is what a morning at JC in Me looks like post")]),
+    ("p-fitness19", "Fitness 19", "#1 in club membership sales", "Lead Service Specialist", "fitness-19", [N("in the club", "#1", .66), N("sold in December", "35", .8), wk("f1", "Front desk and gym floor at Fitness 19")]),
+    ("p-tmu", "TMU Business Network", "0 to 1,000+ LinkedIn group members in nine months", "Co-founder &amp; Director of Marketing", "tmu-business-network", [wk("t4", "Students in the library on a video call with a speaker"), wk("t1", "Students and professionals talking at a networking mixer"), wk("t2", "Students watching a presentation in a classroom"), wk("t3", "Students visiting a firm’s conference room")]),
+    ("p-paid", "ModelLab", "Five Meta ads, $23 test", "Founder", "paid-social", [wk("m1", "Black Friday ad: a lock screen on Friday with a ModelLab text, everyone’s spending today. we’re just setting up ur plan"), wk("m2", "Market dip ad: a lock screen on Monday with a ModelLab text, market’s down 10% today, totally normal. don’t touch anything"), wk("m3", "A text conversation with the ModelLab investing buddy about a market drop"), wk("m4", "The ModelLab website: your own investing buddy, just text it")]),
+    None,
+    ("p-solidcore", "[solidcore]", "Campaign concept", "", "solidcore", [wk("s1", "Rooftop billboard: Your core has class at 6:15"), wk("s2", "[solidcore] poster: Your legs have class at 7:30"), wk("s3", "A dark station with a [solidcore] poster and a blue wall screen"), wk("s4", "Three posters on a subway platform: Your arms have class at 9:30")]),
+    ("p-bloom", "Bloom Nutrition", "Campaign concept", "", "bloom-spec", [wk("b1", "A round hotel pool from above, filled with pink Shirley Temple, with two giant cherries and a striped straw"), wk("b2", "Poster: a Shirley Temple Bloom Pop can and two cherries in pink pool water. Shirley You Jest"), wk("b3", "The pink pool at eye level with two giant cherry floats, one printed Bloom"), wk("b4", "Bus stop ad: Shirley You Jest"), wk("b5", "Instagram post: Plus One, two loungers with Bloom towels beside the pink pool")]),
+    ("p-fieldnote", "Fieldnote", "Brand concept", "", "fieldnote", [wk("n1", "A Fieldnote perfume bottle in window light"), wk("n2", "The bottle up close, labeled with a name, a city and a date"), wk("n3", "Hands filling a frosted bottle with a glass dropper"), wk("n4", "Three Fieldnote bottles, clear, pale green and amber"), wk("n5", "The discovery set: six small vials in a paper box")]),
+]
+def wrow(x, first):
+    if not x: return "<h2>spec and concept work</h2>"
+    id, name, result, role, slug, pics = x
+    m = "".join(p if isinstance(p, str) else img(*p).replace("<img ", f'<img style="--r:{ratio(p[0])}" ', 1).replace("loading=lazy ", "" if first else "loading=lazy ") for p in pics)
+    return f'''<article class="rw" id="{id}"><a href="{{}}work/{slug}/"><h3>{name}</h3><b>{result}</b>{f"<span>{role}</span>" if role else ""}<span class="go">{"case study" if role else "see it"}</span></a><div class="rs" tabindex="0" role="group" aria-label="{name} pictures">{m}</div></article>'''
+MORE = [("", "AI Video Research", "what makes people comment", "work/video-research/"), ("", "ModelLab email", "13-week email series in Klaviyo", "work/email/"), ("p-maimai", "Mai Mai", "growth strategy, in progress", ""), ("", "Still Water Camps", "pitch deck for a $20K ask", "")]
+more = "".join(f'<li{f" id={i}" if i else ""}><{f"""a href="{{}}{u}" """.strip() if u else "div"}><b>{n}</b><span>{t}</span></{"a" if u else "div"}></li>' for i, n, t, u in MORE)
+page("work/index.html", "Work — Daniel Kang", "Work by Daniel Kang: an Instagram at 155K+ organic views in 90 days, #1 in club membership sales, a LinkedIn group from 0 to 1,000+ members, Meta ads, and campaign concepts for [solidcore] and Bloom Nutrition.", f'''<main class="wp" id="main" tabindex="-1"><h1>work</h1>
+{"".join(wrow(x, i == 0) for i, x in enumerate(ROWS))}
+<section class="add"><h2>additional work</h2><ul class="mo">{more}</ul></section>
+<section class="bb w" id="contact" aria-label="Contact"><button class="bb__b" type="button" data-mail aria-label="Hiring? Say hi. Copy Daniel’s email"><span class="bb__in">{img("images/board-day.webp", "")}<span class="bb__f"><span class="bb__h"><span>hiring?</span><br>say hi.</span></span></span></button><p class="vh" id="bb-say" role="status"></p></section>
+</main>''', here="work", head=JS)
 
 # ---------- cases
 def case(slug, name, lead, meta, body, nxt, desc, og, title=None):
@@ -235,7 +228,7 @@ def job(r, c, k, d, h):
     t, e = (f'a href="{h}"', "a") if h else ("div", "div")
     return f"<li><{t}><b>{c}<em>{r}</em></b><span>{k}</span><i>{d}</i></{e}></li>"
 skills = [("Marketing", "Social media strategy, short-form video, community management, creator seeding, reporting"), ("Sales", "Outbound calling, lead qualification, cold outreach, consultative selling"), ("Tools", "Meta Ads Manager, Klaviyo, HubSpot, Figma, Canva, CapCut, Excel"), ("AI", "Claude, ChatGPT, Gemini video analysis, Gamma"), ("Certifications", "Google Ads Search, HubSpot Inbound Marketing, HubSpot Social Media Marketing, NASM CPT"), ("Languages", "English, Korean")]
-page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can close: #1 in club membership sales, 155K+ organic views in 90 days, and a campus LinkedIn group grown from 0 to 1,000+ members.", f'''<main class="w pg qu" id="main" tabindex="-1"><h1 class="pg__h">i’m daniel!</h1>
+page("about/index.html", "About — Daniel Kang", "About Daniel Kang, a marketer who can sell: #1 in club membership sales, 155K+ organic views in 90 days, and a campus LinkedIn group grown from 0 to 1,000+ members.", f'''<main class="w pg qu" id="main" tabindex="-1"><h1 class="pg__h">i’m daniel!</h1>
 <div class="abt"><div class="abt__x t">
 <p>I’m a social media marketer, closer, and matcha regular living in San Ramon, California. Most of what I do comes back to two questions: what makes people show up, and what makes them say yes once they’re there.</p>
 <p>Right now I’m the Growth Marketing Intern at Mai Mai, a Pilates grip sock startup. I work with the owner on the launch: which channels come first, and when ads are worth paying for.</p>
@@ -270,7 +263,7 @@ for i, k in enumerate(ks):
 life = [("ramallah", "Two people talking in the shade of a workshop on a Ramallah side street", "Neighborhood work, Ramallah", "Serving alongside local families and shop owners on a community service trip."), ("olives", "Walking in Jerusalem at sunset", "Mount of Olives, Jerusalem", "Walking through the old city at sunset on a service trip."), ("uji-bridge", "Daniel on a bridge in Uji", "Uji Bridge, Japan", "The river town that made Japan’s matcha famous."), ("cafe-hopping", "Matcha from Wabicha café", "Wabicha, Osaka", "Following matcha from its source to a modern Osaka tea bar."), ("yummy-matcha", "Daniel and friends with matcha and soft serve", "Soft serve, Palo Alto", "Field research on the matcha craze."), ("nara-deer", "Feeding deer in Nara", "Feeding the deer, Nara", "Over a thousand deer roam Nara Park, protected as a national natural monument.")]
 L = [cell(f"images/life-{n}.webp", a, f"<b>{t}</b><span>{x}</span>", eager=i < 2) for i, (n, a, t, x) in enumerate(life)]
 page("beyond/index.html", "Beyond — Daniel Kang", "Beyond work: Ramallah, Jerusalem, Uji, Osaka, Nara and the Bay Area.", f'<main class="w pg" id="main" tabindex="-1"><div class="by"><h1 class="pg__h">beyond</h1><p class="t">The places and communities that shape how I see people, brands and what makes something worth showing up for.</p>{row(*L[:3], cls="")}{row(*L[3:], cls="")}<figure class="by__f"><video src="{{}}media/last-train.mp4?v={v("media/last-train.mp4")}" poster="{{}}images/last-train-first.webp?v={v("images/last-train-first.webp")}" width="1080" height="1920" controls playsinline preload="none" aria-label="A painted summer train platform. A small train passes, then the bench is empty again."></video><figcaption class="s"><b>Last Train</b><span>A 15-second film I made. Best with sound.</span></figcaption></figure></div></main>')
-page("404.html", "Page not found — Daniel Kang", "This page moved or never existed.", f'<main class="w pg nf" id="main" tabindex="-1"><h1 class="pg__h">this page moved or never existed.</h1><p class="me__l"><a class="u" href="/#work">see the work</a><a class="u" href="/{CV}" target="_blank" rel="noopener">résumé</a><a class="u" href="/">home</a></p></main>')
+page("404.html", "Page not found — Daniel Kang", "This page moved or never existed.", f'<main class="w pg nf" id="main" tabindex="-1"><h1 class="pg__h">this page moved or never existed.</h1><p class="me__l"><a class="u" href="/work/">see the work</a><a class="u" href="/{CV}" target="_blank" rel="noopener">résumé</a><a class="u" href="/">home</a></p></main>')
 # [solidcore] and Fieldnote are hand-made pages that link the résumé too: keep its number the same as CV
 for p in ("work/solidcore/index.html", "work/fieldnote/index.html"):
     f = R / p; f.write_text(re.sub(r"assets/Daniel-Kang-Resume\.pdf\?v=\d+", CV, f.read_text()))

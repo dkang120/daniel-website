@@ -1,5 +1,18 @@
 # Changelog
 
+## 2027-01-01 — New Home (one strip) and a work page
+Daniel's direction: Home is a polished gallery of at most two screens, and everything else has its own work page. He saw both as a mockup first ("great lets push it").
+- **Home**: the line "social media marketer who can sell.", one drifting strip, and three results. One screen on desktop, about one and a quarter on a phone. The strip mixes results, campaign concepts and travel photos in black and white. The picture in the middle, or under the pointer, turns to color, shows its caption and cuts between its project's pictures. It drifts by itself, waits under the pointer, and can be dragged, swiped or scrolled sideways. Hovering a result brings that project over.
+- **Work** (/work/, was a redirect to Home): one row per project, words on the left and its pictures on the right. The row being read is in color and its pictures drift slowly. Then the campaign concepts, the additional work list, and the billboard (still shows the company from ?for=).
+- **Old links**: /#work, /#p-... and /#contact go to the same place on the work page. The spec pages' "Work" link goes there too.
+- **Every page**: email and LinkedIn sit in the desktop menu at a smaller size. The page column is 1360 px wide (was 1280), so the menu lines up on every page.
+- "who can close" is "who can sell" on Home, in the page data, in About's description and in the link preview picture (og-v7.jpg, drawn by tools/open/og.js).
+- With reduced motion nothing drifts. Without the script both pages are plain sideways scrolls in color.
+- Off Home: the two-line opening, the project blocks, the bio on phones and the billboard. Their styles and scripts are removed.
+- Pictures: images/st-*.webp (strip) and images/wk-*.webp (work) are smaller copies of pictures already on the site. Order, captions and links are the STRIP and ROWS lists in tools/open/build.py.
+- Not tested in Safari.
+- To undo: `git revert` this commit.
+
 ## 2026-12-31 — Home: shorter, with two rows of pictures (option B)
 Daniel picked option B of the Home trim ("B go"). Desktop Home is 3,127 px tall at 1440 wide (was 6,559): about three and a half screens instead of seven.
 - **Home on desktop**: JC in Me leads at full width, with its name on the left, "155K+ organic views in 90 days" on the right at the same size, and the role under the name. The owner's quote stays. Fitness 19 (the red 35), TMU Business Network and ModelLab share one row of pictures, and [solidcore], Bloom Nutrition and Fieldnote share a second row. Each picture keeps its own shape and the row shares one height. Captions give the name, the result and the role.
